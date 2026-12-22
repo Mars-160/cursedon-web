@@ -1,0 +1,402 @@
+{
+ "_info": "Herreros, recetas probadas y para qué sirve cada catalizador.",
+ "smiths": {
+  "valhen": {
+   "n": "Valhen Ashborn",
+   "cost": 15,
+   "max": "e",
+   "up": "Hasta +3",
+   "note": "Rareza máxima épica (80% con masa 16)",
+   "res": [
+    [
+     "Espada de Hierro Recuperado",
+     "Fis6 Lig1"
+    ],
+    [
+     "Hacha de Hierro Recuperado",
+     "Pes6 Fis2"
+    ],
+    [
+     "Daga de Hierro Recuperado",
+     "Lig6 Fis2"
+    ],
+    [
+     "Armadura de Valhen",
+     "Arm6 Pes1",
+     2
+    ]
+   ],
+   "hid": [
+    [
+     "Filo del Sepulcro",
+     "Fis6 Mal1",
+     null
+    ],
+    [
+     "Armadura del Sepulcro",
+     "Arm6 Mal1",
+     null
+    ]
+   ]
+  },
+  "torven": {
+   "n": "Torven",
+   "cost": 5000,
+   "max": "l",
+   "up": "Hasta +6",
+   "note": "Rareza máxima legendaria",
+   "res": [
+    [
+     "Espada del Velo",
+     "Fis6 Pes2"
+    ],
+    [
+     "Armadura del Custodio",
+     "Arm6 Pes3"
+    ],
+    [
+     "Armadura del Explorador Velado",
+     "Lig6 Arm3"
+    ],
+    [
+     "Armadura del Colmillo",
+     "Bes6 Arm3"
+    ]
+   ],
+   "hid": [
+    [
+     "Cosecha del Corazón Marchito",
+     "Mal3 Fis2",
+     "esn"
+    ],
+    [
+     "Armadura del Corazón Marchito",
+     "Arm3 Arc2",
+     "frc"
+    ],
+    [
+     "Colmillo de las Profundidades",
+     "Bes3 Fis2",
+     "gla"
+    ],
+    [
+     "Armadura del Custodio",
+     "Arm6 Pes3",
+     "ben"
+    ],
+    [
+     "Armadura del Explorador Velado",
+     "Lig6 Arm3",
+     "ben"
+    ],
+    [
+     "Armadura del Colmillo",
+     "Bes6 Arm3",
+     "ben"
+    ]
+   ]
+  },
+  "astral": {
+   "n": "Mago de la Forja Astral",
+   "cost": 10000,
+   "max": "l",
+   "up": "No mejora",
+   "note": "Rareza máxima legendaria",
+   "res": [
+    [
+     "Báculo de Hielo",
+     "Hie6 Mag3"
+    ],
+    [
+     "Báculo de Oscuridad",
+     "Arc6 Mag3"
+    ],
+    [
+     "Báculo de Sangre",
+     "Fue6 Mag3"
+    ],
+    [
+     "Conjunto de la Escarcha",
+     "Hie6 Arm3"
+    ],
+    [
+     "Conjunto del Eclipse Arcano",
+     "Arc5 Arm3 Mal2"
+    ],
+    [
+     "Conjunto de la Llama Carmesí",
+     "Fue6 Arm3"
+    ],
+    [
+     "Alabarda de Hielo",
+     "Hie6 Pes3"
+    ],
+    [
+     "Lanza del Eclipse",
+     "Arc5 Pes3 Mal2"
+    ],
+    [
+     "Arco de Hielo",
+     "Hie6 Lig3 Arc2"
+    ],
+    [
+     "Arco de Oscuridad",
+     "Mal5 Pes3"
+    ],
+    [
+     "Arco de Sangre",
+     "Arc5 Bes5 Mal3"
+    ]
+   ],
+   "hid": []
+  }
+ },
+ "recipes": [
+  [
+   "Cosecha del Corazón Marchito",
+   "torven",
+   "4 Esencia del Nigromante + 8 Núcleo de Raíz Viva + 9 Escama Abisal",
+   "4",
+   "4 Esencia del Nigromante + 33 Piel + 8 Piedra Arcana",
+   "",
+   "",
+   "960"
+  ],
+  [
+   "Colmillo de las Profundidades",
+   "torven",
+   "2 Glándula del Manantial + 11 Núcleo de Raíz Viva + 12 Escama Abisal",
+   "5,7",
+   "2 Glándula del Manantial + 45 Piel + 11 Piedra Arcana",
+   "",
+   "",
+   "960"
+  ],
+  [
+   "Espada del Velo",
+   "torven",
+   "33 Colmillo de Jabalí Velado + 45 Acero Sombrío + 7 Esencia Arcana",
+   "9,9",
+   "50 Piel + 6 Paja + 16 Piedra Arcana",
+   "",
+   "",
+   "540"
+  ],
+  [
+   "Armadura del Custodio",
+   "torven",
+   "1 Placa del Juramento + 20 Esencia Arcana + 15 Cristal Consagrado Roto",
+   "37,5",
+   "1 Placa del Juramento + 19 Piedra Arcana + 15 Esencia Arcana",
+   "1 Placa del Juramento",
+   "0,2",
+   "540"
+  ],
+  [
+   "Armadura del Explorador Velado",
+   "torven",
+   "40 Tela del Velo + 12 Esencia Arcana + 6 Cristal Consagrado Roto",
+   "16",
+   "2 Tela del Velo + 20 Piedra Arcana + 13 Esencia Arcana",
+   "1 Tela del Velo",
+   "0,4",
+   "540"
+  ],
+  [
+   "Armadura del Colmillo",
+   "torven",
+   "19 Escama Abisal + 7 Esencia Arcana + 4 Cristal Consagrado Roto",
+   "10",
+   "4 Escama Abisal + 19 Piedra Arcana + 7 Esencia Arcana",
+   "1 Escama Abisal",
+   "0,4",
+   "540"
+  ],
+  [
+   "Armadura del Corazón Marchito",
+   "torven",
+   "1 Fragmento del Corazón + 14 Núcleo de Raíz Viva + 18 Escama Abisal",
+   "7,2",
+   "1 Fragmento del Corazón + 60 Piel + 15 Piedra Arcana",
+   "1 Fragmento del Corazón",
+   "",
+   "960"
+  ],
+  [
+   "Báculo de Sangre",
+   "astral",
+   "60 Colmillo de Jabalí Velado + 70 Acero Sombrío + 1 Fragmento de Maná Corrupto",
+   "15,4",
+   "120 Piel + 22 Paja + 1 Fragmento de Maná Corrupto",
+   "",
+   "",
+   "660"
+  ],
+  [
+   "Báculo de Oscuridad",
+   "astral",
+   "33 Colmillo de Jabalí Velado + 45 Acero Sombrío + 7 Esencia Arcana",
+   "9,9",
+   "50 Piel + 6 Paja + 16 Piedra Arcana",
+   "",
+   "",
+   "660"
+  ],
+  [
+   "Báculo de Hielo",
+   "astral",
+   "100 Colmillo de Jabalí Velado + 11 Cristal Consagrado Roto",
+   "27,5",
+   "70 Colmillo de Jabalí Velado + 18 Cristal Consagrado Roto",
+   "",
+   "",
+   "660"
+  ],
+  [
+   "Arco de Sangre",
+   "astral",
+   "200 Colmillo de Jabalí Velado + 1 Fragmento de Maná Corrupto + 1 Runa del Juramento",
+   "50",
+   "250 Piel + 1 Fragmento de Maná Corrupto + 1 Runa del Juramento",
+   "",
+   "",
+   "1.020"
+  ],
+  [
+   "Arco de Hielo",
+   "astral",
+   "",
+   "",
+   "250 Piel + 45 Paja + 1 Cristal Consagrado Roto",
+   "",
+   "",
+   "780"
+  ],
+  [
+   "Lanza del Eclipse",
+   "astral",
+   "",
+   "",
+   "55 Piel + 20 Corazón Endurecido + 1 Runa del Juramento",
+   "",
+   "",
+   "840"
+  ],
+  [
+   "Arco de Oscuridad",
+   "astral",
+   "",
+   "",
+   "55 Piel + 20 Corazón Endurecido + 1 Fragmento de Maná Corrupto",
+   "",
+   "",
+   "780"
+  ],
+  [
+   "Alabarda de Hielo",
+   "astral",
+   "",
+   "",
+   "45 Fragmento de Hierro Tosco + 20 Corazón Endurecido + 1 Cristal Consagrado Roto",
+   "",
+   "",
+   "840"
+  ],
+  [
+   "Conjunto del Eclipse Arcano",
+   "astral",
+   "36 Acero Sombrío + 8 Runa del Juramento + 20 Escama Abisal",
+   "8",
+   "120 Piel + 22 Paja + 1 Runa del Juramento",
+   "1 Runa del Juramento",
+   "0,9",
+   "660"
+  ],
+  [
+   "Conjunto de la Llama Carmesí",
+   "astral",
+   "1 Fragmento de Maná Corrupto + 80 Tela del Velo + 20 Escama Abisal",
+   "28,6",
+   "",
+   "",
+   "",
+   "660"
+  ],
+  [
+   "Conjunto de la Escarcha",
+   "astral",
+   "1 Cristal Consagrado Roto + 20 Escama Abisal + 20 Núcleo de Raíz Viva",
+   "10",
+   "",
+   "",
+   "",
+   "660"
+  ],
+  [
+   "Armadura de Valhen",
+   "valhen",
+   "",
+   "",
+   "",
+   "1 Escama Abisal",
+   "0,4",
+   "35 fijo"
+  ],
+  [
+   "Espada de Hierro Recuperado",
+   "valhen",
+   "25 Colmillo de Jabalí Velado + 5 Esencia Arcana + 2 Cristal Consagrado Roto",
+   "6,7",
+   "13 Piedra Arcana + 2 Colmillo de Jabalí Velado + 3 Esencia Arcana",
+   "",
+   "",
+   "35 (épica)"
+  ],
+  [
+   "Daga de Hierro Recuperado",
+   "valhen",
+   "",
+   "",
+   "6 Paja + 12 Piedra Arcana + 2 Esencia Arcana",
+   "",
+   "",
+   "56 (épica)"
+  ],
+  [
+   "Hacha de Hierro Recuperado",
+   "valhen",
+   "",
+   "",
+   "15 Piedra Arcana + 3 Corazón Endurecido + 1 Colmillo de Jabalí Velado",
+   "",
+   "",
+   "49 (épica)"
+  ],
+  [
+   "Filo del Sepulcro",
+   "valhen",
+   "1 Núcleo de la Putrefacción + 20 Acero Sombrío + 10 Colmillo de Jabalí Velado",
+   "4,4",
+   "",
+   "",
+   "",
+   "40 fijo"
+  ],
+  [
+   "Armadura del Sepulcro",
+   "valhen",
+   "1 Núcleo de la Putrefacción + 20 Corteza del Guardián + 10 Runa del Juramento",
+   "9,1",
+   "",
+   "",
+   "",
+   "35 fijo"
+  ]
+ ],
+ "catalystUse": {
+  "esn": "la Cosecha del Corazón Marchito (Torven)",
+  "frc": "la Armadura del Corazón Marchito (Torven)",
+  "gla": "el Colmillo de las Profundidades (Torven)",
+  "ben": "la Armadura del Custodio, del Explorador Velado o del Colmillo (Torven)"
+ }
+}

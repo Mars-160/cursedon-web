@@ -1,0 +1,136 @@
+{
+ "_info": "Mercado: lo que se vende, ventas vistas, equipo en venta, notas por objeto (obs) y precios por defecto de «¿Cuánto vale una vuelta?». Admite <b>.",
+ "period": "Mercado visto del 11 al 21-12-2026. Los precios cambian a diario.",
+ "lead": "Lo que se vio en el mercado del 11 al 21-12-2026. Se vende lo que la gente usa: Esencias del Velo, material de mejoras y equipo raro. Los precios cambian a diario.",
+ "sells": [
+  "<b>Esencia del Velo:</b> a 325–355, unas 250 al día. Es lo que más vale de cada vuelta.",
+  "<b>Pelaje y Placa:</b> a 140, en tandas de 70 a 200 unidades (gente que mejora armas).",
+  "<b>Fragmento de maná:</b> a 200; se agota cada vez.",
+  "<b>Huevo de salamandra:</b> a 8.500–11.000.",
+  "<b>Forjados de Torven:</b> a 5.000–5.500, casi al costo de la forja."
+ ],
+ "nosell": [
+  "Corteza, Colmillo, Tela, Runa, Hierro, Sello, Escama, Núcleo, Esencia arcana, Glándula, Fragmento del corazón y Esencia del Nigromante: casi sin ventas del 15 al 21-12, ni a 50.",
+  "Bajar el precio no crea compradores. Guárdalo para la forja o véndelo al tendero cuando necesites casillas.",
+  "Acero y Cristal: pocas ventas sueltas (~130 y ~300)."
+ ],
+ "sales": [
+  [
+   "Esencia del Velo",
+   "355 (95 en 2 h) y 325–349",
+   "370, con otra oferta a 356"
+  ],
+  [
+   "Pelaje velado · Placa del juramento",
+   "140, en tandas grandes",
+   "Placa a 180–200 con mucha oferta"
+  ],
+  [
+   "Fragmento de maná corrupto",
+   "200 (se agota)",
+   "—"
+  ],
+  [
+   "Huevo de salamandra",
+   "8.500–11.000",
+   "10.000 (11-12)"
+  ],
+  [
+   "Forjados de Torven",
+   "7.000 (11-12) → 5.500 (14 y 16-12)",
+   "10.000"
+  ],
+  [
+   "Conjunto del Eclipse Arcano",
+   "11.000",
+   "15.000"
+  ],
+  [
+   "Espada azul legendaria",
+   "1.000",
+   "2.000"
+  ]
+ ],
+ "offersTitle": "Equipo en venta el 21-12",
+ "offers": [
+  [
+   "Guanteletes Eléctricos",
+   "85.000 legendarios sin mejora · 200.000 los +4"
+  ],
+  [
+   "Espada de las Mil Sombras",
+   "120.000 (160.000–200.000 el 11-12)"
+  ],
+  [
+   "Corcel del Velo",
+   "150.000 (47.500–60.000 antes)"
+  ],
+  [
+   "Anillo del Trineo",
+   "75.000–80.360 (95.000–120.000 el 11-12)"
+  ],
+  [
+   "Huevo de salamandra",
+   "11.500–35.000, 8 en venta"
+  ],
+  [
+   "Espada del Velo legendaria · Cosecha",
+   "6.000 · 5.000"
+  ],
+  [
+   "Armas goblin legendarias",
+   "550–3.264"
+  ]
+ ],
+ "value": {
+  "ess": 350,
+  "pel": 140,
+  "pla": 140,
+  "fra": 200,
+  "note": "Precios del mercado del 21-12-2026: la Esencia del Velo se vendía a 325–355 (unas 250 al día) y el material de mejoras a 140–200."
+ },
+ "obs": {
+  "Esencia del Velo": "Se vendió a 325–355 cuando había varios vendedores (unas 250 al día). El 21-12 casi no había oferta.",
+  "Pelaje Velado": "Se vende siempre: a 140 salió en tandas de 70 a 200 unidades (15–21-12). El 21-12 quedaban pocas a 140.",
+  "Placa del Juramento": "Se vende a 140 en tandas grandes. El 21-12 había pocas a 140 y las siguientes a 299.",
+  "Fragmento de Maná Corrupto": "Se agota cada vez a 200. El 21-12 nadie lo vendía.",
+  "Huevo de Salamandra Abisal": "Se vendió a 8.500–11.000. El 21-12 había 8 en venta a 11.500–35.000: cada vez hay más oferta.",
+  "Esencia del Nigromante": "Casi sin compradores: del 15 al 21-12 casi no hubo ventas, ni a 50. Oferta más barata el 21-12: 150.",
+  "Núcleo de Raíz Viva": "Casi sin compradores: del 15 al 21-12 casi no hubo ventas, ni a 50. Oferta el 21-12: 400.",
+  "Corteza del Guardián": "Casi sin compradores: del 15 al 21-12 casi no hubo ventas, ni a 50. Hay cientos en venta a ~55.",
+  "Colmillo de Jabalí Velado": "Casi sin compradores: del 15 al 21-12 casi no hubo ventas, ni a 50. Hay cientos en venta a ~85.",
+  "Runa del Juramento": "Casi sin compradores: del 15 al 21-12 casi no hubo ventas, ni a 50. Oferta el 21-12: ~67.",
+  "Tela del Velo": "Casi sin compradores: del 15 al 21-12 casi no hubo ventas, ni a 50.",
+  "Fragmento de Hierro Tosco": "Casi sin compradores: del 15 al 21-12 casi no hubo ventas, ni a 50.",
+  "Sello Templario": "Casi sin compradores: del 15 al 21-12 casi no hubo ventas, ni a 50.",
+  "Escama Abisal": "Casi sin compradores: del 15 al 21-12 casi no hubo ventas, ni a 50.",
+  "Esencia Arcana": "Casi sin compradores: del 15 al 21-12 casi no hubo ventas, ni a 50.",
+  "Glándula del Manantial": "Casi sin compradores: del 15 al 21-12 casi no hubo ventas, ni a 50.",
+  "Fragmento del Corazón": "Casi sin compradores: del 15 al 21-12 casi no hubo ventas, ni a 50.",
+  "Acero Sombrío": "Pocas ventas sueltas, a ~130.",
+  "Cristal Consagrado Roto": "Pocas ventas sueltas, a ~300.",
+  "Piedra Arcana": "Oferta: 7–8.",
+  "Piel": "Nadie la vendía.",
+  "Paja": "Nadie la vendía.",
+  "Cosecha del Corazón Marchito": "Se vendió a 7.000 (11-12) y a 5.500 (14-12). El 21-12 estaba a ~5.000, casi al costo de la forja.",
+  "Armadura del Corazón Marchito": "Vendida a 7.000 (11-12).",
+  "Armadura del Colmillo": "Vendida a 5.500 (16-12).",
+  "Espada del Velo": "Legendaria en oferta a 6.000 (21-12).",
+  "Conjunto del Eclipse Arcano": "Vendido a 11.000; a 15.000 no (11-12).",
+  "Espada azul de los templarios": "Legendaria vendida a 1.000; a 2.000 no (11-12).",
+  "Guanteletes Eléctricos": "Oferta el 21-12: 85.000 legendarios sin mejora y 200.000 los +4.",
+  "Espada de las Mil Sombras": "Oferta: 160.000–200.000 (11-12) y 120.000 (21-12).",
+  "Anillo del Trineo": "Oferta: 95.000–120.000 (11-12) y 75.000–80.360 (21-12): baja a medida que salen más.",
+  "Corcel del Velo": "Oferta: 47.500–60.000 (11 y 15-12); el 21-12 pedían 150.000.",
+  "Daga Caprichosa": "Oferta: 50.000 (11-12, antes del nerf de la 0.5.9).",
+  "Colmillo de las Profundidades": "Oferta: 13.000–17.800 (11-12), sin ventas vistas.",
+  "Báculo de Oscuridad": "Oferta: 13.320–16.500 (11-12).",
+  "Réquiem del Velo": "Épico en oferta a 15.000 (11-12).",
+  "Báculo del Velo": "Oferta: 1.220 común, 4.770 épico, 6.320–10.000 legendario (11-12).",
+  "Reno de Nochebuena": "Oferta: 99.000 (11-12).",
+  "Conjunto de la Aurora Velada": "Oferta: 15.000–20.001.",
+  "Armadura de los Duendes de Hollín": "Oferta: 1.400–7.000 (11-12).",
+  "Armas del Veredicto": "Legendaria en oferta a 10.001 (11-12).",
+  "Armadura del Custodio": "Legendaria en oferta a 10.080 (11-12)."
+ }
+}

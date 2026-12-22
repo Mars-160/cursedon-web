@@ -1,0 +1,1156 @@
+{
+ "_info": "Objetos del cliente. materials: [nombre, rareza, tendero, apila, afinidades, catalizador, de dónde sale]; weapons: [nombre, daño, recarga, atributos, pasiva, precio base (null = sin dato), de dónde sale]; armors y rings: [nombre, atributos, pasiva, precio base, de dónde sale]; mounts: [nombre, precio base, de dónde sale]. texts: por objeto, fx (qué hace su pasiva o habilidad), note (otras notas de cómo funciona) y desc (el texto del juego); se editan en el panel de admin, «Textos de objetos».",
+ "materials": [
+  [
+   "Piel",
+   "c",
+   1,
+   45,
+   "Lig3 Fis3 Bes2",
+   "",
+   "Lobo (Costa) 100% (3–7); Licántropo 50% (3–7); cofre"
+  ],
+  [
+   "Paja",
+   "c",
+   2,
+   45,
+   "Lig2 Bes1",
+   "",
+   "Espantapájaros 100% (1–5); cofre"
+  ],
+  [
+   "Trozo de Armadura",
+   "c",
+   4,
+   15,
+   "Arm5 Pes3 Fis1",
+   "",
+   "Esqueleto guerrero (Costa) 100% (1–3)"
+  ],
+  [
+   "Piedra Arcana",
+   "r",
+   4,
+   35,
+   "Mag5 Arc4",
+   "",
+   "Esqueleto mago (Costa) 100% (1–2); Nigromante avanzado 100% (1–3); cofre"
+  ],
+  [
+   "Pergamino Arruinado",
+   "r",
+   null,
+   5,
+   "Arc5 Mag3 Mal1",
+   "",
+   "Nigromante inicial 100% (1–3); cofre"
+  ],
+  [
+   "Fragmento de Ritual",
+   "e",
+   null,
+   5,
+   "Mal4 Arc4 Mag2",
+   "",
+   "Cofre"
+  ],
+  [
+   "Núcleo de la Putrefacción",
+   "l",
+   null,
+   1,
+   "Mal6 Mag3 Bes2",
+   "gen::0",
+   "Primer nigromante 100% (1–3)"
+  ],
+  [
+   "Fragmento de Hoja Pesada",
+   "r",
+   null,
+   35,
+   "Fis4 Pes4 Arm1",
+   "",
+   "—"
+  ],
+  [
+   "Trozo de Arma Corrompida",
+   "r",
+   null,
+   1,
+   "Mal4 Fis3",
+   "",
+   "—"
+  ],
+  [
+   "Diente de Orco",
+   "c",
+   3,
+   25,
+   "Fis3 Bes3 Lig1",
+   "",
+   "Orco débil 100% (1–3); cofre"
+  ],
+  [
+   "Fragmento de Hierro Tosco",
+   "c",
+   5,
+   25,
+   "Fis4 Pes3 Arm2",
+   "",
+   "Orco guerrero 100% (1–3); esqueleto y guerrero de la gruta 35%; cofre"
+  ],
+  [
+   "Corazón Endurecido",
+   "r",
+   12,
+   5,
+   "Pes5 Bes3 Arm2",
+   "",
+   "Orco tanque 100%"
+  ],
+  [
+   "Insignia del Rey Orco",
+   "e",
+   30,
+   1,
+   "Fis5 Pes4 Arm3",
+   "",
+   "Rey orco Gorvak 100%"
+  ],
+  [
+   "Pelaje Velado",
+   "c",
+   4,
+   45,
+   "Bes4 Lig3",
+   "",
+   "Lobo velado 100%; cofre"
+  ],
+  [
+   "Colmillo de Jabalí Velado",
+   "c",
+   4,
+   45,
+   "Bes4 Fis3",
+   "",
+   "Jabalí velado 100%; cofre"
+  ],
+  [
+   "Raíz Corrompida",
+   "c",
+   null,
+   10,
+   "",
+   "",
+   "—"
+  ],
+  [
+   "Madera Resistente",
+   "c",
+   2,
+   20,
+   "",
+   "",
+   "—"
+  ],
+  [
+   "Refuerzo de Hierro",
+   "c",
+   null,
+   10,
+   "",
+   "",
+   "—"
+  ],
+  [
+   "Corteza del Guardián",
+   "c",
+   5,
+   40,
+   "Arm4 Pes3 Bes1",
+   "",
+   "Árbol guardián, estatua y guardián emboscada 75%"
+  ],
+  [
+   "Núcleo de Raíz Viva",
+   "r",
+   8,
+   15,
+   "Bes4 Arm3 Pes1",
+   "",
+   "Árbol guardián, estatua y guardián emboscada 20%; cofre"
+  ],
+  [
+   "Acero Sombrío",
+   "c",
+   5,
+   40,
+   "Fis5 Lig2",
+   "",
+   "Asesino del Velo 65%; cofre"
+  ],
+  [
+   "Tela del Velo",
+   "c",
+   7,
+   30,
+   "Lig5 Arm2",
+   "",
+   "Asesino del Velo 40%; cofre"
+  ],
+  [
+   "Fragmento de Maná Corrupto",
+   "c",
+   5,
+   40,
+   "Fue4 Mag3 Mal1",
+   "",
+   "Mago del Velo 70% (1–3)"
+  ],
+  [
+   "Esencia Arcana",
+   "r",
+   8,
+   15,
+   "Arc5 Mag3",
+   "",
+   "Mago del Velo 25%"
+  ],
+  [
+   "Placa del Juramento",
+   "c",
+   5,
+   40,
+   "Arm5 Pes3",
+   "",
+   "Templario 65% (1–3); cofre"
+  ],
+  [
+   "Sello Templario",
+   "r",
+   8,
+   15,
+   "Arm4 Pes2 Fis2",
+   "",
+   "Templario 20%"
+  ],
+  [
+   "Runa del Juramento",
+   "c",
+   7,
+   30,
+   "Arm4 Arc3",
+   "",
+   "Templario mago 55%"
+  ],
+  [
+   "Cristal Consagrado Roto",
+   "r",
+   8,
+   15,
+   "Hie5 Mag3",
+   "",
+   "Templario mago 20%; cofre"
+  ],
+  [
+   "Esencia del Nigromante",
+   "e",
+   12,
+   5,
+   "Mal3 Fis2",
+   "exc:esn:10",
+   "Nigromante 100%"
+  ],
+  [
+   "Fragmento del Corazón",
+   "r",
+   8,
+   15,
+   "Arm3 Arc2",
+   "exc:frc:10",
+   "Nigromante 25%"
+  ],
+  [
+   "Bendición del Corazón",
+   "l",
+   null,
+   1,
+   "Arm1",
+   "exc:ben:0",
+   "— (de misión, vinculada)"
+  ],
+  [
+   "Esencia del Velo",
+   "r",
+   3,
+   100,
+   "",
+   "",
+   "Evento del Corazón (~30 por vuelta)"
+  ],
+  [
+   "Escama Abisal",
+   "r",
+   9,
+   15,
+   "Bes2 Arm1",
+   "",
+   "Salamandra 100% (2–3); cofre"
+  ],
+  [
+   "Glándula del Manantial",
+   "e",
+   14,
+   5,
+   "Bes3 Fis2",
+   "exc:gla:0",
+   "Salamandra 35%; cofre"
+  ],
+  [
+   "Retazo de hollín",
+   "r",
+   5,
+   99,
+   "",
+   "",
+   "Portal de los goblins (Navidad, 3 por victoria)"
+  ]
+ ],
+ "weapons": [
+  [
+   "Filo de la Noche Roja",
+   26,
+   1.6,
+   {},
+   "Contra de la Noche Roja",
+   400,
+   "Regalo maldito del trineo (Navidad, 4%)"
+  ],
+  [
+   "Último Beso de Hyoika",
+   46,
+   1.4,
+   {},
+   "Beso de Sangre",
+   400,
+   "Hyoika (portales, Halloween) 100%"
+  ],
+  [
+   "Guanteletes Eléctricos",
+   18,
+   0.3,
+   {},
+   "",
+   250,
+   "Campeón (duelo; siempre legendarios)"
+  ],
+  [
+   "Réquiem del Velo",
+   28,
+   1.6,
+   {},
+   "Florecimiento Carmesí",
+   250,
+   "Nigromante 3%"
+  ],
+  [
+   "Espada de las Mil Sombras",
+   40,
+   2,
+   {
+    "F": 2,
+    "D": 2,
+    "C": 2
+   },
+   "",
+   180,
+   "Darkrass (duelo), vinculada"
+  ],
+  [
+   "Arco de Sangre",
+   26,
+   1,
+   {},
+   "Diezmo Carmesí",
+   170,
+   "Forja Astral"
+  ],
+  [
+   "Colmillo de las Profundidades",
+   40,
+   2,
+   {},
+   "Instinto Abisal",
+   160,
+   "Torven (oculto)"
+  ],
+  [
+   "Cosecha del Corazón Marchito",
+   28,
+   1.6,
+   {},
+   "Cosecha Florecida",
+   160,
+   "Torven (oculto)"
+  ],
+  [
+   "Alabarda de Hielo",
+   34,
+   2,
+   {},
+   "Escarcha acumulada",
+   140,
+   "Forja Astral"
+  ],
+  [
+   "Báculo de Luz Verde",
+   16,
+   1,
+   {
+    "I": 12
+   },
+   "Mantener: Santuario Viviente",
+   140,
+   "Madre Ysoria (rescate)"
+  ],
+  [
+   "Daga Caprichosa",
+   20,
+   0.75,
+   {
+    "D": 4
+   },
+   "Runas caprichosas",
+   140,
+   "La rana, vinculada"
+  ],
+  [
+   "Hacha del Heraldo",
+   56,
+   1.5,
+   {},
+   "Tajo de Ascuas",
+   null,
+   "Heraldo del Clan 50% (siempre legendaria)"
+  ],
+  [
+   "Filo del Eclipse",
+   36,
+   2,
+   {},
+   "Tajo del Eclipse",
+   140,
+   "Cofre"
+  ],
+  [
+   "Lanza del Eclipse",
+   38,
+   2,
+   {},
+   "",
+   140,
+   "Forja Astral"
+  ],
+  [
+   "Arco de Hielo",
+   25,
+   1,
+   {},
+   "Escarcha Acumulada",
+   130,
+   "Forja Astral"
+  ],
+  [
+   "Arco de Oscuridad",
+   25,
+   1,
+   {},
+   "Primer Susurro",
+   130,
+   "Forja Astral"
+  ],
+  [
+   "Armas del Veredicto",
+   20,
+   0.45,
+   {},
+   "",
+   120,
+   "Cofre del campamento goblin (rara 40%, épica 45%, legendaria 15%)"
+  ],
+  [
+   "Arco del Velo",
+   24,
+   1,
+   {},
+   "Flecha Etérea",
+   110,
+   "—"
+  ],
+  [
+   "Báculo de Hielo",
+   18,
+   1,
+   {
+    "I": 9
+   },
+   "Mantener: Estallido Glacial",
+   110,
+   "Forja Astral"
+  ],
+  [
+   "Báculo de Oscuridad",
+   21,
+   1,
+   {
+    "I": 8
+   },
+   "Mantener: Eclipse Interior",
+   110,
+   "Forja Astral"
+  ],
+  [
+   "Báculo de Sangre",
+   21,
+   1,
+   {
+    "I": 7
+   },
+   "Mantener: Orbe Hemático",
+   110,
+   "Forja Astral"
+  ],
+  [
+   "Báculo del Velo",
+   18,
+   1,
+   {
+    "I": 8
+   },
+   "Mantener: Eco del Velo",
+   110,
+   "Templario mago 4%"
+  ],
+  [
+   "Espada azul de los templarios",
+   28,
+   1.6,
+   {
+    "F": 2
+   },
+   "",
+   110,
+   "Templario 4%"
+  ],
+  [
+   "Lanza de la Arboleda",
+   30,
+   2,
+   {},
+   "",
+   110,
+   "Cofre"
+  ],
+  [
+   "Maza del Custodio",
+   28,
+   1.6,
+   {},
+   "",
+   110,
+   "Cofre"
+  ],
+  [
+   "Daga del Velo Sombrío",
+   14,
+   0.75,
+   {
+    "D": 3
+   },
+   "Acechador",
+   90,
+   "Asesino del Velo 4%"
+  ],
+  [
+   "Espada del Velo",
+   26,
+   1.6,
+   {},
+   "",
+   90,
+   "Torven"
+  ],
+  [
+   "Maza del Rey Gorvak",
+   28,
+   3,
+   {},
+   "Furia de Gorvak",
+   45,
+   "Rey orco Gorvak 50%"
+  ],
+  [
+   "Arco de Caza",
+   14,
+   1,
+   {},
+   "",
+   40,
+   "—"
+  ],
+  [
+   "Báculo del Último Sepulturero",
+   9,
+   1,
+   {
+    "I": 5
+   },
+   "Marchitar",
+   40,
+   "Cofre"
+  ],
+  [
+   "Lanza del Rey Goblin",
+   18,
+   2,
+   {},
+   "Codicia del Rey Goblin",
+   40,
+   "Rey goblin 25%"
+  ],
+  [
+   "Maza Goblin",
+   17,
+   1.6,
+   {},
+   "Codicia goblin",
+   22,
+   "Goblin cota de malla 35%"
+  ],
+  [
+   "Hacha Goblin",
+   15,
+   1.5,
+   {},
+   "Codicia goblin",
+   20,
+   "Goblin armado 35%"
+  ],
+  [
+   "Maza Orca",
+   19,
+   1.6,
+   {},
+   "Furia Orca",
+   20,
+   "Orco tanque 50%"
+  ],
+  [
+   "Daga de Hierro Recuperado",
+   16,
+   1,
+   {},
+   "",
+   16,
+   "Valhen"
+  ],
+  [
+   "Daga Goblin",
+   9,
+   1,
+   {},
+   "Codicia goblin",
+   15,
+   "Goblin débil 30%; goblin asesino 40%"
+  ],
+  [
+   "Devoralmas",
+   25,
+   2,
+   {},
+   "",
+   15,
+   "Primer nigromante 20%"
+  ],
+  [
+   "Hacha de Hierro Recuperado",
+   12,
+   1.4,
+   {},
+   "",
+   14,
+   "Valhen"
+  ],
+  [
+   "Espada del Liche",
+   21,
+   1.5,
+   {},
+   "",
+   14,
+   "—"
+  ],
+  [
+   "Espada Orca",
+   14,
+   1.4,
+   {},
+   "Furia Orca menor",
+   12,
+   "Orco guerrero 50%"
+  ],
+  [
+   "Espada de Hierro Recuperado",
+   8,
+   1.6,
+   {},
+   "",
+   10,
+   "Valhen"
+  ],
+  [
+   "Hacha Orca",
+   11,
+   1.5,
+   {},
+   "Furia Orca menor",
+   9,
+   "Orco débil 50%"
+  ],
+  [
+   "Foco Improvisado",
+   4,
+   1,
+   {
+    "I": 3
+   },
+   "",
+   7,
+   "Cofre"
+  ],
+  [
+   "Espada Incrustada",
+   15,
+   2,
+   {},
+   "",
+   7,
+   "—"
+  ],
+  [
+   "Daga de Aventurero",
+   4,
+   1,
+   {
+    "D": 2
+   },
+   "",
+   3,
+   "Lobo (Costa) 30%; Licántropo 30%"
+  ],
+  [
+   "Espada Básica",
+   6,
+   2,
+   {},
+   "",
+   2,
+   "—"
+  ],
+  [
+   "Filo del Sepulcro",
+   17,
+   1.5,
+   {},
+   "",
+   -40,
+   "Valhen (oculto)"
+  ]
+ ],
+ "armors": [
+  [
+   "Armadura de los Duendes de Hollín",
+   {
+    "C": 16,
+    "F": 7,
+    "D": 6
+   },
+   "Hollín en los talones",
+   200,
+   "Árbol de la plaza: 15 retazos (Navidad)"
+  ],
+  [
+   "Armadura del Corazón Marchito",
+   {
+    "C": 20,
+    "D": 4,
+    "I": 4
+   },
+   "",
+   160,
+   "Torven (oculto)"
+  ],
+  [
+   "Conjunto de la Aurora Velada",
+   {
+    "C": 16,
+    "I": 12
+   },
+   "Rocío del Alba",
+   140,
+   "Madre Ysoria (rescate)"
+  ],
+  [
+   "Armadura del Eclipse",
+   {
+    "C": 20,
+    "F": 3,
+    "D": 4
+   },
+   "",
+   110,
+   "Cofre"
+  ],
+  [
+   "Conjunto de la Escarcha",
+   {
+    "C": 13,
+    "I": 8
+   },
+   "Corazón de Escarcha",
+   110,
+   "Forja Astral"
+  ],
+  [
+   "Conjunto de la Llama Carmesí",
+   {
+    "C": 14,
+    "I": 7
+   },
+   "Sangre Encendida",
+   110,
+   "Forja Astral"
+  ],
+  [
+   "Conjunto del Eclipse Arcano",
+   {
+    "C": 12,
+    "I": 10
+   },
+   "Noche Interior",
+   110,
+   "Forja Astral"
+  ],
+  [
+   "Armadura del Colmillo",
+   {
+    "C": 19,
+    "F": 3,
+    "D": 3
+   },
+   "",
+   90,
+   "Torven"
+  ],
+  [
+   "Armadura del Custodio",
+   {
+    "C": 22,
+    "F": 3
+   },
+   "",
+   90,
+   "Torven"
+  ],
+  [
+   "Armadura del Explorador Velado",
+   {
+    "C": 15,
+    "D": 8
+   },
+   "",
+   90,
+   "Torven"
+  ],
+  [
+   "Vestimenta del Peregrino",
+   {
+    "C": 14,
+    "D": 5
+   },
+   "",
+   90,
+   "Cofre"
+  ],
+  [
+   "Armadura de Valhen",
+   {
+    "C": 12,
+    "F": 2
+   },
+   "",
+   -35,
+   "Valhen"
+  ],
+  [
+   "Armadura del Sepulcro",
+   {
+    "C": 12,
+    "D": 5,
+    "F": 3
+   },
+   "",
+   -35,
+   "Valhen (oculto)"
+  ],
+  [
+   "Armadura Bendita",
+   {
+    "C": 8,
+    "I": 4
+   },
+   "",
+   -35,
+   "No aparece en ningún botín"
+  ],
+  [
+   "Armadura de Bronce",
+   {
+    "C": 4
+   },
+   "",
+   -35,
+   "No aparece en ningún botín"
+  ],
+  [
+   "Armadura Pesada de Bronce",
+   {
+    "C": 8,
+    "D": -2
+   },
+   "",
+   -35,
+   "No aparece en ningún botín"
+  ],
+  [
+   "Armadura Ligera",
+   {
+    "C": 3,
+    "D": 5
+   },
+   "",
+   -35,
+   "No aparece en ningún botín"
+  ],
+  [
+   "Armadura de Nhal'Kor",
+   {
+    "C": 14,
+    "F": 3
+   },
+   "",
+   -35,
+   "Nhal'Kor 100%"
+  ]
+ ],
+ "rings": [
+  [
+   "Anillo del Juramento Quebrado",
+   {},
+   "Voluntad Inquebrantable",
+   140,
+   "Cofre"
+  ],
+  [
+   "Anillo de la Constelación Rota",
+   {},
+   "Resonancia Astral",
+   110,
+   "Cofre"
+  ],
+  [
+   "Anillo del Acechador",
+   {},
+   "Primer Sangrado",
+   110,
+   "Cofre"
+  ],
+  [
+   "Anillo del Último Brote",
+   {},
+   "Renacimiento",
+   90,
+   "Cofre"
+  ],
+  [
+   "Anillo de Furia",
+   {},
+   "",
+   25,
+   "Cofre"
+  ],
+  [
+   "Anillo del instinto",
+   {},
+   "Instinto de supervivencia",
+   25,
+   "Licántropo 100%"
+  ],
+  [
+   "Anillo Básico",
+   {
+    "V": 2,
+    "M": 5
+   },
+   "",
+   6,
+   "—"
+  ],
+  [
+   "Anillo de Embestida",
+   {
+    "V": 1,
+    "D": 2
+   },
+   "",
+   6,
+   "Espantapájaros 20%; cofre"
+  ],
+  [
+   "Anillo de Fuego",
+   {
+    "F": 2,
+    "I": 5
+   },
+   "",
+   6,
+   "Esqueleto mago (Costa) 40%"
+  ],
+  [
+   "Anillo de Calavera",
+   {},
+   "",
+   -30,
+   "—"
+  ],
+  [
+   "Anillo de Murciélago Gigante",
+   {},
+   "Gárgola",
+   -30,
+   "—"
+  ],
+  [
+   "Anillo del Báculo",
+   {},
+   "",
+   -30,
+   "—"
+  ],
+  [
+   "Anillo del Jinete Calabaza",
+   {},
+   "Corcel Calabaza",
+   -30,
+   "Árbol embrujado (Halloween)"
+  ],
+  [
+   "Anillo del Reflector",
+   {},
+   "",
+   -30,
+   "Encargo de Umbra (200 de oro)"
+  ],
+  [
+   "Anillo del Trineo",
+   {},
+   "Trineo de Nochebuena",
+   -30,
+   "Regalo maldito del trineo (Navidad, 10%)"
+  ]
+ ],
+ "mounts": [
+  [
+   "Dragón Acechador",
+   5000,
+   "No aparece en el botín del cliente (¿tienda, pase o códigos?)"
+  ],
+  [
+   "Dragón Escarlata",
+   5000,
+   "No aparece en el botín del cliente (¿tienda, pase o códigos?)"
+  ],
+  [
+   "Corcel del Velo",
+   2500,
+   "No aparece en el botín del cliente (¿tienda, pase o códigos?)"
+  ],
+  [
+   "Huevo de Salamandra Abisal",
+   1500,
+   "Salamandra 5%; cae siempre épico (5.250 al tendero). 30 h para eclosionar y 20 h para crecer"
+  ],
+  [
+   "Reno de Nochebuena",
+   -40,
+   "Regalo de Navidad, vinculado"
+  ]
+ ],
+ "upgradeUse": {
+  "pelaje velado": "Torven lo pide en todas las mejoras: 5 / 10 / 15 / 50 / 100 / 200 de +1 a +6 (380 en total). Es la demanda más constante del mercado.",
+  "placa del juramento": "Torven pide 2 para +2 y 50 / 100 / 200 para +4 a +6 (352 en total).",
+  "fragmento de mana corrupto": "Torven pide 2 para +3 y 50 / 100 / 200 para +4 a +6 (352 en total).",
+  "piel": "Valhen pide 5 / 10 / 15 de +1 a +3.",
+  "trozo de armadura": "Valhen pide 2 para +2.",
+  "piedra arcana": "Valhen pide 2 para +3."
+ },
+ "missions": {
+  "colmillo de jabali velado": "La misión «La sangre del bosque» pide 5.",
+  "madera resistente": "La misión «El puente quebrado» pide 6.",
+  "esencia del velo": "Se aporta al brasero de Odrik (top de aportes, hasta 1.000 por jugador al día). No entra en la forja.",
+  "retazo de hollin": "Con 15, el árbol de la plaza da la Armadura de los Duendes de Hollín (Navidad). No entra en la forja."
+ },
+ "texts": {
+  "Guanteletes Eléctricos": {
+   "fx": "Combo de tres golpes con tiempos fijos (1,28 s): jab, cross en área (×1,15) y gancho (×1,7); el jab y el gancho dan hasta a 3 enemigos. Embestida (cargar y soltar): ×9 del golpe a todo lo que cruzas en 8 m; arrastra a los enemigos (menos a los jefes) y cuesta 30 de maná.",
+   "note": "La Destreza no les sube la velocidad: su combo va con tiempos fijos. La Inteligencia sí ayuda, porque da el maná de la embestida."
+  },
+  "Último Beso de Hyoika": {
+   "note": "Pega hasta a 5 enemigos. La Destreza le sube la velocidad ×1,6, con tope en Destreza 46 (las demás armas topan en 38)."
+  },
+  "Hacha del Heraldo": {
+   "fx": "+120 de daño cada 14 s. Además, cada golpe tiene un 30% de quemar al enemigo (6 de daño durante 4 s).",
+   "note": "Pega hasta a 4 enemigos por golpe. La Destreza le sube la velocidad ×1,6, con tope en Destreza 46: unos 2,5 golpes por segundo. La suelta el Heraldo del Clan (50%)."
+  },
+  "Daga Caprichosa": {
+   "fx": "El crítico de esta pasiva pega ×2 (antes de la 0.5.9 pegaba ×4).",
+   "note": "En la 0.5.9 también bajó su daño de 32 a 20 y su recarga subió de 0,65 a 0,75 s."
+  },
+  "Báculo de Luz Verde": {
+   "fx": "Cura al grupo un 5% de la vida por segundo durante 6 s."
+  },
+  "Báculo de Oscuridad": {
+   "fx": "Baja hasta un 15% el daño que hace el jefe."
+  },
+  "Báculo del Último Sepulturero": {
+   "fx": "Mantén el rayo (alcance 20 m, 6 de maná por segundo) para marchitar al enemigo 8 s desde el último toque. Cada golpe de cualquier jugador le abre una grieta: +4% de daño recibido, hasta 5 (+20%), también en jefes. El golpe que abre la grieta no la aprovecha, así que el +20% empieza en el 6.º golpe.",
+   "note": "Las bolas abren grietas; los pulsos del rayo hacen daño pero no. Si Marchitar se acaba, vuelve a 0. Dos báculos no pasan de +20%. La rareza y la mejora solo cambian su daño, no el 4%, el 20% ni los 8 s."
+  },
+  "Lanza del Rey Goblin": {
+   "fx": "+3% de oro por cada kill."
+  },
+  "Hacha Goblin": {
+   "fx": "+1% de oro por cada kill."
+  },
+  "Maza Goblin": {
+   "fx": "+0,5% de oro por cada kill."
+  },
+  "Daga Goblin": {
+   "fx": "+0,2% de oro por cada kill."
+  },
+  "Anillo del Trineo": {
+   "fx": "Es una montura voladora."
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "cursedon-web",
+  "version": "1.1.0",
+  "description": "Guía de la comunidad de Cursedon: Grimorio, build, forja, clanes, mercado y farmeo. Creada por Mars.",
+  "author": "Mars",
+  "private": true,
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "validate": "node tools/validate-data.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

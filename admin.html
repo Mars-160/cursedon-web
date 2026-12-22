@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#111513">
+<title>Panel de admin · Cursedon</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+<header class="top">
+  <div class="wrap hd">
+    <a class="brand" href="./" aria-label="Volver a la página">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 36 11v18L20 38 4 29V11z" fill="#3b1522" stroke="#e0525a" stroke-width="2"/><path d="M27 14.5a9 9 0 1 0 0 11" fill="none" stroke="#ece6d8" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="2.6" fill="#e0525a"/></svg>
+      <span><b>Cursedon</b><small>Panel de admin</small></span>
+    </a>
+    <div class="hd-r">
+      <a class="btn" href="./">Ver la página</a>
+      <a class="btn pri" href="./?preview=1" target="_blank" rel="noopener">Ver con mis cambios</a>
+    </div>
+  </div>
+</header>
+<main class="wrap adm-main">
+  <div class="card adm-intro">
+    <b>Así funciona</b>
+    <ol>
+      <li><b>Edita aquí.</b> Cada cambio se guarda como borrador en este navegador; nadie más lo ve.</li>
+      <li><b>Míralo</b> con «Ver con mis cambios»: abre la página con tus borradores.</li>
+      <li><b>Publícalo</b> en la sección Publicar: descarga los archivos y súbelos a GitHub, o publícalos directo con tu token.</li>
+    </ol>
+    <p class="note">Los jugadores no necesitan cuenta. La página solo cambia cuando se suben los archivos a GitHub, así que nadie puede tocarla sin acceso a tu repositorio.</p>
+  </div>
+  <div class="adm-cols">
+    <nav class="adm-nav" id="aNav" aria-label="Secciones del panel"></nav>
+    <section class="adm-body" id="aBody" aria-live="polite"><div class="boot-inline"><span class="spin" aria-hidden="true"></span>Cargando los datos…</div></section>
+  </div>
+</main>
+<div class="toast" id="aToast" role="status" hidden></div>
+<script src="js/lib/validate-data.js"></script>
+<script src="js/admin/admin.js" defer></script>
+</body>
+</html>

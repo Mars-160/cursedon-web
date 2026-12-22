@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursedon · Datos del juego</title>
+<meta name="description" content="Guía de la comunidad de Cursedon hecha por Mars: Grimorio de objetos, mobs y botín, calculadora de build, forja, clanes, mercado y ruta de farmeo, con datos del cliente 0.5.9.">
+<meta name="author" content="Mars">
+<meta name="theme-color" content="#111513">
+<meta property="og:title" content="Cursedon · Datos del juego, por Mars">
+<meta property="og:description" content="Grimorio, build, forja, clanes, mercado y farmeo de Cursedon en un solo lugar. Hecho por Mars para la comunidad.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="claude:search" content="Guía de la comunidad hecha por Mars con los datos del RPG de fantasía oscura Cursedon (PBE, cliente 0.5.9) para cualquier jugador. Tiene el Grimorio (objetos, mobs y botín) con un buscador con ficha de cada objeto (precio, atributos, de dónde sale, recetas) y herramientas: simulador de forja, ganancia de forjar para vender, calculadora de build, página de clanes con el Heraldo del Clan, comparadores de armas y armaduras, mobs a tu nivel, suerte en los drops, precio del tendero, planificador de farmeo y calculadora de XP. Tablero oscuro ilustrado con pestañas, al estilo de una wiki de juego.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<script src="js/lib/stack-labels.js"></script>
+</head>
+<body>
+<div class="preview-bar" id="previewBar" hidden>Vista previa del panel de admin: estás viendo cambios sin publicar. <a href="./">Salir de la vista previa</a></div>
+<div class="boot" id="boot" role="status"><span class="spin" aria-hidden="true"></span>Cargando el Grimorio…</div>
+<a class="skip" href="#resumen" id="skip">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap hd">
+    <a class="brand" href="#resumen" aria-label="Cursedon, ir al resumen">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 36 11v18L20 38 4 29V11z" fill="#3b1522" stroke="#e0525a" stroke-width="2"/><path d="M27 14.5a9 9 0 1 0 0 11" fill="none" stroke="#ece6d8" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="2.6" fill="#e0525a"/></svg>
+      <span><b>Cursedon</b><small>Datos del juego para jugadores · por Mars</small></span>
+    </a>
+    <div class="hd-r"><div class="hd-auth" id="hdAuth" hidden></div><a class="chip" id="hdChip" href="#parche" title="Ver las notas del último parche">Cliente PC 0.5.9 · build 38</a></div>
+  </div>
+  <nav class="wrap tabs" aria-label="Secciones">
+    <a href="#resumen"><svg class="ic" aria-hidden="true"><use href="#x-moon"/></svg>Inicio</a><a href="#parche"><svg class="ic" aria-hidden="true"><use href="#x-patch"/></svg>Último parche</a><a href="#grimorio"><svg class="ic" aria-hidden="true"><use href="#x-book"/></svg>Grimorio</a><a href="#forja"><svg class="ic" aria-hidden="true"><use href="#s-anvil"/></svg>Forja</a><a href="#build"><svg class="ic" aria-hidden="true"><use href="#a-chest"/></svg>Build</a><a href="#clanes"><svg class="ic" aria-hidden="true"><use href="#x-flag"/></svg>Clanes</a><a href="#mercado"><svg class="ic" aria-hidden="true"><use href="#x-scale"/></svg>Mercado</a><a href="#farmeo"><svg class="ic" aria-hidden="true"><use href="#x-map"/></svg>Farmeo y ruta</a><a href="#progresion"><svg class="ic" aria-hidden="true"><use href="#x-xp"/></svg>Rankings</a><a href="#calendario"><svg class="ic" aria-hidden="true"><use href="#e-sleigh"/></svg>Calendario</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<!-- RESUMEN -->
+<section id="resumen" class="view">
+  <div class="notice" id="notice" hidden role="status"><span id="noticeT"></span><button type="button" class="pm" id="noticeX" aria-label="Cerrar el aviso">✕</button></div>
+  <div class="banner hero"><img src="img/hero.webp" alt="Ilustración: un nigromante encapuchado con un báculo encendido bajo una luna roja, en un bosque muerto" width="1600" height="640" loading="eager" decoding="async"><div class="bt">
+    <h1>Investiga cualquier objeto de Cursedon y mejora tus números</h1>
+    <p class="lead">Objetos, mobs, botín, forja, mercado y atributos sacados del cliente PC 0.5.9, con calculadoras para decidir qué farmear, qué forjar, qué vender y qué equiparte. Es una beta: un parche puede cambiar cualquier número.</p>
+    <p class="byline" id="byline">Guía de la comunidad creada por <b>Mars</b></p>
+    <div class="gsr"><label for="gQ">Busca un objeto o un mob <kbd class="kb">/</kbd></label><input type="search" id="gQ" placeholder="Escama, Réquiem, salamandra…" autocomplete="off"><div id="gRes" class="gres"></div></div>
+  </div></div>
+  <div class="welcome" id="welcome" hidden>
+    <div class="wt"><b>¿Primera vez aquí?</b><small>Tres cosas para empezar</small></div>
+    <a href="#grimorio" data-to="gQ2" class="wstep"><span class="bn">1</span><span>Busca cualquier objeto o mob en el Grimorio</span></a>
+    <a href="#build" data-to="calc" class="wstep"><span class="bn">2</span><span>Arma tu build con un toque</span></a>
+    <a href="#farmeo" data-to="plan" class="wstep"><span class="bn">3</span><span>Mira cuánta XP y oro sacas por hora</span></a>
+    <button type="button" class="pm" id="welcomeX" aria-label="Cerrar la bienvenida">✕</button>
+  </div>
+  <a class="upd" href="#parche"><span class="medal" style="--ac:#e0525a"><svg class="ic" aria-hidden="true"><use href="#x-patch"/></svg></span><span><b id="updT">Último parche</b><small id="updS"></small></span><span class="go">Ver qué cambia →</span></a>
+  <div class="card">
+    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#ff8a3d"><use href="#s-anvil"/></svg>Herramientas</h3><p>Calculadoras con las fórmulas del juego. Cada una se abre en su sección.</p></header>
+    <div class="tools" id="tools"></div>
+  </div>
+  <div class="card">
+    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#d6a640"><use href="#x-xp"/></svg>Consejos para mejorar tus números</h3><p>Lo que más rinde según los datos del juego.</p></header>
+    <div class="tips">
+      <div class="tip feat"><img src="img/ruta.webp" alt="Ilustración: un camino con faroles que se pierde en el bosque" width="1600" height="380" loading="lazy" decoding="async"><div>
+        <span class="pill good">Ruta recomendada</span>
+        <b>La Arboleda del Velo en 5 paradas</b>
+        <p>Una vuelta toma 10–11 minutos: empiezas por el Nigromante, que da más de la mitad de la XP, y dejas el campamento bandido para el final. Con 4 vueltas por hora es lo que más XP da.</p>
+        <div class="minis"><span><b>112.650</b> XP por vuelta</span><span><b>49</b> kills</span><span><b>~428.000</b> XP por hora</span></div>
+        <a href="#farmeo" data-to="rmap">Ver la ruta y su mapa →</a>
+      </div></div>
+      <div class="tip"><span class="medal" style="--ac:#ff8a3d"><svg class="ic" aria-hidden="true"><use href="#s-hammer"/></svg></span><div><b>Mejora tu arma a +3 siempre</b><p>De +1 a +3 cuesta 160 de oro y suma +12 de daño por golpe. Con Valhen se paga con Piel, Trozos de armadura y Piedras arcanas.</p><a href="#forja" data-to="mejoras">Ver las mejoras →</a></div></div>
+      <div class="tip"><span class="medal" style="--ac:#e0525a"><svg class="ic" aria-hidden="true"><use href="#w-dagger"/></svg></span><div><b>Destreza: 38 para la velocidad, más para el crítico</b><p>La velocidad llega a su tope con 38 contando el equipo. Desde la 0.5.9 cada punto da además 0,3% de crítico, y con dagas, arcos y guanteletes también suma daño.</p><a href="#build" data-to="calc">Probar tu build →</a></div></div>
+      <div class="tip"><span class="medal" style="--ac:#5fc8c0"><svg class="ic" aria-hidden="true"><use href="#a-chest"/></svg></span><div><b>Para usarla, la armadura común basta</b><p>La rareza no cambia los atributos de una armadura: la legendaria solo vale más al venderla. 1 Placa del juramento en Torven da la Armadura del Custodio.</p><a href="#build" data-to="acmp">Comparar armaduras →</a></div></div>
+      <div class="tip"><span class="medal" style="--ac:#b06cff"><svg class="ic" aria-hidden="true"><use href="#g-ess"/></svg></span><div><b>Usa catalizadores en la forja</b><p>Con 1 Esencia del Nigromante, 1 Glándula o 1 Fragmento del Corazón en la mesa de Torven sale su objeto oculto al 100%; lo demás solo suma masa para la rareza.</p><a href="#forja" data-to="sim">Abrir el simulador →</a></div></div>
+      <div class="tip"><span class="medal" style="--ac:#d6a640"><svg class="ic" aria-hidden="true"><use href="#x-scale"/></svg></span><div><b>Vende lo que la gente usa</b><p>Esencias del Velo y material de mejoras (Pelaje, Placa, Fragmento de maná) se venden siempre. El resto del material casi no tiene compradores: no lo regales. Borra el campo de precio antes de escribir.</p><a href="#mercado" data-to="precios">Qué se vende y a cuánto →</a></div></div>
+      <div class="tip"><span class="medal" style="--ac:#d6a640"><svg class="ic" aria-hidden="true"><use href="#x-crown"/></svg></span><div><b>Las diarias salen solas farmeando</b><p>2 jefes, 50 kills o 1.500 de oro son más o menos una vuelta de la ruta. Mira el tablero de cada día antes de salir.</p><a href="#calendario" data-to="cDaily">Ver las diarias →</a></div></div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <header><h3 class="nm"><svg class="ic" aria-hidden="true"><use href="#x-kill"/></svg>Lo que hay que saber</h3><p>Reglas del juego que más cuestan si no se conocen.</p></header>
+      <div class="scroll"><table class="stack"><thead><tr><th>Tipo</th><th>Regla</th></tr></thead><tbody>
+        <tr><td><span class="pill crit">Cuidado</span></td><td><b>Morir quita el 20% de la XP del nivel actual.</b> A nivel 57, cerca de subir, son hasta ~540.000 XP (casi 5 vueltas). Lo arriesgado, justo después de subir.</td></tr>
+        <tr><td><span class="pill crit">Cuidado</span></td><td><b>El oro de tus ventas no cuenta hasta que tocas «Cobrar ganancias».</b> Y un pedido de compra abierto saca su oro de la bolsa: te baja en el ranking.</td></tr>
+        <tr><td><span class="pill warn">Atención</span></td><td><b>El Nigromante reaparece a los 15 min de reloj real</b>, y solo si nadie está a menos de 30 m de su punto. No lo esperes parado encima.</td></tr>
+        <tr><td><span class="pill warn">Atención</span></td><td><b>Los mobs suben con tu nivel:</b> +5% de vida y +3% de daño por nivel (jefes +8% y +5%) hasta un tope. La ruta se vuelve más lenta al subir.</td></tr>
+        <tr><td><span class="pill warn">Atención</span></td><td><b>Un pedido acepta rareza igual o mayor.</b> Si vendes un épico a un pedido de raro, cobras precio de raro.</td></tr>
+        <tr><td><span class="pill info">Dato</span></td><td><b>La rareza no cambia los atributos de las armaduras</b>, solo su precio. En armas sube el daño base (×1,10 / ×1,25 / ×1,40).</td></tr>
+        <tr><td><span class="pill warn">Atención</span></td><td><b>La 0.5.9 te deja recuperar tus puntos gratis una sola vez.</b> Decide tu build antes de aceptarlo: después cuesta 15.000 (Poción del Olvido).</td></tr>
+        <tr><td><span class="pill info">Dato</span></td><td><b>Desde la 0.5.9 los mobs reaparecen con el reloj real:</b> pausar o salir del juego entre vueltas ya no detiene la cuenta.</td></tr>
+        <tr><td><span class="pill info">Dato</span></td><td><b>Las pociones curan además el 10% de tu vida máxima</b> (hasta el 26% con las mejoras de Maika). Se apilan hasta 50.</td></tr>
+        <tr><td><span class="pill info">Dato</span></td><td><b>No hay pociones ni objetos que den más XP.</b> En grupo, la XP, el oro y la baja son de quien da el último golpe.</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card" id="hoy">
+      <header><h3 class="nm"><svg class="ic" aria-hidden="true"><use href="#x-moon"/></svg>Hoy</h3><p id="hoyDia"></p></header>
+      <div id="hoyList"></div>
+      <div class="tiles" id="hoyCount"></div>
+      <p class="note">Tablero de diarias calculado a partir del cliente (es el mismo para todos). Horas en hora de Colombia (UTC−5).</p>
+    </div>
+  </div>
+</section>
+
+<!-- PARCHE -->
+<section id="parche" class="view" hidden>
+  <div class="banner"><img src="img/parche.webp" alt="Ilustración: el tablón de anuncios del pueblo con un pergamino sellado, de noche, junto a un farol" width="1600" height="380" loading="lazy" decoding="async"><div class="bt"><h2 id="pTitle">Último parche</h2>
+    <p class="lead" id="pLead"></p></div></div>
+  <div class="card">
+    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#e0525a"><use href="#x-patch"/></svg>En 30 segundos</h3><div class="chips" id="pnMeta"></div></header>
+    <div class="tiles" id="pTiles"></div>
+  </div>
+  <div class="card" id="pnotes">
+    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#d6a640"><use href="#x-wrench"/></svg>Notas del parche</h3><p>Primero lo que más afecta tus números. Toca un tema para ver solo esos cambios.</p></header>
+    <div class="fchips" id="pnF" role="group" aria-label="Filtrar las notas por tema"></div>
+    <div class="pnl" id="pnList"></div>
+    <button type="button" class="btn" id="pnMore"></button>
+    <p class="note" id="pSource"></p>
+  </div>
+  <div class="card" id="pimpact">
+    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#e0525a"><use href="#x-kill"/></svg>Qué cambia para tus números</h3><p>Lo que el parche toca en cada uno de los tres rankings.</p></header>
+    <div class="rks" id="pRanks"></div>
+    <p class="note" id="pRanksNote"></p>
+  </div>
+  <details class="more card" id="pPrev"><summary id="pPrevT">Parche anterior</summary><div class="mb"><ul class="clean" id="pPrevL"></ul></div></details>
+</section>
+
+<!-- GRIMORIO -->
+<section id="grimorio" class="view" hidden>
+  <div class="banner"><img src="img/grimorio.webp" alt="Ilustración: un grimorio abierto sobre un atril de piedra, con runas que flotan en la noche" width="1600" height="380" loading="lazy" decoding="async"><div class="bt"><h2>El Grimorio</h2>
+    <p class="lead">Todo lo que guarda la Arboleda en un solo libro: objetos, mobs y botín. Busca lo que quieras o abre un capítulo.</p>
+    <div class="gsr"><label for="gQ2">Busca en el Grimorio</label><input type="search" id="gQ2" placeholder="Escama, Hacha del Heraldo, lobo…" autocomplete="off"><div id="gRes2" class="gres"></div></div>
+  </div></div>
+  <div class="chaps" role="group" aria-label="Capítulos del Grimorio">
+    <button type="button" class="chapb" data-chap="objetos"><img src="img/objetos.webp" alt="" width="1600" height="380" loading="lazy" decoding="async"><span><b>Objetos</b><small id="chN1"></small></span></button>
+    <button type="button" class="chapb" data-chap="mobs"><img src="img/mobs.webp" alt="" width="1600" height="380" loading="lazy" decoding="async"><span><b>Bestiario</b><small id="chN2"></small></span></button>
+    <button type="button" class="chapb" data-chap="drops"><img src="img/drops.webp" alt="" width="1600" height="380" loading="lazy" decoding="async"><span><b>Botín</b><small id="chN3"></small></span></button>
+  </div>
+  <div class="chap" data-chap="objetos" id="g-objetos"><p class="lead chl">Materiales, armas, armaduras, anillos y monturas del cliente 0.5.9, con lo que paga el tendero y de dónde sale cada uno. Toca uno para abrir su ficha.</p>  <div class="card">
+    <div class="ctl">
+      <label class="fld" style="flex:1 1 260px">Buscar<input type="search" id="oQ" placeholder="Nombre, mob o lugar (p. ej. salamandra)"></label>
+      <div class="btns" id="oCat" role="group" aria-label="Categoría"></div>
+      <div class="btns" id="oView" role="group" aria-label="Vista"><button type="button" data-v="cards">Tarjetas</button><button type="button" data-v="tabla">Tabla</button></div>
+    </div>
+    <p class="note">Al escribir, la búsqueda mira en todas las categorías. Tendero: precio base × rareza (común ×1, rara ×2, épica ×3,5, legendaria ×6) + 15 por nivel de mejora. Materiales y pociones cuentan siempre como comunes. «Cofre» = uno de los 21 cofres fijos del mapa.</p>
+    <div id="oOut" style="display:grid;gap:22px"></div>
+  </div>
+</div>
+  <div class="chap" data-chap="mobs" id="g-mobs" hidden><p class="lead chl">La XP y el oro de cada mob son fijos. Lo que sube con tu nivel es su vida y su golpe.</p>  <div class="card">
+    <div class="ctl"><label class="fld">Tu nivel: <b id="mLvlV" style="color:var(--ink);font-size:18px">49</b><input type="range" id="mLvl" min="49" max="75" value="49"></label><p class="note" style="max-width:60ch">Vida y golpe calculados con la fórmula del código (<code>PartyLevelScaling</code>) a partir de los valores medidos a nivel 49. Haz clic en una columna para ordenar.</p></div>
+    <div class="scroll"><table id="mTable"></table></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <header><h3>XP por punto de vida a tu nivel</h3><p>Cuánta XP da cada punto de vida que le quitas. El más alto rinde más por golpe.</p></header>
+      <div class="bars" id="mXphp"></div>
+    </div>
+    <div class="card" id="respawn">
+      <header><h3 class="nm"><svg class="ic" aria-hidden="true"><use href="#x-clock"/></svg>Reaparición y nivel de los mobs</h3><p>Cada mob vuelve a su tiempo, contado desde que muere. Desde la 0.5.9 todos cuentan con el reloj real. <span class="pill info">0.5.9</span></p></header>
+      <details class="more"><summary>Ver los detalles</summary><div class="mb"><ul class="clean">
+        <li>Cada spawner tiene un tiempo fijo entre el mínimo y el máximo, y cuenta desde la muerte del mob.</li>
+        <li>Cuenta con el reloj real: abrir el menú de pausa o dejar el juego en segundo plano ya no la detiene. Al volver, lo que cumplió su tiempo reaparece. (En la 0.5.8 sí se congelaba; el Nigromante ya usaba reloj real.) <span class="pill info">0.5.9</span></li>
+        <li>En coop manda el reloj del anfitrión.</li>
+        <li>El spawner de la salamandra dice 30–40 min, pero el jefe lo cambia a 10 min.</li>
+        <li>Cada spawner paga una sola vez por cada 0,9 × su reaparición mínima. Si un mob «vuelve antes de tiempo» (por ejemplo, al reconectar), sale un aviso y matarlo no da XP, oro, botín ni baja.</li>
+        <li>Hay 9 árboles guardián (la ruta los usa todos) y 6 guardianes emboscada que caen de los árboles.</li>
+        <li>Cómo suben: por cada nivel tuyo por encima del nivel del mob, vida +5% (tope ×2,5) y daño +3% (tope ×1,9). Jefes: vida +8% (tope ×3,5) y daño +5% (tope ×2,2). Esqueletos y guerreros de la gruta no suben. En grupo cuenta la media entre el nivel más alto y el promedio.</li>
+      </ul></div></details>
+    </div>
+  </div>
+</div>
+  <div class="chap" data-chap="drops" id="g-drops" hidden><p class="lead chl">Probabilidades reales del cliente. Cada línea de botín se tira por separado, y las pociones caen en paquetes de 5.</p>  <div class="g3" id="dLoot"></div>
+  <div class="card">
+    <header><h3>Rareza del equipo que cae</h3><p>Armas que sueltan los mobs (Réquiem, Espada azul, Daga del Velo Sombrío…). El Báculo del Velo tiene su propia tabla.</p></header>
+    <div id="dRar" style="display:grid;gap:12px"></div>
+  </div>
+  <div class="card">
+    <header><h3>¿Cuántos kills para sacarlo?</h3><p>Kills necesarios para tener un 50%, 90% o 95% de sacar al menos uno, y cuántas vueltas de la ruta son.</p></header>
+    <div class="scroll"><table id="dRare"></table></div>
+  </div>
+  <div class="card" id="luck">
+    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#d6a640"><use href="#x-chest"/></svg>Calcula tu suerte</h3></header>
+    <div class="ctl">
+      <label class="fld">Drop<select id="dSel"></select></label>
+      <label class="fld">Vueltas de la ruta<input type="number" id="dRuns" min="1" max="999" value="10"></label>
+    </div>
+    <div class="tiles" id="dOut"></div>
+  </div>
+</div>
+</section>
+
+<!-- RUTA -->
+<section id="farmeo" class="view" hidden>
+  <div class="banner"><img src="img/ruta.webp" alt="Ilustración: un camino con faroles que se pierde en el bosque" width="1600" height="380" loading="lazy" decoding="async"><div class="bt"><h2>Farmeo y ruta recomendada</h2>
+    <p class="lead">La ruta recomendada por la Arboleda del Velo viene cargada. Toca una parada para quitarla, elige tu ritmo y mira cuánta XP, oro y kills sacas por hora.</p></div></div>
+  <div class="card" id="rmap">
+    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#62d18a"><use href="#x-map"/></svg>Ruta recomendada: la Arboleda del Velo en 5 paradas</h3><p>Aldea → Nigromante → templarios del camino → capilla y cementerio → mazmorra de la salamandra → bosque → campamento bandido → aldea. Una vuelta da 49 kills y 112.650 XP y toma 10–11 minutos. Esquema sin escala exacta.</p></header>
+    <div class="mapw" id="pMap"></div>
+    <div class="schips" id="rpStops" role="group" aria-label="Paradas de la vuelta"></div>
+    <p class="note mhint">Desliza el mapa hacia los lados para verlo completo.</p>
+    <p class="note">Toca una parada en el mapa o aquí abajo para quitarla o volver a ponerla: todo se recalcula.</p>
+  </div>
+  <div class="card" id="plan">
+    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#5fc8c0"><use href="#x-clock"/></svg>Tu ritmo</h3><p>Elige cada cuánto empiezas una vuelta. Lo que sobra de cada vuelta lo pasas en el pueblo: mercado, trineo o diarias.</p></header>
+    <div class="pgrid">
+      <div class="pctl">
+        <div class="btns" id="pace" role="group" aria-label="Ritmo"><button type="button" data-c="15">4 por hora</button><button type="button" data-c="20">3 por hora</button><button type="button" data-c="10.5">Sin esperar</button><button type="button" data-c="otro">Otro</button></div>
+        <p id="paceTxt" class="ptxt"></p>
+        <label class="fld" id="paceCustom" hidden>Una vuelta cada <b id="pMinV" style="color:var(--ink);font-size:18px">15</b> min<input type="range" id="pMin" min="10.5" max="40" step="0.5" value="15"></label>
+        <div class="hourw"><div class="hour" id="hour" role="img"></div><div class="hticks"><span>0</span><span>15</span><span>30</span><span>45</span><span>60 min</span></div></div>
+        <div class="legend"><span><span class="dot" style="background:var(--acc)"></span>En la ruta</span><span><span class="dot" style="background:#4a5a52"></span>En el pueblo</span></div>
+        <label class="chk"><input type="checkbox" id="pZone"> Mi clan manda la Arboleda: +10% de XP y de oro</label>
+      </div>
+      <div class="tiles" id="pOut"></div>
+    </div>
+    <div class="ds"><h3>Compara ritmos</h3><div class="bars" id="pCmp"></div></div>
+    <details class="more"><summary>Ajustar mob por mob</summary><div class="mb">
+      <div class="ctl"><div class="btns" id="fpPre" role="group" aria-label="Atajos"><button type="button" data-p="ruta">Ruta completa</button><button type="button" data-p="jefes">Solo jefes</button><button type="button" data-p="cero">Vaciar</button></div><label class="fld">Tu nivel<input type="number" id="fpL" min="49" max="75" value="49"></label></div>
+      <p class="note" id="fpLife"></p>
+      <div class="scroll"><table id="fpT" class="wide"></table></div></div></details>
+    <p class="note">Botín al tendero: lo que pagaría el NPC por lo que sueltan, de media y sin contar pociones. Árboles y estatuas tardan 15–20 min en reaparecer: con una vuelta cada 15 min están una vuelta sí y otra no. Desde la 0.5.9 todos los mobs reaparecen con el reloj real: pausar o salir del juego entre vueltas no detiene la cuenta.</p>
+  </div>
+  <div class="card">
+    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#62d18a"><use href="#p-forest"/></svg>Paso a paso</h3><p>Lo que da cada parada de la ruta completa. La barra es su parte de la XP de la vuelta.</p></header>
+    <ol class="steps" id="rSteps"></ol>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#d6a640"><use href="#x-xp"/></svg>Por qué funciona</h3></header>
+      <ul class="clean">
+        <li><b>Empieza por el Nigromante.</b> Da el 52% de la XP de la vuelta y reaparece a los 15 min de reloj real: lo encuentras listo en la vuelta siguiente.</li>
+        <li><b>La vuelta entra de sobra en esos 15 minutos.</b> Toma 10–11 min, y el resto lo pasas en el pueblo. Desde la 0.5.9 puedes incluso salir del juego: la reaparición sigue corriendo, y el teléfono avisa cuando despierta el Nigromante.</li>
+        <li><b>4 o 3 vueltas por hora.</b> Con 4 sacas ~90.000 XP más por hora. Con 3 encuentras siempre todos los árboles y estatuas y te quedan ~10 min más por hora para el mercado.</li>
+        <li><b>El campamento, una sola vez y al final.</b> Volver a pasar cuesta más tiempo que lo que da (10 kills y 5.800 XP).</li>
+        <li><b>Ten en cuenta:</b> a más nivel los mobs tienen más vida (mide tu vuelta con la <a href="#build" data-to="calc">calculadora de build</a>); el Nigromante no aparece si estás a menos de 30 m de su punto; morir quita el 20% de la XP del nivel.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#d6a640"><use href="#x-chest"/></svg>Lo que suelta cada vuelta</h3><p>Media de la ruta completa, con lo que paga el tendero y lo que sugiere el juego al publicar.</p></header>
+      <div class="scroll"><table id="pProd"></table></div>
+      <p class="note">Además: ~30 Esencias del Velo (+6 con el primer Nigromante del día). Todo al tendero: ~670 de oro por vuelta (263 de esa media son el huevo).</p>
+    </div>
+  </div>
+  <div class="card" id="valor">
+    <header class="nm"><span class="medal" style="--ac:#d6a640"><svg class="ic" aria-hidden="true"><use href="#x-coin"/></svg></span><div style="display:grid;gap:4px"><h3>¿Cuánto vale una vuelta?</h3><p>La ruta completa con los precios a los que se vende de verdad. Cambia los precios por los de hoy y se recalcula.</p></div></header>
+    <div class="ctl">
+      <label class="fld">Esencia del Velo<input type="number" id="vEss" min="0" value="350"></label>
+      <label class="fld">Pelaje<input type="number" id="vPel" min="0" value="140"></label>
+      <label class="fld">Placa<input type="number" id="vPla" min="0" value="140"></label>
+      <label class="fld">Fragmento de maná<input type="number" id="vFra" min="0" value="200"></label>
+    </div>
+    <div class="bars" id="vBars"></div>
+    <p class="note" id="vNote"></p>
+  </div>
+  <div class="card" id="fuera">
+    <header class="nm"><span class="medal" style="--ac:#5fc8c0"><svg class="ic" aria-hidden="true"><use href="#x-map"/></svg></span><div style="display:grid;gap:4px"><h3>¿Y fuera de la ruta? <span class="pill info">0.5.9</span></h3><p>Todo lo que hay en el mapa según el cliente 0.5.9. Fuera de la Arboleda no hay nada que valga la pena para XP ni para oro.</p></div></header>
+    <div class="tiles">
+      <div class="tile"><svg class="ic" aria-hidden="true"><use href="#x-map"/></svg><span>Toda la Costa</span><b>~2.100</b><small>XP por pasada completa: el 1,9% de una vuelta de la ruta</small></div>
+      <div class="tile"><svg class="ic" aria-hidden="true"><use href="#e-goblin"/></svg><span>Campamento goblin (Brutal)</span><b>6.480</b><small>XP y 13 kills por partida; se repite y está junto a la ruta</small></div>
+      <div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-emb"/></svg><span>6 guardianes emboscada</span><b>2.700</b><small>XP (450 cada uno), cada 25–35 min</small></div>
+      <div class="tile"><svg class="ic" aria-hidden="true"><use href="#e-portal"/></svg><span>Portal de Navidad</span><b>~3.100</b><small>XP por victoria, hasta el 6 de enero</small></div>
+    </div>
+    <ul class="clean">
+      <li><b>El campamento goblin cabe en los minutos libres de cada vuelta.</b> Está a ~170 m del Nigromante. Por minuto da mucho menos que la ruta, pero esos minutos hoy no dan nada: si una partida Brutal dura unos 5 min, una por vuelta sumaría ~6% más de XP por hora, más el oro de la apuesta y el cofre. Falta cronometrar una partida.</li>
+      <li><b>Los guardianes emboscada</b> caen de los árboles cuando pasas debajo (60 de daño), cerca de la capilla, el bosque y el campamento. Dan 1–2 esencias cada uno.</li>
+      <li>El mob más fuerte de la Costa (Nhal'Kor, 220 XP) da casi lo mismo que un lobo velado de la ruta (210).</li>
+    </ul>
+    <details class="more"><summary>Ver la Costa lugar por lugar</summary><div class="mb"><div class="scroll"><table class="wide">
+      <thead><tr><th>Lugar</th><th>Mobs</th><th class="n">XP por pasada</th><th class="n">Oro</th><th>Reaparición</th></tr></thead><tbody>
+      <tr><td>Bosque del inicio</td><td>15 lobos (12 XP)</td><td class="n">180</td><td class="n">~38</td><td>5–10 min</td></tr>
+      <tr><td>Espantapájaros</td><td>11 espantapájaros (25 XP)</td><td class="n">275</td><td class="n">~28</td><td>5–10 min</td></tr>
+      <tr><td>Cementerio de la Costa</td><td>5 esqueletos guerreros (35) y 3 magos (45)</td><td class="n">310</td><td class="n">~20</td><td>5–10 min</td></tr>
+      <tr><td>Catacumba</td><td>6 esqueletos, 2 nigromantes iniciales (100) y 1 avanzado (200)</td><td class="n">630</td><td class="n">~34</td><td>Pagan como mucho cada 5 min</td></tr>
+      <tr><td>Colonia orca (Gorvak)</td><td>4 oleadas: 6 orcos y el rey Gorvak (450)</td><td class="n">702</td><td class="n">~181</td><td>Se repite al terminar</td></tr>
+      <tr><td>Antes de la Veta</td><td>5 crawlers (35–45)</td><td class="n">195</td><td class="n">~12</td><td>Probablemente una sola vez</td></tr>
+      <tr><td>Nhal'Kor</td><td>Jefe (220 XP)</td><td class="n">220</td><td class="n">~90</td><td>Probablemente una sola vez</td></tr>
+      <tr><td>Licántropo</td><td>Sale tras matar 30 lobos (misión de la piel)</td><td class="n">90</td><td class="n">~32</td><td>Encuentro de misión</td></tr>
+    </tbody></table></div><p class="note">Lo repetible de la Costa suma ~2.100 XP y ~300 de oro por pasada completa, y obliga a recorrer media isla. Una vuelta de la ruta da 112.650 XP.</p></div></details>
+    <details class="more"><summary>Ver variantes de la ruta: XP por kill</summary><div class="mb"><div class="scroll"><table>
+      <thead><tr><th>Variante</th><th class="n">Kills</th><th class="n">XP por vuelta</th><th class="n">XP por kill</th></tr></thead><tbody>
+      <tr><td>Ruta completa</td><td class="n">49</td><td class="n">112.650</td><td class="n">2.299</td></tr>
+      <tr><td>Sin lobos ni jabalíes</td><td class="n">37</td><td class="n">110.050</td><td class="n">2.974</td></tr>
+      <tr><td>Sin lobos, jabalíes ni bandidos</td><td class="n">27</td><td class="n">104.250 (93%)</td><td class="n">3.861</td></tr>
+      <tr><td>Solo Nigromante, templarios y mazmorra</td><td class="n">18</td><td class="n">96.150 (85%)</td><td class="n">5.342</td></tr>
+    </tbody></table></div><p class="note">Quitar lobos, jabalíes y bandidos pierde solo el 7% de la XP y acorta la vuelta, pero con el Nigromante cada 15 min no da más vueltas por hora: sirve si usas el tiempo ahorrado en otra cosa. Para el ranking de kills, la ruta completa es mejor.</p></div></details>
+  </div>
+</section>
+
+
+<!-- FORJA -->
+<section id="forja" class="view" hidden>
+  <div class="banner"><img src="img/forja.webp" alt="Ilustración: un yunque y un martillo entre chispas" width="1600" height="380" loading="lazy" decoding="async"><div class="bt"><h2>Forja, mejoras y alquimia</h2>
+    <p class="lead">El simulador usa la fórmula exacta del cliente (<code>ForgeCalculator</code>): da las mismas probabilidades que la vista previa de la forja del juego. Úsala para confirmar antes de pagar.</p></div></div>
+  <div class="g3" id="fSmiths"></div>
+  <div class="card" id="sim">
+    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#ff8a3d"><use href="#s-anvil"/></svg>Simulador de forja</h3><p>Hasta 3 materiales distintos. Se consumen todas las unidades. Las que pide una misión activa no se pueden usar.</p></header>
+    <div class="btns" id="fSmith" role="group" aria-label="Herrero"></div>
+    <div id="fSlots" style="display:grid;gap:10px"></div>
+    <div><button class="btn" id="fClear" type="button">Vaciar la mesa</button></div>
+    <div id="fOut" style="display:grid;gap:14px"></div>
+  </div>
+  <div class="card" id="profit">
+    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#d6a640"><use href="#x-coin"/></svg>¿Forjar para vender?</h3><p>Elige una receta, pon lo que te cuesta cada material y a cuánto vendes el objeto. Si la receta no da el objeto al 100%, cuenta el costo por cada objeto que sí sale.</p></header>
+    <div class="ctl"><label class="fld" style="flex:1 1 320px">Receta<select id="prR"></select></label><label class="fld">Lo vendes a<input type="number" id="prV" min="0" step="100"></label></div>
+    <div class="ctl" id="prMats"></div>
+    <div class="tiles" id="prOut"></div>
+    <p class="note">Precio de cada material: por defecto, lo que paga el tendero (lo que dejas de ganar si no lo vendes). Cámbialo por lo que te cuesta en el mercado. Precio de venta por defecto: lo que se vio vender el 11-12 (Torven ~7.000, Forja Astral ~11.000); en Valhen, 2 × el tendero.</p>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <header><h3>La rareza depende de la masa</h3><p>Masa = suma de (cantidad^0,6 × rareza del material). Común pesa 1, rara 2,2, épica 4, legendaria 7. Torven y la Forja Astral; Valhen se topa en épica.</p></header>
+      <div id="fMass" style="display:grid;gap:6px"></div>
+      <div class="legend" id="fMassLeg"></div>
+    </div>
+    <div class="card">
+      <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#8fb8ff"><use href="#s-astral"/></svg>Cómo funciona la fórmula</h3><p>Peso, mezcla de afinidades, catalizadores y el truco del relleno.</p></header>
+      <details class="more"><summary>Ver la fórmula paso a paso</summary><div class="mb"><ul class="clean">
+        <li><b>Peso</b> de cada material = cantidad^0,6 × rareza. 10 unidades pesan 3,98; 20 pesan 6,03; 40 pesan 9,15.</li>
+        <li><b>Mezcla</b> = suma de peso × afinidades (Físico, Mágico, Ligero, Pesado, Armadura, Arcano, Bestia, Maldito, Hielo, Fuego).</li>
+        <li><b>Puede salir</b> un resultado si la mezcla tiene algo de cada afinidad suya que pese al menos la mitad de su afinidad mayor.</li>
+        <li><b>Probabilidad</b> = (mezcla · afinidades del resultado)², dividido por la suma de todos. Solo importan las proporciones.</li>
+        <li><b>Catalizadores:</b> con uno en la mesa solo salen los resultados ocultos que abre, y sale siempre el que más puntúa (100%). Si hay varios, cuentan solo los de mayor prioridad (Esencia del Nigromante y Fragmento del Corazón: 10).</li>
+        <li><b>Truco del relleno:</b> un material cuyas afinidades no abren ningún otro resultado sube la masa sin bajar la probabilidad.</li>
+        <li><b>La rareza solo sube el daño base de las armas</b> (×1 / 1,10 / 1,25 / 1,40). La mejora no se multiplica. En armaduras solo cambia el precio.</li>
+      </ul></div></details>
+    </div>
+  </div>
+  <div class="card">
+    <header><h3>Recetas de todo lo que se forja</h3><p>«Con la ruta»: la que pide menos vueltas de la ruta de 5 paradas. «Más barata»: con material de la Costa (Piel, Paja, Piedra arcana) o del mercado. «Solo para usarla»: sin buscar rareza. Las probabilidades las calcula el simulador; pulsa Probar para cargarla.</p></header>
+    <details class="more"><summary>Ver las 24 recetas</summary><div class="mb"><div class="scroll"><table id="fRec" class="stack"></table></div></div></details>
+    <p class="note">Con catalizadores: lo mejor son 4 Esencias del Nigromante (caen siempre: 4 vueltas), 2 Glándulas (35%: 5,7 vueltas) o 1 Fragmento del Corazón (25%). La Espada del Velo (Torven) y el Báculo de Oscuridad (Forja Astral) salen de la misma mezcla. El Arco del Velo nunca sale de la forja.</p>
+  </div>
+  <div class="g2">
+    <div class="card" id="mejoras">
+      <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#ff8a3d"><use href="#s-hammer"/></svg>Mejoras de armas</h3><p>Solo armas, siempre salen bien. Suman daño fijo, que la rareza no multiplica. Valhen hasta +3, Torven hasta +6.</p></header>
+      <div class="scroll"><table>
+        <thead><tr><th>Nivel</th><th class="n">Daño</th><th class="n">Oro</th><th>Valhen</th><th>Torven</th></tr></thead>
+        <tbody>
+          <tr><td>+1</td><td class="n">+3</td><td class="n">20</td><td>5 Piel</td><td>5 Pelaje velado</td></tr>
+          <tr><td>+2</td><td class="n">+4</td><td class="n">50</td><td>10 Piel + 2 Trozos de armadura</td><td>10 Pelaje + 2 Placas del juramento</td></tr>
+          <tr><td>+3</td><td class="n">+5</td><td class="n">90</td><td>15 Piel + 2 Piedras arcanas</td><td>15 Pelaje + 2 Fragmentos de maná</td></tr>
+          <tr><td>+4</td><td class="n">+6</td><td class="n">5.000</td><td>—</td><td>50 Pelaje + 50 Placas + 50 Fragmentos de maná</td></tr>
+          <tr><td>+5</td><td class="n">+7</td><td class="n">15.000</td><td>—</td><td>100 de cada uno</td></tr>
+          <tr><td>+6</td><td class="n">+8</td><td class="n">40.000</td><td>—</td><td>200 de cada uno</td></tr>
+          <tr><td><b>Total a +6</b></td><td class="n"><b>+33</b></td><td class="n"><b>60.160</b></td><td></td><td>380 Pelaje, 352 Placas, 352 Fragmentos de maná</td></tr>
+        </tbody></table></div>
+      <p class="note">+1 a +3 cuesta 160 de oro y da +12 por golpe: siempre conviene. +4 a +6 son 60.000 de oro por +21.</p>
+    </div>
+    <div class="card">
+      <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#62d18a"><use href="#x-potion"/></svg>Alquimia de Maika</h3><p>Cada experimento cuesta 500. Al acertar una fórmula, Maika vende esa poción a precio fijo. Estas son las 8 fórmulas: no hace falta experimentar a ciegas. Desde la 0.5.9 Maika también mejora tus pociones (12.000 y 40.000): <a href="#build" data-to="pocion">mira cuánto curan</a>.</p></header>
+      <details class="more"><summary>Ver las 8 fórmulas</summary><div class="mb"><div class="scroll"><table class="stack">
+        <thead><tr><th>Poción</th><th>Sustancias</th><th class="n">Precio</th><th>Efecto</th></tr></thead>
+        <tbody>
+          <tr><td>Vida mayor</td><td>Sangre de raíz + Sal de escarcha</td><td class="n">6</td><td>Cura 29</td></tr>
+          <tr><td>Maná mayor</td><td>Rocío lunar + Sal de escarcha</td><td class="n">7</td><td>Maná 29</td></tr>
+          <tr><td>Restablecimiento</td><td>Sangre de raíz + Rocío lunar + Sal de escarcha</td><td class="n">35.000</td><td>Restaura todo</td></tr>
+          <tr><td>Fuerza</td><td>Polvo de hueso + Ceniza del velo</td><td class="n">5.000</td><td>+15% de Fuerza 5 min</td></tr>
+          <tr><td>Destreza</td><td>Ámbar de savia + Ceniza del velo</td><td class="n">5.000</td><td>+15% de Destreza 5 min</td></tr>
+          <tr><td>Constitución</td><td>Sangre de raíz + Ceniza del velo</td><td class="n">5.000</td><td>+15% de Constitución 5 min</td></tr>
+          <tr><td>Inteligencia</td><td>Rocío lunar + Ceniza del velo</td><td class="n">5.000</td><td>+15% de Inteligencia 5 min</td></tr>
+          <tr><td>Olvido</td><td>Rocío lunar + Polvo de hueso + Ámbar de savia</td><td class="n">15.000</td><td>Devuelve todos los puntos de atributo</td></tr>
+        </tbody></table></div></div></details>
+      <p class="note">El tendero paga el 25%: la alquimia es un gasto, no una fuente de oro. No hay pociones de experiencia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLANES -->
+<section id="clanes" class="view" hidden>
+  <div class="banner"><img src="img/clanes.webp" alt="Ilustración: el estandarte de un clan con una luna creciente, entre antorchas y tiendas, de noche" width="1600" height="380" loading="lazy" decoding="async"><div class="bt"><h2>Clanes</h2>
+    <p class="lead">Lo que trae la 0.5.9 para los clanes: el Heraldo del Clan, el tesoro, los contratos y la guerra por zonas. Algunos números los maneja el servidor y no están en el cliente: aquí se avisa cuando falta un dato.</p></div></div>
+  <div class="tiles">
+    <div class="tile"><svg class="ic" aria-hidden="true"><use href="#x-flag"/></svg><span>Integrantes</span><b>50</b><small>como máximo por clan</small></div>
+    <div class="tile"><svg class="ic" aria-hidden="true"><use href="#x-coin"/></svg><span>Fundar un clan</span><b>350.000</b><small>de oro: te baja en el ranking</small></div>
+    <div class="tile"><svg class="ic" aria-hidden="true"><use href="#x-kill"/></svg><span>Heraldo del Clan</span><b>3 M</b><small>de vida + 300.000 por integrante</small></div>
+    <div class="tile"><svg class="ic" aria-hidden="true"><use href="#x-moon"/></svg><span>La Luna</span><b>Pronto</b><small>la montura del clan aún no llega</small></div>
+  </div>
+  <div class="card" id="heraldo">
+    <header class="nm"><span class="medal" style="--ac:#ff8a3d"><svg class="ic" aria-hidden="true"><use href="#x-flag"/></svg></span><div style="display:grid;gap:4px"><h3>Heraldo del Clan</h3><p>Jefe en grupo con una sola vida para todo el clan. Se invoca en el estandarte, junto a Kuina.</p></div></header>
+    <div class="g2">
+      <ul class="clean">
+        <li><b>Vida:</b> 3.000.000 + 300.000 por cada integrante del clan. Un clan de 50 se enfrenta a 18 millones.</li>
+        <li><b>Peleas de 5 minutos</b> como máximo. Se puede volver a invocar a los 2 minutos.</li>
+        <li><b>Cada golpe suyo te quita el 11% de tu vida máxima</b>, tengas la Constitución que tengas: 9 golpes seguidos te dejan al 1% y el 10.º te tumba. Las pociones, que ahora curan un % de tu vida, son tu defensa.</li>
+        <li><b>Premio:</b> oro y XP según el daño que hagas. Lo da el servidor al caer el Heraldo: el cliente no dice cuánto.</li>
+        <li><b>Botín:</b> 50% de soltar el Hacha del Heraldo (legendaria).</li>
+        <li>En un mundo caben hasta 8 jugadores: más de 8 no pelean a la vez.</li>
+      </ul>
+      <div class="hcalc">
+        <h4>¿Cuánto tarda tu clan?</h4>
+        <div class="ctl">
+          <label class="fld">Integrantes del clan <b id="hNv" class="big">10</b><input type="range" id="hN" min="1" max="50" value="10"></label>
+          <label class="fld">Pelean a la vez <b id="hPv" class="big">4</b><input type="range" id="hP" min="1" max="8" value="4"></label>
+          <label class="fld">Daño por segundo de cada uno<input type="number" id="hD" min="1" max="99999" value="140" style="width:8em"></label>
+          <button type="button" class="btn" id="hUse">Usar el de mi build</button>
+        </div>
+        <div class="tiles" id="hOut"></div>
+        <p class="note" id="hNote"></p>
+      </div>
+    </div>
+  </div>
+  <div class="card" id="hacha">
+    <header class="nm"><span class="medal" style="--ac:#ff8a3d"><svg class="ic" aria-hidden="true"><use href="#w-axe"/></svg></span><div style="display:grid;gap:4px"><h3>Hacha del Heraldo</h3><p>Legendaria. 50% de que la suelte el Heraldo del Clan.</p></div></header>
+    <div class="tiles">
+      <div class="tile"><svg class="ic" aria-hidden="true"><use href="#w-axe"/></svg><span>Daño base</span><b>56</b><small>el más alto de las hachas</small></div>
+      <div class="tile"><svg class="ic" aria-hidden="true"><use href="#x-clock"/></svg><span>Recarga</span><b>1,5 s</b><small>por golpe</small></div>
+      <div class="tile"><svg class="ic" aria-hidden="true"><use href="#x-kill"/></svg><span>Objetivos</span><b>4</b><small>enemigos por golpe</small></div>
+      <div class="tile"><svg class="ic" aria-hidden="true"><use href="#x-fire"/></svg><span>Quemadura</span><b>30%</b><small>de quemar 6 por segundo durante 4 s</small></div>
+      <div class="tile"><svg class="ic" aria-hidden="true"><use href="#x-xp"/></svg><span>Tajo de Ascuas</span><b>+120</b><small>de daño, cada 14 s</small></div>
+    </div>
+    <p id="hAxe"></p>
+    <p class="note">«Quemar 6 por 4 s»: el texto del juego no dice si son 6 por segundo o 6 en total; aquí se cuenta por segundo. <a href="#build" data-to="wcmp">Compárala con tus otras armas</a>.</p>
+  </div>
+  <div class="g2">
+    <div class="card" id="tesoro">
+      <header class="nm"><span class="medal" style="--ac:#d6a640"><svg class="ic" aria-hidden="true"><use href="#x-chest"/></svg></span><h3>Tesoro del clan</h3></header>
+      <ul class="clean">
+        <li>Los integrantes donan oro al tesoro.</li>
+        <li>Cada escalón que se llena da a <b>todo el clan</b> más XP y más oro, hasta el domingo siguiente.</li>
+        <li>Cuánto pide cada escalón y cuánto da lo manda el servidor: anótalo en el juego antes de donar.</li>
+        <li>Hay topes por semana, para lo que dona cada uno y para lo que toma el tesoro: lo que se pase, se devuelve.</li>
+        <li><span class="pill warn">Ranking de oro</span> Donar te resta ese oro. Si el bono de XP es grande, puede valer la pena para el ranking de nivel de todo el clan.</li>
+      </ul>
+    </div>
+    <div class="card" id="contratos">
+      <header class="nm"><span class="medal" style="--ac:#62d18a"><svg class="ic" aria-hidden="true"><use href="#x-map"/></svg></span><h3>Contratos del día</h3></header>
+      <ul class="clean">
+        <li>Encargos diarios para el clan.</li>
+        <li>Dan XP de clan, que sube el nivel del clan.</li>
+        <li>Cada uno que aporta recibe oro.</li>
+        <li>Con el nivel del clan llegará La Luna, la montura del clan.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" id="zonas">
+    <header class="nm"><span class="medal" style="--ac:#c9b8ff"><svg class="ic" aria-hidden="true"><use href="#x-map"/></svg></span><div style="display:grid;gap:4px"><h3>Guerra por zonas</h3><p>Cada XP que gana un integrante en una zona es un punto para el clan en esa zona. El clan con más puntos de la semana manda en esa zona la semana siguiente.</p></div></header>
+    <div class="g2">
+      <div class="zbox"><b>Arboleda del Velo</b><p>El pueblo, el campamento goblin y toda la ruta. Aquí se gana casi toda la XP del juego: una vuelta de la ruta son 112.650 puntos.</p></div>
+      <div class="zbox"><b>La Costa</b><p>Todo lo demás: el bosque del inicio, el cementerio y la catacumba de la Costa, la colonia orca, Nhal'Kor y las arenas de los portales (también el de Navidad, ~3.100 XP por victoria).</p></div>
+    </div>
+    <ul class="clean">
+      <li><b>Premio:</b> el clan que manda una zona tiene +10% de XP y de oro mientras está en ella. Cuenta dónde estás en el momento de ganar la XP o el oro.</li>
+      <li>La semana cierra el domingo, hacia las 19:00 (hora de Colombia).</li>
+      <li>Si otro clan junta más puntos esa semana, el bonus cambia de manos la siguiente.</li>
+    </ul>
+    <div class="ctl">
+      <label class="fld">Integrantes que farmean <b id="zNv" class="big">5</b><input type="range" id="zN" min="1" max="50" value="5"></label>
+      <label class="fld">Horas al día de cada uno <b id="zHv" class="big">3</b><input type="range" id="zH" min="0.5" max="12" step="0.5" value="3"></label>
+      <label class="fld">XP por hora<input type="number" id="zX" min="1" value="428400" style="width:8em"></label>
+    </div>
+    <div class="tiles" id="zOut"></div>
+    <p class="note">428.400 XP por hora es la ruta recomendada de la Arboleda a 4 vueltas por hora. Cuenta solo la XP que ganas en esa zona. <a href="#farmeo" data-to="plan">Ajusta tu XP por hora</a>.</p>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <header class="nm"><span class="medal" style="--ac:#efe3c0"><svg class="ic" aria-hidden="true"><use href="#x-moon"/></svg></span><h3>La Luna y lo demás</h3></header>
+      <ul class="clean">
+        <li><b>La Luna:</b> montura del clan, con el emblema del clan. Junta el botín y se puede montar. Se consigue al llegar el clan a cierto nivel; el juego dice que todavía no llegó a esta versión.</li>
+        <li>Hasta 50 integrantes, descripción del clan y «visto hace…» en la lista de miembros.</li>
+        <li>Fundar un clan cuesta 350.000 de oro.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <header class="nm"><span class="medal" style="--ac:#e0525a"><svg class="ic" aria-hidden="true"><use href="#x-crown"/></svg></span><h3>El clan y los rankings</h3></header>
+      <ul class="clean">
+        <li><b>Nivel:</b> el Heraldo da XP según tu daño; el tesoro y mandar la Arboleda (+10%) suben la XP de todo el clan.</li>
+        <li><b>Oro:</b> fundar el clan y donar al tesoro te bajan; el Heraldo y los contratos dan oro.</li>
+        <li><b>Kills:</b> farmear en grupo no suma: en la Arboleda, la XP, el oro y la baja son de quien da el último golpe.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MERCADO -->
+<section id="mercado" class="view" hidden>
+  <div class="banner"><img src="img/mercado.webp" alt="Ilustración: tiendas de mercaderes con faroles" width="1600" height="380" loading="lazy" decoding="async"><div class="bt"><h2>Mercado y oro</h2>
+    <p class="lead">El ranking de oro cuenta el oro que llevas en la bolsa en ese momento. El mercado lo maneja el servidor: aquí están sus reglas, lo que paga el tendero y lo que se vio vender.</p></div></div>
+  <div class="g3">
+    <div class="card"><header class="nm"><span class="medal" style="--ac:#d6a640"><svg class="ic" aria-hidden="true"><use href="#x-coin"/></svg></span><h3>Publicar</h3></header><ul class="clean">
+      <li>Precio por unidad de 1 a 9.999.999. Hasta 9.999 unidades por publicación.</li>
+      <li>Máximo 20 publicaciones activas. Duran 7 días; si no se venden, vuelven al inventario.</li>
+      <li>No se publica: objetos de misión, lo equipado, lo que tiene candado, lo vinculado, tu última arma ni tu última armadura.</li>
+      <li>El juego sugiere 2 × lo que paga el tendero.</li>
+      <li>El cliente no muestra comisión: cobras precio × cantidad.</li></ul></div>
+    <div class="card" id="pedidos"><header class="nm"><span class="medal" style="--ac:#d6a640"><svg class="ic" aria-hidden="true"><use href="#x-bag"/></svg></span><h3>Pedidos de compra</h3></header><ul class="clean">
+      <li>Eliges objeto, rareza mínima, cantidad y precio; el oro queda reservado (sale de la bolsa).</li>
+      <li>Quien te vende cobra en el acto. Tú recoges los objetos desde el pedido.</li>
+      <li>Acepta el mismo objeto con rareza igual o mayor.</li>
+      <li>Si el comprador no recoge, nadie más puede venderle hasta que lo haga.</li>
+      <li>Cancelar devuelve el oro de lo que no te vendieron.</li></ul></div>
+    <div class="card" id="protec"><header class="nm"><span class="medal" style="--ac:#d6a640"><svg class="ic" aria-hidden="true"><use href="#x-scale"/></svg></span><h3>Intercambio y protecciones</h3></header><ul class="clean">
+      <li>Intercambio directo solo en la misma sala (coop), con cuenta y fuera de un duelo.</li>
+      <li>El servidor cuenta el oro y los materiales que juntaste. Si intentas gastar o dar mucho más, lo rechaza («oro sin origen»).</li>
+      <li>Si cargas una copia vieja de la partida, el comercio queda en pausa un rato.</li>
+      <li>Si el juego ve un progreso fuera de lo normal, la cuenta queda en revisión y no puede vender ni intercambiar. <span class="pill info">0.5.9</span></li>
+      <li>Puedes vender al mercader por lotes y poner candado a los objetos que no quieres vender. <span class="pill info">0.5.9</span></li>
+      <li>Si acabas de vender o dar un objeto, otro igual puede quedar bloqueado un rato («Ya diste un objeto igual hace poco»). Una partida de otra cuenta no puede comerciar. <span class="pill info">0.5.9</span></li>
+      <li>Límites: de 1 a 9.999.999 por unidad, hasta 9.999 unidades por publicación, 20 publicaciones y 7 días. Vender no cobra comisión y publicar no cuesta nada.</li>
+      <li>El precio del tendero es el piso: si un pedido paga menos, véndele al tendero.</li></ul></div>
+  </div>
+  <div class="card" id="npc">
+    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#d6a640"><use href="#x-scale"/></svg>¿Cuánto paga el tendero?</h3><p>Elige un objeto, su rareza y su mejora.</p></header>
+    <div class="ctl">
+      <label class="fld" style="flex:1 1 260px">Objeto<select id="nItem"></select></label>
+      <label class="fld">Rareza<select id="nRar"><option value="0">Común</option><option value="1">Rara</option><option value="2">Épica</option><option value="3">Legendaria</option></select></label>
+      <label class="fld">Mejora<select id="nUp"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+    </div>
+    <div class="tiles" id="nOut"></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#d6a640"><use href="#x-coin"/></svg>De dónde sale el oro</h3></header>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Fuente</th><th>Oro</th><th>Notas</th></tr></thead><tbody>
+        <tr><td>Mobs de la ruta</td><td>~1.968 por vuelta</td><td>~6.200 por hora con 4 vueltas; ~5.900 con 3</td></tr>
+        <tr><td>Botín al tendero</td><td>~670 por vuelta</td><td>Es el piso; en el mercado vale más</td></tr>
+        <tr><td>Misiones diarias</td><td>900–1.950 al día</td><td>Media ~1.530. Tablero en Calendario</td></tr>
+        <tr><td>Apuesta del campamento goblin</td><td>+200 / +500 / +1.000</td><td>Normal, Difícil, Brutal. Si mueres, pierdes la apuesta</td></tr>
+        <tr><td>Trineo de Navidad</td><td>~555 cada 2 h</td><td>Hasta el 6 de enero</td></tr>
+        <tr><td>Portal de los goblins</td><td>~150 + ~170 de mobs</td><td>Por victoria; Navidad</td></tr>
+        <tr><td>Únicas</td><td>Campeón 3.000; historia; 21 cofres</td><td>Una vez por partida</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card" id="gastos">
+      <header><h3 class="nm"><svg class="ic" aria-hidden="true"><use href="#x-bag"/></svg>Gastos (cada uno te baja en el ranking)</h3></header>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Gasto</th><th>Costo</th></tr></thead><tbody>
+        <tr><td>Viajar entre fogatas</td><td>500 + 250 por km por encima de 1,5 km (pide 60% de exploración)</td></tr>
+        <tr><td>Forja</td><td>Valhen 15 · Torven 5.000 · Forja Astral 10.000</td></tr>
+        <tr><td>Mejoras de arma</td><td>+1: 20 · +2: 50 · +3: 90 · +4: 5.000 · +5: 15.000 · +6: 40.000</td></tr>
+        <tr><td>Mochila Mágica (Burun) <span class="pill info">0.5.9</span></td><td>150.000: +60 casilleros para siempre, una por partida</td></tr>
+        <tr><td>Fundar clan</td><td>350.000</td></tr>
+        <tr><td>Tesoro del clan <span class="pill info">0.5.9</span></td><td>Lo que dones</td></tr>
+        <tr><td>Mejora de pociones de Maika <span class="pill info">0.5.9</span></td><td>Nivel 1: 12.000 · nivel 2: 40.000</td></tr>
+        <tr><td>Alquimia de Maika</td><td>500 por experimento</td></tr>
+        <tr><td>Encargo de Umbra</td><td>200 (Anillo del Reflector)</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+  <div class="card" id="precios">
+    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#d6a640"><use href="#x-scale"/></svg>Qué se vende y a cuánto</h3><p id="mkLead"></p></header>
+    <div class="g2">
+      <div class="ds sell"><h3><span class="pill good">Se vende</span></h3><ul class="clean" id="mkSell"></ul></div>
+      <div class="ds nosell"><h3><span class="pill crit">Casi no se vende</span></h3><ul class="clean" id="mkNoSell"></ul></div>
+    </div>
+    <details class="more"><summary>Ver lo que se vendió de verdad y el equipo en venta</summary><div class="mb"><div class="g2"><div class="ds"><h3>Ventas vistas</h3><div class="scroll"><table class="stack">
+        <thead><tr><th>Objeto</th><th>Se vendió a</th><th>No se vendió a</th></tr></thead><tbody id="mkSales"></tbody></table></div></div>
+      <div class="ds"><h3 id="mkOffT">Equipo en venta</h3><p class="note">Lo que piden los vendedores, no lo que se vendió.</p><div class="scroll"><table class="stack">
+        <thead><tr><th>Objeto</th><th>Precio pedido</th></tr></thead><tbody id="mkOffers"></tbody></table></div></div></div></div></details>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <header><h3>Reglas de venta que funcionan</h3></header>
+      <ul class="clean">
+        <li>Nunca por debajo de lo que paga el tendero.</li>
+        <li>Publica 1 por debajo de la oferta más barata creíble (ignora a quien pone todo a 1.000).</li>
+        <li><b>Borra el campo de precio antes de escribir.</b> El juego lo trae con el doble del precio del tendero, y lo que escribes puede quedar pegado a ese número (1.000 → 1.024).</li>
+        <li>Si algo que sí tiene compradores no se vende en 24–48 h, baja un escalón sin pasar del piso. Si nadie compra ese material, no lo bajes: no vas a crear compradores.</li>
+        <li>Las publicaciones duran 7 días. Vuelve a publicar seguido: parece que las nuevas salen arriba de la lista.</li>
+        <li>Solo hay 20 casillas: primero lo que vale y lo que se vende (esencias, material de mejoras, huevos), una casilla por objeto. Con la bolsa llena pierdes botín.</li>
+        <li>Cobra las ganancias antes de que se actualice el ranking.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <header><h3 class="nm"><svg class="ic" aria-hidden="true"><use href="#x-potion"/></svg>Pociones</h3><p>Valen poco: el tendero paga 3. Comprarlas resta oro del ranking. Desde la 0.5.9 curan su número más el 10% de tu vida o maná máximos, así que se gastan menos. <a href="#build" data-to="pocion">Calcula cuánto te curan</a>.</p></header>
+      <div class="scroll"><table>
+        <thead><tr><th>Quién</th><th class="n">Vida</th><th class="n">Maná</th><th>Nota</th></tr></thead><tbody>
+        <tr><td>Enano del pueblo</td><td class="n">4</td><td class="n">5</td><td>Lo más barato</td></tr>
+        <tr><td>Mercader ambulante</td><td class="n">5</td><td class="n">6</td><td></td></tr>
+        <tr><td>Kaira</td><td class="n">6</td><td class="n">7</td><td>Las del cuervo: curan 27 + 10%</td></tr>
+        <tr><td>Maika</td><td class="n">6</td><td class="n">7</td><td>Las mayores: curan 29 + 10%</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILD -->
+<section id="build" class="view" hidden>
+  <div class="banner"><img src="img/build.webp" alt="Ilustración: un caballero con armadura y espada" width="1600" height="380" loading="lazy" decoding="async"><div class="bt"><h2>Arma tu build</h2>
+    <p class="lead">Elige cómo quieres jugar, reparte tus puntos y mira al momento cuánto pegas y cuánto aguantas. Ya usa las fórmulas de la 0.5.9: la Destreza da crítico y los báculos pegan más.</p></div></div>
+  <div class="card" id="calc">
+    <div class="bst"><span class="bn">1</span><div><h3>¿Cómo quieres jugar?</h3><p>Toca un estilo y te armamos un build para empezar. Después lo ajustas a tu gusto.</p></div></div>
+    <div class="styles" id="bStyle" role="group" aria-label="Estilo de juego"></div>
+    <p class="stip" id="bStyleTip"></p>
+    <div class="bcols">
+      <div class="bleft">
+        <div class="bst"><span class="bn">2</span><div><h3>Tu nivel y tus puntos</h3><p>Ganas 3 puntos por nivel.</p></div></div>
+        <div class="lvl"><label for="bL">Nivel</label><input type="range" id="bL" min="1" max="80" value="49"><output id="bLv" for="bL">49</output></div>
+        <div class="pts"><div class="pbar" id="bPbarW"><i id="bPbar"></i></div><p id="bPts"></p></div>
+        <div class="attrs" id="bAttrs"></div>
+        <div class="auto"><div class="btns" id="bPrio" role="group" aria-label="Qué priorizar al repartir"><button type="button" data-p="dmg">Más daño</button><button type="button" data-p="eq">Equilibrado</button><button type="button" data-p="tank">Más aguante</button></div><button type="button" class="btn pri" id="bAuto">Repartir por mí</button></div>
+        <p class="note">«Repartir por mí» prueba todas las combinaciones y elige la que más daño hace, dejando para Constitución el 25%, el 40% o el 60% de los puntos.</p>
+        <div class="bst"><span class="bn">3</span><div><h3>Tu equipo</h3></div></div>
+        <div class="eq">
+          <label class="fld">Arma<select id="bW"></select></label>
+          <div class="fld"><span>Rareza del arma</span><div class="btns rar" id="bR" role="group" aria-label="Rareza del arma"></div></div>
+          <div class="fld"><span>Mejora del arma</span><div class="btns" id="bU" role="group" aria-label="Mejora del arma"></div></div>
+          <label class="fld">Armadura<select id="bA"></select></label>
+          <label class="fld" id="bGw">Anillo<select id="bG"></select></label>
+        </div>
+      </div>
+      <div class="bright">
+        <div class="sheet" aria-live="polite">
+          <div class="sh-head" id="bEq"></div>
+          <div class="tiles" id="bOut"></div>
+          <div class="next"><h4 id="bNextH">¿Dónde pongo el próximo punto?</h4><div class="nxg" id="bNext"></div><p class="note">Lo que sube cada punto, de media en los próximos 5. ★ = donde más rinde.</p></div>
+          <div class="share"><h4>Compartir tu build</h4><div class="row"><button type="button" class="btn" id="bShDc">Copiar para Discord</button><button type="button" class="btn" id="bShCode">Copiar código</button></div>
+            <div class="row"><input type="text" id="bShIn" placeholder="Pega aquí un código CUR1…" aria-label="Código de build"><button type="button" class="btn" id="bShLoad">Cargar</button></div>
+            <textarea id="bShOut" readonly hidden aria-label="Texto para copiar"></textarea><p class="msg" id="bShMsg" aria-live="polite"></p></div>
+        </div>
+      </div>
+    </div>
+    <details class="more"><summary>Ver golpes contra cada mob de la ruta</summary><div class="mb"><p class="note" id="bRoute"></p><div class="scroll"><table id="bMobs"></table></div><p class="note">«Golpes»: los que necesitas para matarlo, con tu daño medio. «Te quita»: su golpe después de tu reducción. «Aguantas»: sus golpes hasta caer.</p></div></details>
+  </div>
+  <div class="card" id="wcmp">
+    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#e0525a"><use href="#w-sword"/></svg>Comparador de armas</h3><p>Cada arma con tus puntos, tu armadura y la rareza y la mejora de arriba. Toca «Daño por golpe» o «Daño/s» para ordenar.</p></header>
+    <label class="chk"><input type="checkbox" id="bMine"> Solo las armas de mi estilo</label>
+    <div class="scroll"><table id="wTable" class="wide"></table></div>
+    <p class="note">Daño por golpe medio, contando el crítico. Golpes por segundo: estimación por tipo de arma, a la velocidad de tu Destreza (con 38: espadas, hachas y mazas ~1,8; lanzas y alabardas ~1,05; dagas ~2,5; Último Beso de Hyoika ~1,2 y Hacha del Heraldo ~2,5 con 46). Guanteletes: combo de ritmo fijo (×3,01 del golpe por segundo) más la embestida (×9, 30 de maná), según tu Inteligencia. Arcos, báculos y Armas del Veredicto tienen su propio ritmo: sin estimación.</p>
+  </div>
+  <div class="card" id="acmp">
+    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#5fc8c0"><use href="#a-chest"/></svg>Comparador de armaduras</h3><p>Cada armadura con tus puntos y tu arma. La vida efectiva es la vida que aguantas contando la reducción de daño. La rareza de una armadura no cambia sus atributos.</p></header>
+    <div class="scroll"><table id="aTable" class="wide"></table></div>
+  </div>
+  <div class="card" id="pocion">
+    <header class="nm"><span class="medal" style="--ac:#62d18a"><svg class="ic" aria-hidden="true"><use href="#x-potion"/></svg></span><div style="display:grid;gap:4px"><h3>¿Cuánto te cura una poción? <span class="pill info">0.5.9</span></h3><p>Desde la 0.5.9 cada poción cura su número más un % de tu vida máxima. Se calcula con la vida de tu build.</p></div></header>
+    <div class="btns" id="bMk" role="group" aria-label="Mejora de pociones de Maika"><button type="button" data-m="0">Sin mejora</button><button type="button" data-m="1">Maika nivel 1 · 12.000</button><button type="button" data-m="2">Maika nivel 2 · 40.000</button></div>
+    <div class="tiles" id="bPot"></div>
+    <p class="note" id="bPotN"></p>
+  </div>
+  <div class="card" id="attrs">
+    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#c9b8ff"><use href="#x-book"/></svg>Qué hace cada atributo</h3><p>Lo nuevo de la 0.5.9 va marcado.</p></header>
+    <div class="attrc">
+      <div class="acd"><div class="nm"><span class="medal" style="--ac:#e0525a"><svg class="ic" aria-hidden="true"><use href="#w-sword"/></svg></span><b>Fuerza</b></div><ul class="clean">
+        <li>+0,4 de daño por golpe con espadas, hachas, mazas, lanzas y mandobles.</li>
+        <li>Con dagas, arcos y guanteletes cuenta lo que sea mayor: tu Fuerza × 0,4 o tu Destreza × 0,3. <span class="pill info">0.5.9</span></li>
+        <li>No sirve con báculos.</li></ul></div>
+      <div class="acd"><div class="nm"><span class="medal" style="--ac:#d6a640"><svg class="ic" aria-hidden="true"><use href="#w-dagger"/></svg></span><b>Destreza</b></div><ul class="clean">
+        <li>Más velocidad de ataque hasta 38 en total (46 con el Último Beso de Hyoika y el Hacha del Heraldo). No acelera los guanteletes.</li>
+        <li>Crítico: 0,3% por punto, hasta 30% con 100. Un crítico pega ×1,5. <span class="pill info">0.5.9</span></li>
+        <li>Con dagas, arcos y guanteletes, +0,3 de daño por punto. <span class="pill info">0.5.9</span></li>
+        <li>La rodada baja de 4 s a 2 s.</li></ul></div>
+      <div class="acd"><div class="nm"><span class="medal" style="--ac:#5fc8c0"><svg class="ic" aria-hidden="true"><use href="#a-chest"/></svg></span><b>Constitución</b></div><ul class="clean">
+        <li>+3 de vida por punto.</li>
+        <li>Recibes menos daño: con 50 en total, la mitad.</li>
+        <li>Tomas más rápido las pociones de vida: hasta la mitad de tiempo. <span class="pill info">0.5.9</span></li></ul></div>
+      <div class="acd"><div class="nm"><span class="medal" style="--ac:#c9b8ff"><svg class="ic" aria-hidden="true"><use href="#w-staff"/></svg></span><b>Inteligencia</b></div><ul class="clean">
+        <li>Los báculos pegan ×1,35 y suben con la Inteligencia: con 60, pegan 2,7 veces su daño. <span class="pill info">0.5.9</span></li>
+        <li>+5 de maná y +0,3 de maná por segundo. Con guanteletes sirve: la embestida cuesta 30 de maná.</li>
+        <li>Hechizos más baratos: 0,4% menos de maná por punto, hasta −30%. <span class="pill info">0.5.9</span></li>
+        <li>Tomas más rápido las pociones de maná. <span class="pill info">0.5.9</span></li></ul></div>
+    </div>
+    <p class="note">Sin puntos ni equipo tienes Fuerza 5, Destreza 15, Constitución 5 e Inteligencia 5. Los enemigos no tienen defensa: cada punto de daño vale lo mismo contra todos.</p>
+    <div class="tip"><span class="medal" style="--ac:#62d18a"><svg class="ic" aria-hidden="true"><use href="#x-sync"/></svg></span><div><b>Recuperar tus puntos</b><p>Al entrar en la 0.5.9, el juego te ofrece una sola vez, gratis, recuperar todos tus puntos para repartirlos de nuevo. Acéptalo cuando tengas claro tu build. Después, la Poción del Olvido de Maika cuesta 15.000.</p></div></div>
+  </div>
+</section>
+
+<!-- PROGRESION -->
+<section id="progresion" class="view" hidden>
+  <div class="banner"><img src="img/progresion.webp" alt="Ilustración: una escalera de piedras flotantes hacia la luna" width="1600" height="380" loading="lazy" decoding="async"><div class="bt"><h2>Niveles y rankings</h2>
+    <p class="lead">Hay tres rankings: nivel, oro y kills. Cada nivel pide un 20% más de XP que el anterior, así que para alcanzar a alguien tienes que ganar más XP por día que él.</p></div></div>
+  <div class="g3">
+    <div class="card"><header class="nm"><span class="medal" style="--ac:#c9b8ff"><svg class="ic" aria-hidden="true"><use href="#x-xp"/></svg></span><h3>Nivel</h3></header><ul class="clean">
+      <li>Cada nivel pide un 20% más de XP que el anterior. Del 49 al 50 son 631.976 XP; del 57 al 58, unos 2,7 millones.</li>
+      <li>Morir te quita el 20% de la XP que llevas en ese nivel. No te baja de nivel.</li>
+      <li>Cada mob da siempre la misma XP. En grupo, se la lleva quien da el último golpe.</li>
+      <li>No hay pociones ni objetos que den más XP. El tesoro del clan sí puede darle más XP a todo el clan durante una semana.</li></ul></div>
+    <div class="card"><header class="nm"><span class="medal" style="--ac:#d6a640"><svg class="ic" aria-hidden="true"><use href="#x-coin"/></svg></span><h3>Oro</h3></header><ul class="clean">
+      <li>Cuenta el oro que tienes en la bolsa en ese momento: cada compra te baja.</li>
+      <li>Lo que vendes en el mercado no cuenta hasta que tocas «Cobrar ganancias».</li>
+      <li>Si dejas un pedido de compra abierto, ese oro no cuenta.</li>
+      <li>Donar al tesoro del clan también te baja.</li></ul></div>
+    <div class="card"><header class="nm"><span class="medal" style="--ac:#e0525a"><svg class="ic" aria-hidden="true"><use href="#x-kill"/></svg></span><h3>Kills</h3></header><ul class="clean">
+      <li>Solo cuentan los mobs que dan XP y oro. Todos los de la ruta cuentan, también los árboles y las estatuas.</li>
+      <li>El lobo es el más rápido de matar: 625 de vida a nivel 49.</li>
+      <li>En grupo, el kill es de quien da el último golpe.</li></ul></div>
+  </div>
+  <div class="card" id="xpc">
+    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#c9b8ff"><use href="#x-xp"/></svg>¿Cuánto me falta?</h3><p>XP, vueltas y horas para llegar a un nivel, y lo que te costaría morir ahora.</p></header>
+    <div class="ctl">
+      <label class="fld">Nivel actual<input type="number" id="xL" min="1" max="98" value="57"></label>
+      <label class="fld">XP en el nivel<input type="number" id="xX" min="0" value="0" style="width:9em"></label>
+      <label class="fld">Nivel meta<input type="number" id="xT" min="2" max="99" value="62"></label>
+      <label class="fld">XP por vuelta<input type="number" id="xR" min="1" value="112650" style="width:8em"></label>
+      <label class="fld">XP por hora<input type="number" id="xH" min="1" value="428400" style="width:8em"></label>
+    </div>
+    <div class="tiles" id="xOut"></div>
+  </div>
+  <div class="card">
+    <header><h3>XP para subir cada nivel</h3><p>Con la ruta recomendada a 4 vueltas por hora (~428.400 XP/h).</p></header>
+    <details class="more"><summary>Ver la tabla de los niveles 45 a 70</summary><div class="mb"><div class="scroll"><table id="xTable"></table></div></div></details>
+    <p class="note">El juego redondea a su manera: a veces muestra unas unidades de diferencia (por ejemplo, 2.717.382 para el 57).</p>
+  </div>
+</section>
+
+<!-- CALENDARIO -->
+<section id="calendario" class="view" hidden>
+  <div class="banner"><img src="img/calendario.webp" alt="Ilustración: un trineo con renos que cruza la luna sobre un pueblo nevado" width="1600" height="380" loading="lazy" decoding="async"><div class="bt"><h2>Calendario, diarias y eventos</h2>
+    <p class="lead">Reinicios fijos, el tablero de misiones diarias de cada día y lo que trae Navidad (del 1 de diciembre al 6 de enero). Horas en hora de Colombia (UTC−5).</p></div></div>
+  <div class="g2">
+    <div class="card">
+      <header><h3 class="nm"><svg class="ic" aria-hidden="true"><use href="#x-clock"/></svg>Reinicios</h3></header>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Cuándo</th><th>Qué</th></tr></thead><tbody>
+        <tr><td>Cada 15 min</td><td>Reaparece el Nigromante (reloj real). Desde la 0.5.9 el teléfono avisa</td></tr>
+        <tr><td>Cada 2 h</td><td>Trineo de Navidad, desde que recoges los 3 regalos dorados</td></tr>
+        <tr><td>19:00</td><td>Esencias del Nigromante: el primer kill del día da 6 extra</td></tr>
+        <tr><td>22:00</td><td>Misiones diarias nuevas y día nuevo del Pase del Velo</td></tr>
+        <tr><td>Domingo ~19:00</td><td>Cierra la guerra por zonas: el clan con más puntos manda la zona la semana siguiente (+10% de XP y oro en ella)</td></tr>
+        <tr><td>Domingo</td><td>Termina el bono del tesoro del clan</td></tr>
+        <tr><td>6 de enero</td><td>Fin de Navidad: último trineo y último portal</td></tr>
+      </tbody></table></div>
+      <div class="tiles" id="cCount"></div>
+    </div>
+    <div class="card" id="pase">
+      <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#d6a640"><use href="#x-crown"/></svg>Pase del Velo</h3></header>
+      <div class="tiles">
+        <div class="tile"><svg class="ic" aria-hidden="true"><use href="#x-kill"/></svg><span>Por kill</span><b>2</b><small>puntos</small></div>
+        <div class="tile"><svg class="ic" aria-hidden="true"><use href="#x-crown"/></svg><span>Por jefe</span><b>50</b><small>puntos</small></div>
+        <div class="tile"><svg class="ic" aria-hidden="true"><use href="#x-map"/></svg><span>Por misión</span><b>20</b><small>puntos</small></div>
+      </div>
+      <p>Tope de 800 puntos al día, 1.000 puntos por nivel, 100 niveles.</p>
+      <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#ffd24a"><use href="#e-goblin"/></svg>Campamento goblin: apuesta con el Rey Goblin</h3></header>
+      <div class="scroll"><table>
+        <thead><tr><th>Dificultad</th><th class="n">Apuestas</th><th class="n">Cobras</th><th class="n">Ganancia</th></tr></thead><tbody>
+        <tr><td>Normal</td><td class="n">500</td><td class="n">700</td><td class="n">+200</td></tr>
+        <tr><td>Difícil</td><td class="n">1.000</td><td class="n">1.500</td><td class="n">+500</td></tr>
+        <tr><td>Brutal</td><td class="n">2.000</td><td class="n">3.000</td><td class="n">+1.000</td></tr>
+      </tbody></table></div>
+      <p class="note">Repetible; si mueres pierdes la apuesta. En Brutal: 5 oleadas, 13 goblins (el rey cuenta como jefe para la diaria), cada baja da 1,5 × XP y el doble de oro, y el cofre trae Armas del Veredicto (rara o mejor).</p>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="card"><header class="nm"><span class="medal" style="--ac:#e0525a"><svg class="ic" aria-hidden="true"><use href="#e-sleigh"/></svg></span><div style="display:grid;gap:4px"><h3>Trineo de Navidad</h3><p>Cada 2 h de reloj real, por jugador</p></div></header><ul class="clean">
+      <li>Vuela cuando estás al aire libre en el pueblo y suelta 3 regalos dorados de 120–200 de oro.</li>
+      <li>30% de que suelte además un regalo maldito, custodiado por 2 duendes: +250 de oro, 4% de Filo de la Noche Roja y 10% de Anillo del Trineo (montura voladora).</li>
+      <li>Hay que recoger los dorados para que se programe el siguiente vuelo.</li>
+      <li>Media: ~555 de oro cada 2 h.</li></ul></div>
+    <div class="card" id="portal"><header class="nm"><span class="medal" style="--ac:#62d18a"><svg class="ic" aria-hidden="true"><use href="#e-portal"/></svg></span><div style="display:grid;gap:4px"><h3>Portal de los goblins</h3><p>En el cementerio, repetible</p></div></header><ul class="clean">
+      <li>2 rondas: 8 goblins + Jefe del Saco.</li>
+      <li>~3.100 XP, 8 bajas (el jefe no cuenta), ~170 de oro de mobs + 150 por victoria.</li>
+      <li>3 retazos de hollín por victoria. Con 15, el árbol de la plaza da la Armadura de los Duendes de Hollín (CON +16, FUE +7, DES +6).</li></ul></div>
+    <div class="card"><header class="nm"><span class="medal" style="--ac:#ffd24a"><svg class="ic" aria-hidden="true"><use href="#e-goblin"/></svg></span><div style="display:grid;gap:4px"><h3>Armas goblin</h3><p>Bonus de oro por kill</p></div></header><ul class="clean">
+      <li>Lanza del Rey Goblin: +3%</li>
+      <li>Hacha Goblin: +1%</li>
+      <li>Maza Goblin: +0,5%</li>
+      <li>Daga Goblin: +0,2%</li></ul>
+      <p class="note">El Reno de Nochebuena (montura, vinculada) se regala solo.</p></div>
+  </div>
+  <div class="card">
+    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#d6a640"><use href="#x-crown"/></svg>Misiones diarias predichas</h3><p>El juego baraja las 11 diarias con una semilla que es el número de día: el tablero es el mismo para todos. Cambia a las 22:00. Los jefes que cuentan son el Nigromante y la salamandra (a menos de 60 m) y el Rey Goblin del campamento.</p></header>
+    <div class="scroll"><table id="cDaily" class="wide"></table></div>
+    <p class="note">Predicción a partir del cliente; falta confirmarla con el tablero del juego. Con la ruta casi todas salen solas: 2 jefes = 1 vuelta, 50 kills ≈ 1 vuelta, 1.500 de oro ≈ 1 vuelta.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fgrid">
+    <div class="fcred"><span class="medal" style="--ac:#e0525a"><svg class="ic" aria-hidden="true"><use href="#x-crown"/></svg></span><div><b>Creado por Mars</b><p>Jugador de Cursedon. Esta guía junta los datos sacados del cliente del juego, rutas medidas en la PBE y lo visto en el mercado. ¿Viste un error o tienes una idea? Búscalo en el juego como <b>Mars</b>.</p></div></div>
+    <div><b>Fuentes</b><p>Cliente PC 0.5.9 (build 38) del 21-12-2026, comparado con el 0.5.8 (build 33); los anuncios de cada parche; tres rutas medidas en la PBE y fotos del mercado del 11 al 21-12-2026. El mercado, los premios del clan y el ranking viven en el servidor: esos números solo se ven jugando.</p></div>
+    <div><b>Aviso</b><p>Guía hecha por un jugador: no es oficial ni está afiliada a los creadores de Cursedon. El juego está en PBE y cualquier parche puede cambiar los números. La página solo guarda tus ajustes en tu navegador.</p></div>
+  </div>
+  <div class="wrap"><div class="fbot"><span id="ftVer">Versión 1.0</span><span><a href="admin.html" class="adm">Panel de admin</a> · <span id="ftCopy">© 2026 Mars</span></span></div></div>
+</footer>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dlgh"><div id="dlgHead"></div><button type="button" class="btn" id="dlgX" aria-label="Cerrar la ficha">✕</button></div><div id="dlgBody"></div></dialog>
+<div id="tip" hidden></div>
+<button type="button" id="toTop" aria-label="Volver arriba" hidden>↑</button>
+<script src="js/boot.js" defer></script>
+</body>
+</html>

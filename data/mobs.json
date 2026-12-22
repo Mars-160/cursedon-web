@@ -1,0 +1,214 @@
+{
+ "_info": "Mobs de la Arboleda (cliente 0.5.9). k: clave, xp, o: oro mín–máx, r: reaparición, rm: minutos, e/ev: esencias, b: vida base, m: nivel máximo, d: golpe base.",
+ "mobs": [
+  {
+   "k": "nigro",
+   "n": "Nigromante del Velo",
+   "xp": 59000,
+   "o": [
+    200,
+    350
+   ],
+   "r": "15 min (reloj real)",
+   "rm": 15,
+   "e": "6, solo el 1.er kill del día",
+   "ev": 0,
+   "b": 6500,
+   "m": 36,
+   "boss": 1,
+   "d": 100
+  },
+  {
+   "k": "sala",
+   "n": "Salamandra abisal",
+   "xp": 8500,
+   "o": [
+    180,
+    300
+   ],
+   "r": "10 min",
+   "rm": 10,
+   "e": "0",
+   "ev": 0,
+   "b": 3000,
+   "m": 33,
+   "boss": 1,
+   "d": 70
+  },
+  {
+   "k": "templ",
+   "n": "Templario",
+   "xp": 2750,
+   "o": [
+    22,
+    36
+   ],
+   "r": "5–10 min",
+   "rm": 5,
+   "e": "50% (1)",
+   "ev": 0.5,
+   "b": 1120,
+   "m": 31,
+   "d": 72
+  },
+  {
+   "k": "tmago",
+   "n": "Templario mago",
+   "xp": 2750,
+   "o": [
+    22,
+    36
+   ],
+   "r": "5–10 min",
+   "rm": 5,
+   "e": "50% (1)",
+   "ev": 0.5,
+   "b": 880,
+   "m": 31,
+   "d": 64
+  },
+  {
+   "k": "estatua",
+   "n": "Estatua guardiana",
+   "xp": 1500,
+   "o": [
+    40,
+    70
+   ],
+   "r": "15–20 min",
+   "rm": 15,
+   "e": "0",
+   "ev": 0,
+   "b": 1500,
+   "m": 32,
+   "d": 90
+  },
+  {
+   "k": "guerr",
+   "n": "Guerrero de la gruta",
+   "xp": 1200,
+   "o": [
+    16,
+    28
+   ],
+   "r": "10–15 min",
+   "rm": 10,
+   "e": "0",
+   "ev": 0,
+   "b": 1050,
+   "fix": 1,
+   "d": 120
+  },
+  {
+   "k": "arbol",
+   "n": "Árbol guardián",
+   "xp": 900,
+   "o": [
+    60,
+    100
+   ],
+   "r": "15–20 min",
+   "rm": 15,
+   "e": "siempre 2",
+   "ev": 2,
+   "b": 1750,
+   "m": 31,
+   "d": 95
+  },
+  {
+   "k": "esq",
+   "n": "Esqueleto de la gruta",
+   "xp": 800,
+   "o": [
+    10,
+    18
+   ],
+   "r": "10–15 min",
+   "rm": 10,
+   "e": "0",
+   "ev": 0,
+   "b": 650,
+   "fix": 1,
+   "d": 95
+  },
+  {
+   "k": "asesino",
+   "n": "Asesino del Velo",
+   "xp": 580,
+   "o": [
+    14,
+    24
+   ],
+   "r": "5–10 min",
+   "rm": 5,
+   "e": "50% (1)",
+   "ev": 0.5,
+   "b": 500,
+   "m": 25,
+   "d": 52
+  },
+  {
+   "k": "magov",
+   "n": "Mago del Velo",
+   "xp": 580,
+   "o": [
+    14,
+    24
+   ],
+   "r": "5–10 min",
+   "rm": 5,
+   "e": "50% (1)",
+   "ev": 0.5,
+   "b": 380,
+   "m": 25,
+   "d": 47
+  },
+  {
+   "k": "emb",
+   "n": "Guardián emboscada",
+   "xp": 450,
+   "o": [
+    30,
+    50
+   ],
+   "r": "25–35 min",
+   "rm": 25,
+   "e": "1–2",
+   "ev": 1.5,
+   "hp49": 1710,
+   "unk": 1
+  },
+  {
+   "k": "jabali",
+   "n": "Jabalí velado",
+   "xp": 230,
+   "o": [
+    8,
+    14
+   ],
+   "r": "5–10 min",
+   "rm": 5,
+   "e": "30% (1)",
+   "ev": 0.3,
+   "b": 380,
+   "m": 19,
+   "d": 36
+  },
+  {
+   "k": "lobo",
+   "n": "Lobo velado",
+   "xp": 210,
+   "o": [
+    6,
+    12
+   ],
+   "r": "5–10 min",
+   "rm": 5,
+   "e": "30% (1)",
+   "ev": 0.3,
+   "b": 250,
+   "m": 19,
+   "d": 30
+  }
+ ]
+}

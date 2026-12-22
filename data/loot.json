@@ -1,0 +1,427 @@
+{
+ "_info": "Botín. tables: lo que suelta cada grupo; lootKeys: mob de cada tabla; rare: drops raros; perLap: lo que suelta una vuelta completa [objeto, cantidad, tendero].",
+ "tables": [
+  [
+   "Nigromante",
+   [
+    [
+     "Poción de vida",
+     "100%",
+     "2–3 paquetes (10–15)"
+    ],
+    [
+     "Poción de maná",
+     "100%",
+     "1–2 paquetes (5–10)"
+    ],
+    [
+     "Esencia del Nigromante",
+     "100%",
+     "1"
+    ],
+    [
+     "Fragmento del Corazón",
+     "25%",
+     "1"
+    ],
+    [
+     "Réquiem del Velo",
+     "3%",
+     "1"
+    ]
+   ]
+  ],
+  [
+   "Salamandra",
+   [
+    [
+     "Escama Abisal",
+     "100%",
+     "2–3"
+    ],
+    [
+     "Glándula del Manantial",
+     "35%",
+     "1"
+    ],
+    [
+     "Huevo de Salamandra (épico)",
+     "5%",
+     "1"
+    ]
+   ]
+  ],
+  [
+   "Templario",
+   [
+    [
+     "Placa del Juramento",
+     "65%",
+     "1–3"
+    ],
+    [
+     "Sello Templario",
+     "20%",
+     "1"
+    ],
+    [
+     "Poción de vida",
+     "20%",
+     "5"
+    ],
+    [
+     "Espada azul de los templarios",
+     "4%",
+     "1"
+    ]
+   ]
+  ],
+  [
+   "Templario mago",
+   [
+    [
+     "Runa del Juramento",
+     "55%",
+     "1"
+    ],
+    [
+     "Cristal Consagrado Roto",
+     "20%",
+     "1"
+    ],
+    [
+     "Poción de maná",
+     "35%",
+     "5"
+    ],
+    [
+     "Báculo del Velo",
+     "4%",
+     "1"
+    ]
+   ]
+  ],
+  [
+   "Asesino del Velo",
+   [
+    [
+     "Acero Sombrío",
+     "65%",
+     "1"
+    ],
+    [
+     "Tela del Velo",
+     "40%",
+     "1"
+    ],
+    [
+     "Poción de vida",
+     "18%",
+     "5"
+    ],
+    [
+     "Daga del Velo Sombrío",
+     "4%",
+     "1"
+    ]
+   ]
+  ],
+  [
+   "Mago del Velo",
+   [
+    [
+     "Fragmento de Maná Corrupto",
+     "70%",
+     "1–3"
+    ],
+    [
+     "Esencia Arcana",
+     "25%",
+     "1"
+    ],
+    [
+     "Poción de maná",
+     "30%",
+     "5"
+    ]
+   ]
+  ],
+  [
+   "Árbol, estatua y guardián emboscada",
+   [
+    [
+     "Corteza del Guardián",
+     "75%",
+     "1"
+    ],
+    [
+     "Núcleo de Raíz Viva",
+     "20%",
+     "1"
+    ]
+   ]
+  ],
+  [
+   "Esqueleto y guerrero de la gruta",
+   [
+    [
+     "Fragmento de Hierro Tosco",
+     "35%",
+     "1"
+    ],
+    [
+     "Poción de vida",
+     "12%",
+     "5"
+    ]
+   ]
+  ],
+  [
+   "Lobo y jabalí velado",
+   [
+    [
+     "Pelaje Velado (lobo)",
+     "100%",
+     "1"
+    ],
+    [
+     "Colmillo de Jabalí (jabalí)",
+     "100%",
+     "1"
+    ]
+   ]
+  ]
+ ],
+ "lootKeys": [
+  "nigro",
+  "sala",
+  "templ",
+  "tmago",
+  "asesino",
+  "magov",
+  "arbol",
+  "esq",
+  "lobo"
+ ],
+ "rare": [
+  [
+   "Huevo de Salamandra",
+   "Salamandra",
+   0.05,
+   1,
+   "Épica fija",
+   "sala",
+   "e"
+  ],
+  [
+   "Fragmento del Corazón",
+   "Nigromante",
+   0.25,
+   1,
+   "Rara",
+   "nigro"
+  ],
+  [
+   "Réquiem del Velo",
+   "Nigromante",
+   0.03,
+   1,
+   "55/25/15/5",
+   "nigro"
+  ],
+  [
+   "Glándula del Manantial",
+   "Salamandra",
+   0.35,
+   1,
+   "Épica",
+   "sala"
+  ],
+  [
+   "Cristal Consagrado Roto",
+   "Templario mago",
+   0.2,
+   2,
+   "Rara",
+   "tmago"
+  ],
+  [
+   "Runa del Juramento",
+   "Templario mago",
+   0.55,
+   2,
+   "Común",
+   "tmago"
+  ],
+  [
+   "Báculo del Velo",
+   "Templario mago",
+   0.04,
+   2,
+   "40/25/15/20",
+   "tmago"
+  ],
+  [
+   "Núcleo de Raíz Viva",
+   "Árbol o estatua",
+   0.2,
+   11,
+   "Rara",
+   "arbol"
+  ],
+  [
+   "Daga del Velo Sombrío",
+   "Asesino del Velo",
+   0.04,
+   7,
+   "55/25/15/5",
+   "asesino"
+  ],
+  [
+   "Espada azul de los templarios",
+   "Templario",
+   0.04,
+   5,
+   "55/25/15/5",
+   "templ"
+  ],
+  [
+   "Sello Templario",
+   "Templario",
+   0.2,
+   5,
+   "Rara",
+   "templ"
+  ],
+  [
+   "Esencia Arcana",
+   "Mago del Velo",
+   0.25,
+   3,
+   "Rara",
+   "magov"
+  ]
+ ],
+ "perLap": [
+  [
+   "Poción de vida",
+   28,
+   3
+  ],
+  [
+   "Poción de maná",
+   15.5,
+   3
+  ],
+  [
+   "Pelaje Velado",
+   8,
+   4
+  ],
+  [
+   "Corteza del Guardián",
+   8.25,
+   5
+  ],
+  [
+   "Placa del Juramento",
+   6.5,
+   5
+  ],
+  [
+   "Acero Sombrío",
+   4.5,
+   5
+  ],
+  [
+   "Fragmento de Maná Corrupto",
+   4.2,
+   5
+  ],
+  [
+   "Colmillo de Jabalí Velado",
+   4,
+   4
+  ],
+  [
+   "Tela del Velo",
+   2.8,
+   7
+  ],
+  [
+   "Escama Abisal",
+   2.5,
+   9
+  ],
+  [
+   "Fragmento de Hierro Tosco",
+   2.4,
+   5
+  ],
+  [
+   "Núcleo de Raíz Viva",
+   2.2,
+   8
+  ],
+  [
+   "Runa del Juramento",
+   1.1,
+   7
+  ],
+  [
+   "Esencia del Nigromante",
+   1,
+   12
+  ],
+  [
+   "Sello Templario",
+   1,
+   8
+  ],
+  [
+   "Esencia Arcana",
+   0.8,
+   8
+  ],
+  [
+   "Cristal Consagrado Roto",
+   0.4,
+   8
+  ],
+  [
+   "Glándula del Manantial",
+   0.3,
+   14
+  ],
+  [
+   "Daga del Velo Sombrío",
+   0.28,
+   0
+  ],
+  [
+   "Fragmento del Corazón",
+   0.2,
+   8
+  ],
+  [
+   "Espada azul de los templarios",
+   0.2,
+   0
+  ],
+  [
+   "Báculo del Velo",
+   0.08,
+   0
+  ],
+  [
+   "Huevo de Salamandra Abisal",
+   0.05,
+   0
+  ],
+  [
+   "Réquiem del Velo",
+   0.03,
+   0
+  ]
+ ]
+}
