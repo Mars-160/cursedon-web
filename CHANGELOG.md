@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.1.1 · panel de admin cerrado (22-12-2026)
+
+- La página ya no tiene enlace al panel de admin.
+- El panel pide usuario, repositorio y token de GitHub para entrar, y comprueba con GitHub que ese token puede cambiar el repositorio. En local (`localhost`) abre directo; `?lock=1` prueba el candado.
+- Antes tampoco se podía cambiar la página sin token: los borradores solo vivían en el navegador de quien los hacía.
+
 ## 1.1.0 · efectos de los objetos (22-12-2026)
 
 - Grimorio: cada arma, armadura y anillo muestra su pasiva o habilidad y qué hace, en las tarjetas, en la tabla («Pasiva y efecto») y en la ficha (sección «Qué hace», con otras notas y el texto del juego cuando lo hay).

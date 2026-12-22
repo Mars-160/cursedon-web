@@ -1,7 +1,7 @@
 // Cursedon · Service worker: la página abre rápido y sigue funcionando sin conexión.
 // Al cambiar código, CSS o imágenes, sube VERSION para que los jugadores reciban la versión nueva.
 // Los datos (data/*.json) siempre se piden primero a la red: los cambios del panel de admin se ven al volver a abrir.
-const VERSION = 'cursedon-1.1.0';
+const VERSION = 'cursedon-1.1.1';
 const SHELL = [
  "./",
  "index.html",

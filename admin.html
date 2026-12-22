@@ -22,12 +22,13 @@
     </a>
     <div class="hd-r">
       <a class="btn" href="./">Ver la página</a>
-      <a class="btn pri" href="./?preview=1" target="_blank" rel="noopener">Ver con mis cambios</a>
+      <a class="btn pri" id="hdPrev" href="./?preview=1" target="_blank" rel="noopener" hidden>Ver con mis cambios</a>
     </div>
   </div>
 </header>
 <main class="wrap adm-main">
-  <div class="card adm-intro">
+  <section class="adm-lock" id="aLock" aria-live="polite"><div class="boot-inline"><span class="spin" aria-hidden="true"></span>Cargando…</div></section>
+  <div class="card adm-intro" hidden>
     <b>Así funciona</b>
     <ol>
       <li><b>Edita aquí.</b> Cada cambio se guarda como borrador en este navegador; nadie más lo ve.</li>
@@ -36,7 +37,7 @@
     </ol>
     <p class="note">Los jugadores no necesitan cuenta. La página solo cambia cuando se suben los archivos a GitHub, así que nadie puede tocarla sin acceso a tu repositorio.</p>
   </div>
-  <div class="adm-cols">
+  <div class="adm-cols" hidden>
     <nav class="adm-nav" id="aNav" aria-label="Secciones del panel"></nav>
     <section class="adm-body" id="aBody" aria-live="polite"><div class="boot-inline"><span class="spin" aria-hidden="true"></span>Cargando los datos…</div></section>
   </div>

@@ -21,7 +21,7 @@ Es una página web estática: **un clic y funciona**, sin cuentas ni registro. S
 | Rankings | Cuánto te falta para tu nivel meta |
 | Calendario | Diarias predichas, reinicios y eventos |
 
-Además: **panel de admin** (`admin.html`) para actualizar los datos sin tocar código, e **inicio de sesión con Discord** preparado y apagado.
+Además: **panel de admin** (`admin.html`, sin enlace en la página y cerrado con tu token de GitHub) para actualizar los datos sin tocar código, e **inicio de sesión con Discord** preparado y apagado.
 
 ## Probarlo en tu computador
 

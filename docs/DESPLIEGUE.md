@@ -20,7 +20,7 @@ Con ~600 KB por primera visita (imágenes incluidas) y la caché del navegador y
 1. Crea un repositorio **público** en GitHub (por ejemplo `cursedon-web`) y sube todos los archivos de esta carpeta (incluidas las carpetas ocultas `.github` y el archivo `.nojekyll`).
 2. En el repositorio: **Settings → Pages → Build and deployment → Source: «GitHub Actions»**.
 3. Listo: cada vez que subes un cambio a `main`, el flujo `.github/workflows/pages.yml` revisa los datos y publica. La primera vez tarda unos minutos.
-4. La página queda en `https://<tu-usuario>.github.io/cursedon-web/`. El panel, en `…/cursedon-web/admin.html`.
+4. La página queda en `https://<tu-usuario>.github.io/cursedon-web/`. El panel, en `…/cursedon-web/admin.html`: no tiene enlace en la página y pide tu token de GitHub para entrar.
 
 Si un cambio de datos tiene un error, el flujo se detiene y la página sigue con la versión anterior: no se rompe.
 

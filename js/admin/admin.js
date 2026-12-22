@@ -10,7 +10,7 @@ const TABS = [['', '(sin enlace)'], ['resumen', 'Inicio'], ['parche', 'Último p
   ['mercado', 'Mercado'], ['farmeo', 'Farmeo y ruta'], ['progresion', 'Rankings'], ['calendario', 'Calendario']];
 const PILLS = [['good', 'Verde'], ['warn', 'Amarillo'], ['crit', 'Rojo'], ['info', 'Azul'], ['dim', 'Gris']];
 const orig = {}, cur = {};
-let ICONS = [], view = 'general', advFile = 'mobs', obsRows = [], obsExtra = 0, objCat = 'weapons', objQ = '', objMiss = false;
+let memToken = '', ICONS = [], view = 'general', advFile = 'mobs', obsRows = [], obsExtra = 0, objCat = 'weapons', objQ = '', objMiss = false;
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -213,7 +213,7 @@ function vPublicar() {
       <label class="af">Repositorio<input id="ghRepo" value="${esc(gh.repo || '')}" placeholder="cursedon-web"></label>
       <label class="af">Rama<input id="ghBranch" value="${esc(gh.branch || 'main')}"></label>
       <label class="af">Carpeta del proyecto en el repositorio<input id="ghDir" value="${esc(gh.dir || '')}" placeholder="(vacío si está en la raíz)"></label>
-      <label class="af wide">Token<input id="ghToken" type="password" autocomplete="off" value="${esc(sessionStorage.getItem('cur:gh:token') || '')}"></label>
+      <label class="af wide">Token<input id="ghToken" type="password" autocomplete="off" value="${esc(sessionStorage.getItem('cur:gh:token') || memToken)}"></label>
       <label class="af chk wide"><input type="checkbox" id="ghRemember"${sessionStorage.getItem('cur:gh:token') ? ' checked' : ''}> Recordar el token mientras esta pestaña esté abierta</label>
       <label class="af wide">Mensaje del cambio<input id="ghMsg" value="Datos: actualizados desde el panel de admin"></label></div>
     <div class="abar" style="margin-top:10px"><button type="button" class="btn pri" data-act="gh"${ch.length && !errs.length ? '' : ' disabled'}>Publicar ${ch.length} archivo${ch.length === 1 ? '' : 's'} en GitHub</button>${errs.length ? '<span class="note">Corrige los errores de la revisión antes de publicar.</span>' : ''}</div>
@@ -318,6 +318,55 @@ async function publishGH(btn) {
   if (ok) toast(`${ok} archivo${ok === 1 ? '' : 's'} publicado${ok === 1 ? '' : 's'} en GitHub.`);
 }
 
+// ---------- candado ----------
+// El panel solo se abre con un token de GitHub de alguien que puede cambiar el repositorio.
+// En un servidor local (node tools/serve.mjs) se abre directo; con ?lock=1 se puede probar el candado.
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !new URLSearchParams(location.search).has('lock');
+const ghCfg = () => { try { return JSON.parse(localStorage.getItem('cur:gh') || '{}'); } catch (e) { return {}; } };
+async function checkToken(owner, repo, token) {
+  let r;
+  try {
+    r = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, { headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token, 'X-GitHub-Api-Version': '2022-11-28' } });
+  } catch (e) { throw new Error('No se pudo hablar con GitHub. Revisa tu conexión.'); }
+  if (r.status === 401) throw new Error('El token no sirve: revisa que esté bien copiado y que no haya vencido.');
+  if (r.status === 404) throw new Error('No encontré ese repositorio: revisa el usuario y el nombre.');
+  if (!r.ok) throw new Error('GitHub respondió ' + r.status + '.');
+  const p = (await r.json()).permissions || {};
+  if (!(p.push || p.maintain || p.admin)) throw new Error('Ese token no puede cambiar este repositorio.');
+}
+function showLock() {
+  const gh = ghCfg();
+  $('#aLock').hidden = false; $('.adm-intro').hidden = true; $('.adm-cols').hidden = true; $('#hdPrev').hidden = true;
+  $('#aLock').innerHTML = `<div class="card lock-card"><h2>Panel de admin</h2>
+    <p class="lead">Este panel es solo para quien mantiene la página. Si eres jugador, aquí no hay nada que hacer: <a href="./">vuelve a la página</a>.</p>
+    <form id="lkForm" class="fgrid2">
+      <label class="af">Usuario u organización<input id="lkOwner" value="${esc(gh.owner || '')}" autocomplete="username" required></label>
+      <label class="af">Repositorio<input id="lkRepo" value="${esc(gh.repo || '')}" placeholder="cursedon-web" required></label>
+      <label class="af wide">Token de GitHub<input id="lkToken" type="password" autocomplete="off" required></label>
+      <label class="af chk wide"><input type="checkbox" id="lkRemember"> Recordar el token mientras esta pestaña esté abierta</label>
+      <div class="abar wide"><button type="submit" class="btn pri" id="lkGo">Entrar</button></div>
+    </form>
+    <div class="vlist" id="lkMsg"></div>
+    <p class="note">El token solo se manda a GitHub para comprobar que puedes cambiar el repositorio. No se guarda en la página.</p></div>`;
+  $('#lkForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const owner = $('#lkOwner').value.trim(), repo = $('#lkRepo').value.trim(), token = $('#lkToken').value.trim(), btn = $('#lkGo');
+    btn.disabled = true; $('#lkMsg').innerHTML = '<div class="ok">Comprobando con GitHub…</div>';
+    try {
+      await checkToken(owner, repo, token);
+      localStorage.setItem('cur:gh', JSON.stringify(Object.assign({ branch: 'main', dir: '' }, ghCfg(), { owner, repo })));
+      memToken = token;
+      $('#lkRemember').checked ? sessionStorage.setItem('cur:gh:token', token) : sessionStorage.removeItem('cur:gh:token');
+      showApp();
+    } catch (err) { $('#lkMsg').innerHTML = `<div class="error">✕ ${esc(err.message)}</div>`; btn.disabled = false; }
+  });
+}
+function showApp() {
+  $('#aLock').hidden = true; $('#aLock').innerHTML = ''; $('.adm-intro').hidden = false; $('.adm-cols').hidden = false; $('#hdPrev').hidden = false;
+  render();
+  if (changedList().length) toast(`Tienes cambios sin publicar en ${changedList().length} archivo${changedList().length === 1 ? '' : 's'}.`, 4000);
+}
+
 // ---------- inicio ----------
 (async () => {
   try {
@@ -333,9 +382,14 @@ async function publishGH(btn) {
     const names = [...cur.items.materials, ...cur.items.weapons, ...cur.items.armors, ...cur.items.rings, ...cur.items.mounts].map(r => r[0]);
     document.body.insertAdjacentHTML('beforeend', `<datalist id="itemNames">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist>`);
     const v = location.hash.slice(1); if (SECTIONS.some(s => s[0] === v)) view = v;
-    render();
-    if (changedList().length) toast(`Tienes cambios sin publicar en ${changedList().length} archivo${changedList().length === 1 ? '' : 's'}.`, 4000);
+    let open = LOCAL;
+    if (!open) {
+      const gh = ghCfg(), t = sessionStorage.getItem('cur:gh:token');
+      if (gh.owner && gh.repo && t) { try { await checkToken(gh.owner, gh.repo, t); memToken = t; open = true; } catch (e) {} }
+    }
+    open ? showApp() : showLock();
   } catch (e) {
+    $('#aLock').hidden = true; $('.adm-cols').hidden = false;
     $('#aBody').innerHTML = `<div class="card"><b>No se pudieron cargar los datos.</b><p class="note">${location.protocol === 'file:' ? 'Abre el panel desde un servidor: <code>node tools/serve.mjs</code> y entra a <code>http://localhost:5173/admin.html</code>.' : 'Revisa tu conexión y vuelve a cargar.'}</p></div>`;
   }
 })();

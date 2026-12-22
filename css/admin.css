@@ -48,3 +48,7 @@ details.obj[open]>summary::before{transform:rotate(90deg)}
 details.obj>summary small{color:var(--mute,#adb3a8)}
 details.obj>.fgrid2{padding:0 16px 16px}
 #objList{display:grid;gap:10px}
+/* Candado del panel */
+.adm-lock{display:grid;justify-items:center}
+.lock-card{max-width:620px;width:100%}
+.lock-card .abar.wide,.lock-card .wide{grid-column:1/-1}

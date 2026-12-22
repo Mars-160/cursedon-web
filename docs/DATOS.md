@@ -18,7 +18,7 @@ Cada archivo empieza con un campo `_info` que explica sus columnas.
 
 ## Con el panel de admin (lo normal)
 
-1. Abre `admin.html` (en tu página publicada o en local con `node tools/serve.mjs`).
+1. Abre `admin.html` escribiendo la dirección (la página no tiene enlace al panel; guárdala en favoritos). En la página publicada pide tu usuario, el repositorio y tu token de GitHub: solo entra alguien que puede cambiar el repositorio. En local (`node tools/serve.mjs`) abre directo.
 2. Edita en General, Último parche, Mercado, Diarias o **Textos de objetos** (qué hace cada pasiva; con «Solo las pasivas que no dicen qué hacen» ves las que faltan). Para lo demás está **Datos avanzados** (el JSON completo, con «Comprobar» antes de «Aplicar»).
 3. Tus cambios quedan como **borrador en tu navegador**. Nadie más los ve.
 4. **Ver con mis cambios** abre la página con tus borradores (sale una franja amarilla arriba).
