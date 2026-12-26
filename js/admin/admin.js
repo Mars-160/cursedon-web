@@ -77,7 +77,7 @@ function vGeneral() {
   <div class="card"><h3>La página</h3><div class="fgrid2">
     ${fld(F, 'site.version', 'Versión de la página', { ph: '1.0' })}${fld(F, 'site.dataDate', 'Datos al día', { t: 'date' })}${fld(F, 'site.creator', 'Creador')}</div></div>
   <div class="card"><h3>Cliente del juego</h3><div class="fgrid2">
-    ${fld(F, 'client.platform', 'Plataforma')}${fld(F, 'client.version', 'Versión', { ph: '0.5.9' })}${fld(F, 'client.build', 'Build', { t: 'num' })}</div>
+    ${fld(F, 'client.platform', 'Plataforma')}${fld(F, 'client.version', 'Versión', { ph: '0.6.0' })}${fld(F, 'client.build', 'Build (vacío si no se conoce)', { t: 'num' })}</div>
     <p class="note">Sale en la cabecera junto a la fecha del último parche.</p></div>
   <div class="card"><h3>Aviso en Inicio</h3><div class="fgrid2">
     ${fld(F, 'notice.enabled', 'Mostrar el aviso', { t: 'bool', wide: true })}

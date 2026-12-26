@@ -1,6 +1,6 @@
 # Cursedon · Datos del juego
 
-Guía de la comunidad de **Cursedon** creada por **Mars**: el Grimorio (objetos, mobs y botín), calculadora de build, forja, clanes, mercado, ruta de farmeo, rankings y calendario, con datos sacados del cliente del juego (PC 0.5.9).
+Guía de la comunidad de **Cursedon** creada por **Mars**: el Grimorio (objetos, mobs y botín), calculadora de build, forja, clanes, mercado, ruta de farmeo, rankings y calendario, con datos sacados del cliente del juego (PC 0.6.0).
 
 Es una página web estática: **un clic y funciona**, sin cuentas ni registro. Se puede instalar en el celular como app y sigue funcionando sin conexión.
 

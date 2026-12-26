@@ -1,5 +1,5 @@
 {
- "_info": "Herreros, recetas probadas y para qué sirve cada catalizador.",
+ "_info": "Herreros, recetas probadas y para qué sirve cada catalizador (cliente 0.6.0: el Arco del Velo sale en Torven con Físico y Ligero).",
  "smiths": {
   "valhen": {
    "n": "Valhen Ashborn",
@@ -49,6 +49,10 @@
     [
      "Espada del Velo",
      "Fis6 Pes2"
+    ],
+    [
+     "Arco del Velo",
+     "Fis3 Lig2"
     ],
     [
      "Armadura del Custodio",
@@ -175,9 +179,9 @@
   [
    "Espada del Velo",
    "torven",
-   "33 Colmillo de Jabalí Velado + 45 Acero Sombrío + 7 Esencia Arcana",
-   "9,9",
-   "50 Piel + 6 Paja + 16 Piedra Arcana",
+   "50 Colmillo de Jabalí Velado + 10 Esencia Arcana + 6 Cristal Consagrado Roto",
+   "15",
+   "60 Colmillo de Jabalí Velado + 25 Piedra Arcana",
    "",
    "",
    "540"

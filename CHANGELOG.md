@@ -1,5 +1,15 @@
 # Cambios
 
+## 1.2.0 · cliente 0.6.0 (25-12-2026)
+
+- Datos del cliente PC 0.6.0 (build del 24-12-2026): versión del cliente, parche nuevo con 21 cambios y notas de la 0.5.9 como anterior. La build puede quedar vacía si no se conoce (el chip no la muestra).
+- Nueva tarjeta «La Procesión de las Tres Cenizas» en Farmeo y ruta: calculadora (nivel, jugadores en el grupo, XP por vuelta) con XP por victoria, vueltas equivalentes, vida del jefe y XP del grupo; cuándo y dónde sale, la pelea, los acertijos y el premio. También en el buscador de herramientas, en Inicio y en Rankings («Una Procesión te da»).
+- La rareza ahora sube los atributos de armaduras, armas y anillos (×1,1 / ×1,25 / ×1,4 con mínimo +1 / +2 / +3). Build tiene rareza de la armadura y del anillo; las fichas muestran los atributos por rareza. El código de build pasa a 13 partes y los códigos viejos de 11 siguen cargando (armadura y anillo legendarios).
+- Objetos nuevos: Espada y Báculo del Trino Juramento, Armadura de las Tres Cenizas y Anillo del Juramento de las Tres Cenizas (al final de la lista para no romper códigos de build).
+- Todas las pasivas tienen su efecto escrito (ya no queda ningún «efecto por confirmar»). La pasiva del Hacha del Heraldo se llama «Ascuas del Heraldo».
+- Forja: el Arco del Velo se forja en Torven (Físico 3, Ligero 2); las recetas de la Espada del Velo se ajustaron para que no salga el Arco.
+- Bestiario, Mercado y Clanes: árboles y guardianes, oro del mercado por bajas, compras por paquetes, Heraldo con una tirada por semana.
+
 ## 1.1.1 · panel de admin cerrado (22-12-2026)
 
 - La página ya no tiene enlace al panel de admin.

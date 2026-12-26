@@ -22,7 +22,7 @@
 | `15-objetos.js` | Catálogo del Grimorio |
 | `16-forja.js` | Simulador de forja, recetas, ganancia de forjar |
 | `17-mercado.js` | Tendero y «Qué se vende y a cuánto» |
-| `18-build.js` | Build: fórmulas 0.5.9 (`stats`), estilos, reparto óptimo, comparadores, pociones, compartir |
+| `18-build.js` | Build: fórmulas 0.6.0 (`stats`, rareza de arma, armadura y anillo), estilos, reparto óptimo, comparadores, pociones, compartir |
 | `19-clanes.js` | Calculadoras del Heraldo y de la guerra por zonas |
 | `20-rankings.js` | Curva de XP y «¿Cuánto me falta?» |
 | `21-calendario.js` | Diarias y eventos |
@@ -32,6 +32,7 @@
 | `25-navegacion.js` | Pestañas, capítulos del Grimorio, enlaces viejos (`#objetos`, `#mobs`, `#drops`) y enlaces con build (`#build?b=CUR1…`) |
 | `26-parche.js` | Último parche desde `patch.json` |
 | `27-tooltip.js` | Tooltips |
+| `28-procesion.js` | Calculadora de la Procesión de las Tres Cenizas |
 | `99-arranque.js` | Dibuja todo al cargar |
 
 ## Convenciones

@@ -20,7 +20,7 @@
       need('meta', isObj(meta.site) && isStr(meta.site.version) && meta.site.version.trim(), 'Falta la versión de la página (site.version).');
       need('meta', isObj(meta.site) && okDate(meta.site.dataDate), 'La fecha de los datos (site.dataDate) debe ser AAAA-MM-DD.');
       need('meta', isObj(meta.site) && isStr(meta.site.creator) && meta.site.creator.trim(), 'Falta el creador (site.creator).');
-      need('meta', isObj(meta.client) && isStr(meta.client.version) && isNum(meta.client.build), 'Cliente: versión (texto) y build (número).');
+      need('meta', isObj(meta.client) && isStr(meta.client.version) && (meta.client.build == null || isNum(meta.client.build)), 'Cliente: versión (texto) y build (número o vacío).');
       if (isObj(meta.notice)) {
         need('meta', ['info', 'warn', 'good'].includes(meta.notice.type), 'El tipo de aviso debe ser info, warn o good.');
         if (meta.notice.enabled && !(meta.notice.text || '').trim()) warn('meta', 'El aviso está encendido pero no tiene texto: no se va a mostrar.');
@@ -33,7 +33,7 @@
       need('patch', okDate(p.date), 'La fecha del parche debe ser AAAA-MM-DD.');
       need('patch', isStr(p.title) && p.title.trim(), 'Falta el título del parche.');
       need('patch', isStr(p.version) && p.version.trim(), 'Falta la versión del parche.');
-      need('patch', isNum(p.build), 'El build del parche debe ser un número.');
+      need('patch', p.build == null || isNum(p.build), 'El build del parche debe ser un número (o quedar vacío si no se conoce).');
       need('patch', isNum(p.top) && p.top > 0, '«Notas visibles» debe ser un número mayor que 0.');
       const cats = isObj(p.categories) ? p.categories : {}, imps = isObj(p.impacts) ? p.impacts : {};
       need('patch', Object.keys(cats).length > 0, 'Faltan las categorías de las notas.');

@@ -1,5 +1,5 @@
 {
- "_info": "Objetos del cliente. materials: [nombre, rareza, tendero, apila, afinidades, catalizador, de dónde sale]; weapons: [nombre, daño, recarga, atributos, pasiva, precio base (null = sin dato), de dónde sale]; armors y rings: [nombre, atributos, pasiva, precio base, de dónde sale]; mounts: [nombre, precio base, de dónde sale]. texts: por objeto, fx (qué hace su pasiva o habilidad), note (otras notas de cómo funciona) y desc (el texto del juego); se editan en el panel de admin, «Textos de objetos».",
+ "_info": "Objetos del cliente (0.6.0). Desde la 0.6.0 la rareza sube los atributos: cada uno = el mayor entre redondeo(valor × 1 / 1,1 / 1,25 / 1,4) y valor + 0 / 1 / 2 / 3. Los atributos de aquí son los de la común. materials: [nombre, rareza, tendero, apila, afinidades, catalizador, de dónde sale]; weapons: [nombre, daño, recarga, atributos, pasiva, precio base (null = sin dato), de dónde sale]; armors y rings: [nombre, atributos, pasiva, precio base, de dónde sale]; mounts: [nombre, precio base, de dónde sale]. texts: por objeto, fx (qué hace su pasiva o habilidad), note (otras notas de cómo funciona) y desc (el texto del juego); se editan en el panel de admin, «Textos de objetos».",
  "materials": [
   [
    "Piel",
@@ -430,9 +430,9 @@
    56,
    1.5,
    {},
-   "Tajo de Ascuas",
+   "Ascuas del Heraldo",
    null,
-   "Heraldo del Clan 50% (siempre legendaria)"
+   "Heraldo del Clan 50%, una tirada por semana (siempre legendaria)"
   ],
   [
    "Filo del Eclipse",
@@ -486,7 +486,7 @@
    {},
    "Flecha Etérea",
    110,
-   "—"
+   "Torven (desde la 0.6.0)"
   ],
   [
    "Báculo de Hielo",
@@ -766,6 +766,26 @@
    "",
    -40,
    "Valhen (oculto)"
+  ],
+  [
+   "Espada del Trino Juramento",
+   30,
+   1.6,
+   {},
+   "Juramento Carmesí",
+   250,
+   "Procesión de las Tres Cenizas 7%"
+  ],
+  [
+   "Báculo del Trino Juramento",
+   24,
+   1,
+   {
+    "I": 12
+   },
+   "Comunión de las Cenizas",
+   250,
+   "Procesión de las Tres Cenizas 7%"
   ]
  ],
  "armors": [
@@ -952,6 +972,16 @@
    "",
    -35,
    "Nhal'Kor 100%"
+  ],
+  [
+   "Armadura de las Tres Cenizas",
+   {
+    "C": 18,
+    "I": 13
+   },
+   "Pacto de Cenizas",
+   220,
+   "Procesión de las Tres Cenizas 7%"
   ]
  ],
  "rings": [
@@ -1068,6 +1098,15 @@
    "Trineo de Nochebuena",
    -30,
    "Regalo maldito del trineo (Navidad, 10%)"
+  ],
+  [
+   "Anillo del Juramento de las Tres Cenizas",
+   {
+    "I": 8
+   },
+   "Última Voluntad",
+   130,
+   "Procesión de las Tres Cenizas 10%"
   ]
  ],
  "mounts": [
@@ -1117,21 +1156,22 @@
    "note": "La Destreza no les sube la velocidad: su combo va con tiempos fijos. La Inteligencia sí ayuda, porque da el maná de la embestida."
   },
   "Último Beso de Hyoika": {
-   "note": "Pega hasta a 5 enemigos. La Destreza le sube la velocidad ×1,6, con tope en Destreza 46 (las demás armas topan en 38)."
+   "note": "Pega hasta a 5 enemigos. La Destreza le sube la velocidad ×1,6, con tope en Destreza 46 (las demás armas topan en 38).",
+   "fx": "35% de recuperar como vida un 25% del daño que haces."
   },
   "Hacha del Heraldo": {
-   "fx": "+120 de daño cada 14 s. Además, cada golpe tiene un 30% de quemar al enemigo (6 de daño durante 4 s).",
-   "note": "Pega hasta a 4 enemigos por golpe. La Destreza le sube la velocidad ×1,6, con tope en Destreza 46: unos 2,5 golpes por segundo. La suelta el Heraldo del Clan (50%)."
+   "fx": "30% por tajo de quemar al enemigo (6 de daño durante 4 s). Tajo de Ascuas: +120 de daño cada 14 s.",
+   "note": "Pega hasta a 4 enemigos por golpe. La Destreza le sube la velocidad ×1,6, con tope en Destreza 46: unos 2,5 golpes por segundo. La suelta el Heraldo del Clan (50%); desde la 0.6.0, una sola tirada por semana y por jugador."
   },
   "Daga Caprichosa": {
-   "fx": "El crítico de esta pasiva pega ×2 (antes de la 0.5.9 pegaba ×4).",
-   "note": "En la 0.5.9 también bajó su daño de 32 a 20 y su recarga subió de 0,65 a 0,75 s."
+   "fx": "Cada golpe enciende una runa al azar: más daño y quema, frío, un rayo a otro enemigo, cura, algo de oro o crítico doble.",
+   "note": "En la 0.5.9 bajó su daño de 32 a 20, su recarga subió de 0,65 a 0,75 s y su crítico doble pasó de ×4 a ×2."
   },
   "Báculo de Luz Verde": {
-   "fx": "Cura al grupo un 5% de la vida por segundo durante 6 s."
+   "fx": "Círculo que cura un 5% de la vida por segundo a ti y a tus compañeros durante 6 s. Cuesta 80 de maná."
   },
   "Báculo de Oscuridad": {
-   "fx": "Baja hasta un 15% el daño que hace el jefe."
+   "fx": "Las bolas dejan hasta 5 marcas; al detonarlas hace daño por marca y los enemigos pegan menos durante 6 s (los jefes, la mitad del efecto). Cuesta 30 de maná."
   },
   "Báculo del Último Sepulturero": {
    "fx": "Mantén el rayo (alcance 20 m, 6 de maná por segundo) para marchitar al enemigo 8 s desde el último toque. Cada golpe de cualquier jugador le abre una grieta: +4% de daño recibido, hasta 5 (+20%), también en jefes. El golpe que abre la grieta no la aprovecha, así que el +20% empieza en el 6.º golpe.",
@@ -1150,7 +1190,120 @@
    "fx": "+0,2% de oro por cada kill."
   },
   "Anillo del Trineo": {
-   "fx": "Es una montura voladora."
+   "fx": "Montura voladora, más rápida que el báculo."
+  },
+  "Réquiem del Velo": {
+   "fx": "Con el golpe cargado completo brota una flor que daña dos veces a los cercanos. Remata a los que quedan por debajo del 15% de vida y a los jefes les hace daño extra. Cada 8 s."
+  },
+  "Filo de la Noche Roja": {
+   "fx": "Tras un parry perfecto, el siguiente golpe cargado carga el doble de rápido y suma escarcha."
+  },
+  "Cosecha del Corazón Marchito": {
+   "fx": "15% de que un enemigo derrotado deje una flor durante 8 s: al tocarla te cura el 8% de la vida."
+  },
+  "Colmillo de las Profundidades": {
+   "fx": "Cada tercer golpe seguido al mismo enemigo (sin pasar 4 s entre golpes) hace +35% de daño y empuja más. Cada 8 s, también contra jefes."
+  },
+  "Filo del Eclipse": {
+   "fx": "Cuando la hoja se oscurece, el siguiente golpe suelta una media luna que corta a los enemigos de delante."
+  },
+  "Alabarda de Hielo": {
+   "fx": "A la sexta marca congela y ralentiza. A los jefes solo los ralentiza."
+  },
+  "Daga del Velo Sombrío": {
+   "fx": "+75% de daño a quien aún no te detectó (o te vio hace menos de 1 s)."
+  },
+  "Arco de Sangre": {
+   "fx": "El disparo tensado al máximo cuesta un 5% de tu vida y hace +75% de daño; si acierta, te devuelve una parte. No cobra si bajarías del 30% de vida."
+  },
+  "Arco de Hielo": {
+   "fx": "Tres flechas seguidas congelan 1,5 s (las marcas se pierden a los 4 s). A los jefes solo los ralentiza."
+  },
+  "Arco de Oscuridad": {
+   "fx": "Doble daño a quien aún no te detectó; no funciona en plena pelea."
+  },
+  "Arco del Velo": {
+   "fx": "El disparo tensado al máximo atraviesa al primer enemigo y sigue hasta el siguiente.",
+   "note": "Desde la 0.6.0 sale en la forja de Torven: con Físico y Ligero en la mezcla."
+  },
+  "Maza del Rey Gorvak": {
+   "fx": "Aparta o tumba a lo que golpea."
+  },
+  "Maza Orca": {
+   "fx": "El golpe hace retroceder al enemigo."
+  },
+  "Hacha Orca": {
+   "fx": "Cada golpe desplaza al enemigo."
+  },
+  "Espada Orca": {
+   "fx": "Cada golpe desplaza al enemigo."
+  },
+  "Báculo de Hielo": {
+   "fx": "Las bolas congelan el 20% de las veces; el golpe al piso daña y ralentiza a la mitad durante 4 s. Los jefes no se congelan. Cuesta 40 de maná."
+  },
+  "Báculo de Sangre": {
+   "fx": "Las bolas cuestan vida en vez de maná; el orbe crece con tu vida y pega muy fuerte. Nunca te deja por debajo del 10% de vida."
+  },
+  "Báculo del Velo": {
+   "fx": "Invoca un templario espectral que atrae a los enemigos que golpea (a los jefes no); uno a la vez. Dura mientras quede maná y corta la recuperación de maná. Cuesta 60 de maná más 2 por segundo."
+  },
+  "Conjunto de la Aurora Velada": {
+   "fx": "Por debajo del 40% de vida te curas poco a poco (cada 45 s). Con el Báculo de Luz Verde cura más y su círculo llega más lejos."
+  },
+  "Conjunto del Eclipse Arcano": {
+   "fx": "Cada 5 hechizos acertados, un pulso debilita a los cercanos y te devuelve maná. Con el Báculo de Oscuridad deja marcas y devuelve más."
+  },
+  "Conjunto de la Escarcha": {
+   "fx": "Al recibir un golpe (cada 14 s) estalla hielo y ralentiza. Con el Báculo de Hielo congela, y su bola congela más seguido."
+  },
+  "Conjunto de la Llama Carmesí": {
+   "fx": "Al recibir un golpe (cada 10 s) quema a los cercanos. Con el Báculo de Sangre cada bola cuesta menos vida y quema."
+  },
+  "Armadura de los Duendes de Hollín": {
+   "fx": "Rodar por debajo de un golpe en el momento justo te devuelve parte de la rodada."
+  },
+  "Anillo de la Constelación Rota": {
+   "fx": "Cada tercer ataque mágico acertado al mismo enemigo te devuelve 12 de maná."
+  },
+  "Anillo del Acechador": {
+   "fx": "El primer ataque a un enemigo que aún no te detectó hace +25% de daño."
+  },
+  "Anillo del Juramento Quebrado": {
+   "fx": "Tras un parry perfecto, el siguiente golpe cargado hace +20% de daño y aturde y empuja un 25% más."
+  },
+  "Anillo del Último Brote": {
+   "fx": "El 15% de lo que te curas le llega al compañero más cercano (hasta 8 m)."
+  },
+  "Anillo del instinto": {
+   "fx": "Por debajo del 30% de vida, +8% de velocidad durante 5 s (cada 35 s)."
+  },
+  "Anillo de Furia": {
+   "fx": "Activo: 8 s con +30% de daño y 15% menos de espera entre ataques, a cambio de +20% de daño recibido y 0,6 de vida por segundo. Cada 20 s; no se usa con menos del 25% de vida."
+  },
+  "Anillo del Reflector": {
+   "fx": "Activo: un espejo de 8 s que devuelve los proyectiles. Cuesta 15 de maná y se usa cada 25 s."
+  },
+  "Anillo de Murciélago Gigante": {
+   "fx": "Montura voladora: vuela al doble de tu paso."
+  },
+  "Anillo del Jinete Calabaza": {
+   "fx": "Montura de tierra; no gasta maná."
+  },
+  "Espada del Trino Juramento": {
+   "fx": "Cada tercer impacto suelta una onda que suma el 50% del daño.",
+   "note": "Golpea hasta a 3 enemigos. Solo sale de la Procesión de las Tres Cenizas (7%)."
+  },
+  "Báculo del Trino Juramento": {
+   "fx": "Cada tercer acierto mágico activa un juramento, por turno: La Carne, +90% de daño físico; La Ceniza, quema 4 s; El Ocaso, +70% de daño de maldición y debilita.",
+   "note": "Con la Armadura de las Tres Cenizas, los juramentos hacen +20%. Solo sale de la Procesión de las Tres Cenizas (7%)."
+  },
+  "Armadura de las Tres Cenizas": {
+   "fx": "−10% de daño mágico recibido. Con el Báculo del Trino Juramento, sus juramentos hacen +20%.",
+   "note": "Solo sale de la Procesión de las Tres Cenizas (7%)."
+  },
+  "Anillo del Juramento de las Tres Cenizas": {
+   "fx": "Con menos del 30% de vida, +15% de daño mágico.",
+   "note": "Anillo de mago. Solo sale de la Procesión de las Tres Cenizas (10%)."
   }
  }
 }

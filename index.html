@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cursedon · Datos del juego</title>
-<meta name="description" content="Guía de la comunidad de Cursedon hecha por Mars: Grimorio de objetos, mobs y botín, calculadora de build, forja, clanes, mercado y ruta de farmeo, con datos del cliente 0.5.9.">
+<meta name="description" content="Guía de la comunidad de Cursedon hecha por Mars: Grimorio de objetos, mobs y botín, calculadora de build, forja, clanes, mercado y ruta de farmeo, con datos del cliente 0.6.0.">
 <meta name="author" content="Mars">
 <meta name="theme-color" content="#111513">
 <meta property="og:title" content="Cursedon · Datos del juego, por Mars">
 <meta property="og:description" content="Grimorio, build, forja, clanes, mercado y farmeo de Cursedon en un solo lugar. Hecho por Mars para la comunidad.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="claude:search" content="Guía de la comunidad hecha por Mars con los datos del RPG de fantasía oscura Cursedon (PBE, cliente 0.5.9) para cualquier jugador. Tiene el Grimorio (objetos, mobs y botín) con un buscador con ficha de cada objeto (precio, atributos, de dónde sale, recetas) y herramientas: simulador de forja, ganancia de forjar para vender, calculadora de build, página de clanes con el Heraldo del Clan, comparadores de armas y armaduras, mobs a tu nivel, suerte en los drops, precio del tendero, planificador de farmeo y calculadora de XP. Tablero oscuro ilustrado con pestañas, al estilo de una wiki de juego.">
+<meta name="claude:search" content="Guía de la comunidad hecha por Mars con los datos del RPG de fantasía oscura Cursedon (PBE, cliente 0.6.0) para cualquier jugador. Tiene el Grimorio (objetos, mobs y botín) con un buscador con ficha de cada objeto (precio, atributos, de dónde sale, recetas) y herramientas: simulador de forja, ganancia de forjar para vender, calculadora de build, página de clanes con el Heraldo del Clan, comparadores de armas y armaduras, mobs a tu nivel, suerte en los drops, precio del tendero, planificador de farmeo y calculadora de XP. Tablero oscuro ilustrado con pestañas, al estilo de una wiki de juego.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,7 +43,7 @@
   <div class="notice" id="notice" hidden role="status"><span id="noticeT"></span><button type="button" class="pm" id="noticeX" aria-label="Cerrar el aviso">✕</button></div>
   <div class="banner hero"><img src="img/hero.webp" alt="Ilustración: un nigromante encapuchado con un báculo encendido bajo una luna roja, en un bosque muerto" width="1600" height="640" loading="eager" decoding="async"><div class="bt">
     <h1>Investiga cualquier objeto de Cursedon y mejora tus números</h1>
-    <p class="lead">Objetos, mobs, botín, forja, mercado y atributos sacados del cliente PC 0.5.9, con calculadoras para decidir qué farmear, qué forjar, qué vender y qué equiparte. Es una beta: un parche puede cambiar cualquier número.</p>
+    <p class="lead">Objetos, mobs, botín, forja, mercado y atributos sacados del cliente PC 0.6.0, con calculadoras para decidir qué farmear, qué forjar, qué vender y qué equiparte. Es una beta: un parche puede cambiar cualquier número.</p>
     <p class="byline" id="byline">Guía de la comunidad creada por <b>Mars</b></p>
     <div class="gsr"><label for="gQ">Busca un objeto o un mob <kbd class="kb">/</kbd></label><input type="search" id="gQ" placeholder="Escama, Réquiem, salamandra…" autocomplete="off"><div id="gRes" class="gres"></div></div>
   </div></div>
@@ -71,7 +71,7 @@
       </div></div>
       <div class="tip"><span class="medal" style="--ac:#ff8a3d"><svg class="ic" aria-hidden="true"><use href="#s-hammer"/></svg></span><div><b>Mejora tu arma a +3 siempre</b><p>De +1 a +3 cuesta 160 de oro y suma +12 de daño por golpe. Con Valhen se paga con Piel, Trozos de armadura y Piedras arcanas.</p><a href="#forja" data-to="mejoras">Ver las mejoras →</a></div></div>
       <div class="tip"><span class="medal" style="--ac:#e0525a"><svg class="ic" aria-hidden="true"><use href="#w-dagger"/></svg></span><div><b>Destreza: 38 para la velocidad, más para el crítico</b><p>La velocidad llega a su tope con 38 contando el equipo. Desde la 0.5.9 cada punto da además 0,3% de crítico, y con dagas, arcos y guanteletes también suma daño.</p><a href="#build" data-to="calc">Probar tu build →</a></div></div>
-      <div class="tip"><span class="medal" style="--ac:#5fc8c0"><svg class="ic" aria-hidden="true"><use href="#a-chest"/></svg></span><div><b>Para usarla, la armadura común basta</b><p>La rareza no cambia los atributos de una armadura: la legendaria solo vale más al venderla. 1 Placa del juramento en Torven da la Armadura del Custodio.</p><a href="#build" data-to="acmp">Comparar armaduras →</a></div></div>
+      <div class="tip"><span class="medal" style="--ac:#5fc8c0"><svg class="ic" aria-hidden="true"><use href="#a-chest"/></svg></span><div><b>Desde la 0.6.0, la armadura legendaria rinde más</b><p>La rareza ahora sube los atributos del equipo: ×1,4 en legendaria. La Armadura del Custodio pasa de CON 22 y FUE 3 a CON 31 y FUE 6. En Torven, con masa 25 o más sale legendaria siempre.</p><a href="#build" data-to="acmp">Comparar armaduras →</a></div></div>
       <div class="tip"><span class="medal" style="--ac:#b06cff"><svg class="ic" aria-hidden="true"><use href="#g-ess"/></svg></span><div><b>Usa catalizadores en la forja</b><p>Con 1 Esencia del Nigromante, 1 Glándula o 1 Fragmento del Corazón en la mesa de Torven sale su objeto oculto al 100%; lo demás solo suma masa para la rareza.</p><a href="#forja" data-to="sim">Abrir el simulador →</a></div></div>
       <div class="tip"><span class="medal" style="--ac:#d6a640"><svg class="ic" aria-hidden="true"><use href="#x-scale"/></svg></span><div><b>Vende lo que la gente usa</b><p>Esencias del Velo y material de mejoras (Pelaje, Placa, Fragmento de maná) se venden siempre. El resto del material casi no tiene compradores: no lo regales. Borra el campo de precio antes de escribir.</p><a href="#mercado" data-to="precios">Qué se vende y a cuánto →</a></div></div>
       <div class="tip"><span class="medal" style="--ac:#d6a640"><svg class="ic" aria-hidden="true"><use href="#x-crown"/></svg></span><div><b>Las diarias salen solas farmeando</b><p>2 jefes, 50 kills o 1.500 de oro son más o menos una vuelta de la ruta. Mira el tablero de cada día antes de salir.</p><a href="#calendario" data-to="cDaily">Ver las diarias →</a></div></div>
@@ -86,7 +86,7 @@
         <tr><td><span class="pill warn">Atención</span></td><td><b>El Nigromante reaparece a los 15 min de reloj real</b>, y solo si nadie está a menos de 30 m de su punto. No lo esperes parado encima.</td></tr>
         <tr><td><span class="pill warn">Atención</span></td><td><b>Los mobs suben con tu nivel:</b> +5% de vida y +3% de daño por nivel (jefes +8% y +5%) hasta un tope. La ruta se vuelve más lenta al subir.</td></tr>
         <tr><td><span class="pill warn">Atención</span></td><td><b>Un pedido acepta rareza igual o mayor.</b> Si vendes un épico a un pedido de raro, cobras precio de raro.</td></tr>
-        <tr><td><span class="pill info">Dato</span></td><td><b>La rareza no cambia los atributos de las armaduras</b>, solo su precio. En armas sube el daño base (×1,10 / ×1,25 / ×1,40).</td></tr>
+        <tr><td><span class="pill info">Dato</span></td><td><b>Desde la 0.6.0 la rareza sube los atributos del equipo:</b> ×1,1 / ×1,25 / ×1,4 (y como mínimo +1 / +2 / +3) en armaduras, anillos y armas. En armas también sube el daño base.</td></tr>
         <tr><td><span class="pill warn">Atención</span></td><td><b>La 0.5.9 te deja recuperar tus puntos gratis una sola vez.</b> Decide tu build antes de aceptarlo: después cuesta 15.000 (Poción del Olvido).</td></tr>
         <tr><td><span class="pill info">Dato</span></td><td><b>Desde la 0.5.9 los mobs reaparecen con el reloj real:</b> pausar o salir del juego entre vueltas ya no detiene la cuenta.</td></tr>
         <tr><td><span class="pill info">Dato</span></td><td><b>Las pociones curan además el 10% de tu vida máxima</b> (hasta el 26% con las mejoras de Maika). Se apilan hasta 50.</td></tr>
@@ -136,7 +136,7 @@
     <button type="button" class="chapb" data-chap="mobs"><img src="img/mobs.webp" alt="" width="1600" height="380" loading="lazy" decoding="async"><span><b>Bestiario</b><small id="chN2"></small></span></button>
     <button type="button" class="chapb" data-chap="drops"><img src="img/drops.webp" alt="" width="1600" height="380" loading="lazy" decoding="async"><span><b>Botín</b><small id="chN3"></small></span></button>
   </div>
-  <div class="chap" data-chap="objetos" id="g-objetos"><p class="lead chl">Materiales, armas, armaduras, anillos y monturas del cliente 0.5.9, con lo que paga el tendero y de dónde sale cada uno. Toca uno para abrir su ficha.</p>  <div class="card">
+  <div class="chap" data-chap="objetos" id="g-objetos"><p class="lead chl">Materiales, armas, armaduras, anillos y monturas del cliente 0.6.0, con lo que paga el tendero y de dónde sale cada uno. Toca uno para abrir su ficha.</p>  <div class="card">
     <div class="ctl">
       <label class="fld" style="flex:1 1 260px">Buscar<input type="search" id="oQ" placeholder="Nombre, mob o lugar (p. ej. salamandra)"></label>
       <div class="btns" id="oCat" role="group" aria-label="Categoría"></div>
@@ -149,6 +149,7 @@
   <div class="chap" data-chap="mobs" id="g-mobs" hidden><p class="lead chl">La XP y el oro de cada mob son fijos. Lo que sube con tu nivel es su vida y su golpe.</p>  <div class="card">
     <div class="ctl"><label class="fld">Tu nivel: <b id="mLvlV" style="color:var(--ink);font-size:18px">49</b><input type="range" id="mLvl" min="49" max="75" value="49"></label><p class="note" style="max-width:60ch">Vida y golpe calculados con la fórmula del código (<code>PartyLevelScaling</code>) a partir de los valores medidos a nivel 49. Haz clic en una columna para ordenar.</p></div>
     <div class="scroll"><table id="mTable"></table></div>
+    <p class="note"><span class="pill info">0.6.0</span> La XP, la vida, el oro y la reaparición no cambiaron. Los árboles guardián y los guardianes emboscada pegan su golpe en área cada 9 s (antes 11) y desde 35 m (antes 16). Ellos y las estatuas pasan 8 s sin poder ser aturdidos tras 2 aturdimientos. Los asesinos y magos del Velo te siguen más tiempo.</p>
   </div>
   <div class="g2">
     <div class="card">
@@ -252,9 +253,56 @@
     <div class="bars" id="vBars"></div>
     <p class="note" id="vNote"></p>
   </div>
+  <div class="card" id="procesion">
+    <header class="nm"><span class="medal" style="--ac:#ff8a3d"><svg class="ic" aria-hidden="true"><use href="#x-crown"/></svg></span><div style="display:grid;gap:4px"><h3>La Procesión de las Tres Cenizas <span class="pill good">Nuevo en la 0.6.0</span></h3><p>Un jefe errante en la Costa: tres peregrinos, La Carne, La Ceniza y El Ocaso. Da el 10% de la XP de tu nivel por victoria, a cada jugador del grupo.</p></div></header>
+    <div class="ctl">
+      <label class="fld">Tu nivel<input type="number" id="pcL" min="1" max="99" value="58"></label>
+      <label class="fld">Jugadores en el grupo <b id="pcNv" class="big">1</b><input type="range" id="pcN" min="1" max="8" value="1"></label>
+      <label class="fld">XP por vuelta de la ruta<input type="number" id="pcR" min="1" value="112650" style="width:8em"></label>
+    </div>
+    <div class="tiles" id="pcOut"></div>
+    <div class="g2">
+      <div>
+        <h4>Cuándo y dónde sale</h4>
+        <ul class="clean">
+          <li>Recorre uno de 4 caminos de la Costa: de la colonia orca al cementerio, de los espantapájaros a las casas del oeste, del camino de Leonard a la colonia pasando por el pueblo, o la vuelta del sur.</li>
+          <li><b>Cada 15 min tira un 20% de salir</b>, pero solo si hay alguien de nivel 30 o más cerca de sus caminos. De media, una cada 75 min. Dura 14 min caminando y después hay 15 min de espera.</li>
+          <li>La lleva el dueño del mundo, y los turnos siguen contando entre sesiones.</li>
+          <li><b>Fogata del Rey Orco</b> (nueva), junto a la colonia orca y Nhal'Kor: actívala una vez para llegar rápido cuando salga.</li>
+        </ul>
+        <h4>La pelea</h4>
+        <ul class="clean">
+          <li>Vida = (3.000 + 500 × nivel) × (1 + 0,65 por cada jugador más). El nivel es el del grupo, corrido hacia el más alto (tope 90).</li>
+          <li>Tres fases (al 70% y al 30% de vida) y un ritual que se corta haciéndole daño. Golpes de hasta 230 de daño base, algunos mágicos: proyectiles, fuego y zonas que te frenan un 45%.</li>
+          <li>Si te alejas más de 45 m durante 12 s, abandonas.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Los acertijos</h4>
+        <div class="scroll"><table>
+          <thead><tr><th>Peregrino</th><th>Pregunta</th><th>Respuesta</th></tr></thead>
+          <tbody>
+            <tr><td>La Carne</td><td>¿Qué permanece del hombre cuando su carne perece?</td><td><b>Su voluntad.</b></td></tr>
+            <tr><td>La Ceniza</td><td>¿Qué consume la llama sin jamás alimentarse de madera?</td><td><b>La memoria.</b></td></tr>
+            <tr><td>El Ocaso</td><td>¿Qué teme aquel que ha vencido a la muerte?</td><td><b>Una eternidad sin propósito.</b></td></tr>
+          </tbody></table></div>
+        <p class="note">Las respuestas pueden salir en otro orden: elige por el texto. Tienes 3 intentos y 2 min para contestar; si fallas los 3, espera 20 min.</p>
+        <h4>El premio</h4>
+        <ul class="clean">
+          <li><b>XP:</b> el 10% de la XP que pide tu nivel, entre 180 y 700.000. Cada jugador cobra la suya, con su nivel: en grupo no se reparte.</li>
+          <li><b>Oro:</b> 450–750 por victoria.</li>
+          <li><b>Botín personal:</b> Anillo del Juramento de las Tres Cenizas 10%, Báculo del Trino Juramento 7%, Espada del Trino Juramento 7% y Armadura de las Tres Cenizas 7%. Si no sale ninguno, el juego te da uno.</li>
+          <li>Para cobrar, según los datos del juego, hay que pegarle al menos el 2% de su vida y estar el 40% de la pelea.</li>
+          <li>La primera victoria da el <b>Nautilio Maldito</b>: llévaselo a Valhen Ashborn para completar la misión secreta «Ecos del Abismo» y cobrar 3.000 de oro, una sola vez.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note"><b>Cómo sacarle provecho:</b> esperarla quieta en la Costa no supera a la ruta. Lo que suma es no perderse las que salen: con alguien de nivel 30 o más cerca de sus caminos, tú sigues con la ruta y viajas a la Fogata del Rey Orco cuando aparece. En grupo cada uno cobra su XP entera y la vida del jefe solo sube un 65% por jugador.</p>
+  </div>
   <div class="card" id="fuera">
-    <header class="nm"><span class="medal" style="--ac:#5fc8c0"><svg class="ic" aria-hidden="true"><use href="#x-map"/></svg></span><div style="display:grid;gap:4px"><h3>¿Y fuera de la ruta? <span class="pill info">0.5.9</span></h3><p>Todo lo que hay en el mapa según el cliente 0.5.9. Fuera de la Arboleda no hay nada que valga la pena para XP ni para oro.</p></div></header>
+    <header class="nm"><span class="medal" style="--ac:#5fc8c0"><svg class="ic" aria-hidden="true"><use href="#x-map"/></svg></span><div style="display:grid;gap:4px"><h3>¿Y fuera de la ruta? <span class="pill info">0.6.0</span></h3><p>Todo lo que hay en el mapa según el cliente 0.6.0. Fuera de la Arboleda, solo la Procesión vale la pena para XP: ningún mob fijo de la Costa se acerca a la ruta.</p></div></header>
     <div class="tiles">
+      <a class="tile" href="#farmeo" data-to="procesion"><svg class="ic" aria-hidden="true"><use href="#x-crown"/></svg><span>Procesión de las Tres Cenizas</span><b>10%</b><small>de la XP de tu nivel por victoria (ver arriba)</small></a>
       <div class="tile"><svg class="ic" aria-hidden="true"><use href="#x-map"/></svg><span>Toda la Costa</span><b>~2.100</b><small>XP por pasada completa: el 1,9% de una vuelta de la ruta</small></div>
       <div class="tile"><svg class="ic" aria-hidden="true"><use href="#e-goblin"/></svg><span>Campamento goblin (Brutal)</span><b>6.480</b><small>XP y 13 kills por partida; se repite y está junto a la ruta</small></div>
       <div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-emb"/></svg><span>6 guardianes emboscada</span><b>2.700</b><small>XP (450 cada uno), cada 25–35 min</small></div>
@@ -328,7 +376,7 @@
   <div class="card">
     <header><h3>Recetas de todo lo que se forja</h3><p>«Con la ruta»: la que pide menos vueltas de la ruta de 5 paradas. «Más barata»: con material de la Costa (Piel, Paja, Piedra arcana) o del mercado. «Solo para usarla»: sin buscar rareza. Las probabilidades las calcula el simulador; pulsa Probar para cargarla.</p></header>
     <details class="more"><summary>Ver las 24 recetas</summary><div class="mb"><div class="scroll"><table id="fRec" class="stack"></table></div></div></details>
-    <p class="note">Con catalizadores: lo mejor son 4 Esencias del Nigromante (caen siempre: 4 vueltas), 2 Glándulas (35%: 5,7 vueltas) o 1 Fragmento del Corazón (25%). La Espada del Velo (Torven) y el Báculo de Oscuridad (Forja Astral) salen de la misma mezcla. El Arco del Velo nunca sale de la forja.</p>
+    <p class="note">Con catalizadores: lo mejor son 4 Esencias del Nigromante (caen siempre: 4 vueltas), 2 Glándulas (35%: 5,7 vueltas) o 1 Fragmento del Corazón (25%). Desde la 0.6.0 el Arco del Velo sale en Torven con cualquier mezcla que tenga Físico y Ligero, así que para la Espada del Velo conviene una receta sin Ligero (la de la tabla da el 100%).</p>
   </div>
   <div class="g2">
     <div class="card" id="mejoras">
@@ -383,7 +431,7 @@
         <li><b>Peleas de 5 minutos</b> como máximo. Se puede volver a invocar a los 2 minutos.</li>
         <li><b>Cada golpe suyo te quita el 11% de tu vida máxima</b>, tengas la Constitución que tengas: 9 golpes seguidos te dejan al 1% y el 10.º te tumba. Las pociones, que ahora curan un % de tu vida, son tu defensa.</li>
         <li><b>Premio:</b> oro y XP según el daño que hagas. Lo da el servidor al caer el Heraldo: el cliente no dice cuánto.</li>
-        <li><b>Botín:</b> 50% de soltar el Hacha del Heraldo (legendaria).</li>
+        <li><b>Botín:</b> 50% de soltar el Hacha del Heraldo (legendaria). Desde la 0.6.0, una sola tirada por semana y por jugador, y solo los integrantes del clan suman daño para el premio semanal. <span class="pill info">0.6.0</span></li>
         <li>En un mundo caben hasta 8 jugadores: más de 8 no pelean a la vez.</li>
       </ul>
       <div class="hcalc">
@@ -400,7 +448,7 @@
     </div>
   </div>
   <div class="card" id="hacha">
-    <header class="nm"><span class="medal" style="--ac:#ff8a3d"><svg class="ic" aria-hidden="true"><use href="#w-axe"/></svg></span><div style="display:grid;gap:4px"><h3>Hacha del Heraldo</h3><p>Legendaria. 50% de que la suelte el Heraldo del Clan.</p></div></header>
+    <header class="nm"><span class="medal" style="--ac:#ff8a3d"><svg class="ic" aria-hidden="true"><use href="#w-axe"/></svg></span><div style="display:grid;gap:4px"><h3>Hacha del Heraldo</h3><p>Legendaria. 50% de que la suelte el Heraldo del Clan, con una sola tirada por semana y por jugador (0.6.0).</p></div></header>
     <div class="tiles">
       <div class="tile"><svg class="ic" aria-hidden="true"><use href="#w-axe"/></svg><span>Daño base</span><b>56</b><small>el más alto de las hachas</small></div>
       <div class="tile"><svg class="ic" aria-hidden="true"><use href="#x-clock"/></svg><span>Recarga</span><b>1,5 s</b><small>por golpe</small></div>
@@ -494,7 +542,9 @@
       <li>Si cargas una copia vieja de la partida, el comercio queda en pausa un rato.</li>
       <li>Si el juego ve un progreso fuera de lo normal, la cuenta queda en revisión y no puede vender ni intercambiar. <span class="pill info">0.5.9</span></li>
       <li>Puedes vender al mercader por lotes y poner candado a los objetos que no quieres vender. <span class="pill info">0.5.9</span></li>
-      <li>Si acabas de vender o dar un objeto, otro igual puede quedar bloqueado un rato («Ya diste un objeto igual hace poco»). Una partida de otra cuenta no puede comerciar. <span class="pill info">0.5.9</span></li>
+      <li>Si acabas de vender o dar un objeto, otro igual queda bloqueado hasta que derrotes cierta cantidad de enemigos (o esperes). La cantidad depende de la rareza y de cuántos diste. Una partida de otra cuenta no puede comerciar. <span class="pill info">0.6.0</span></li>
+      <li>El servidor puede poner un tope a cuánto oro das o gastas; sube derrotando enemigos y vendiendo. Las partidas nuevas necesitan 100 bajas para dar o vender objetos únicos. <span class="pill info">0.6.0</span></li>
+      <li>En los tenderos puedes elegir la cantidad y comprar por paquetes. <span class="pill info">0.6.0</span></li>
       <li>Límites: de 1 a 9.999.999 por unidad, hasta 9.999 unidades por publicación, 20 publicaciones y 7 días. Vender no cobra comisión y publicar no cuesta nada.</li>
       <li>El precio del tendero es el piso: si un pedido paga menos, véndele al tendero.</li></ul></div>
   </div>
@@ -577,7 +627,7 @@
 <!-- BUILD -->
 <section id="build" class="view" hidden>
   <div class="banner"><img src="img/build.webp" alt="Ilustración: un caballero con armadura y espada" width="1600" height="380" loading="lazy" decoding="async"><div class="bt"><h2>Arma tu build</h2>
-    <p class="lead">Elige cómo quieres jugar, reparte tus puntos y mira al momento cuánto pegas y cuánto aguantas. Ya usa las fórmulas de la 0.5.9: la Destreza da crítico y los báculos pegan más.</p></div></div>
+    <p class="lead">Elige cómo quieres jugar, reparte tus puntos y mira al momento cuánto pegas y cuánto aguantas. Ya usa las reglas de la 0.6.0: la Destreza da crítico, los báculos pegan más y la rareza sube los atributos de tu equipo.</p></div></div>
   <div class="card" id="calc">
     <div class="bst"><span class="bn">1</span><div><h3>¿Cómo quieres jugar?</h3><p>Toca un estilo y te armamos un build para empezar. Después lo ajustas a tu gusto.</p></div></div>
     <div class="styles" id="bStyle" role="group" aria-label="Estilo de juego"></div>
@@ -595,8 +645,10 @@
           <label class="fld">Arma<select id="bW"></select></label>
           <div class="fld"><span>Rareza del arma</span><div class="btns rar" id="bR" role="group" aria-label="Rareza del arma"></div></div>
           <div class="fld"><span>Mejora del arma</span><div class="btns" id="bU" role="group" aria-label="Mejora del arma"></div></div>
-          <label class="fld">Armadura<select id="bA"></select></label>
-          <label class="fld" id="bGw">Anillo<select id="bG"></select></label>
+          <label class="fld" style="grid-column:1/-1">Armadura<select id="bA"></select></label>
+          <div class="fld" id="bARw" style="grid-column:1/-1"><span>Rareza de la armadura</span><div class="btns rar" id="bAR" role="group" aria-label="Rareza de la armadura"></div></div>
+          <label class="fld" id="bGw" style="grid-column:1/-1">Anillo<select id="bG"></select></label>
+          <div class="fld" id="bGRw" style="grid-column:1/-1"><span>Rareza del anillo</span><div class="btns rar" id="bGR" role="group" aria-label="Rareza del anillo"></div></div>
         </div>
       </div>
       <div class="bright">
@@ -619,7 +671,7 @@
     <p class="note">Daño por golpe medio, contando el crítico. Golpes por segundo: estimación por tipo de arma, a la velocidad de tu Destreza (con 38: espadas, hachas y mazas ~1,8; lanzas y alabardas ~1,05; dagas ~2,5; Último Beso de Hyoika ~1,2 y Hacha del Heraldo ~2,5 con 46). Guanteletes: combo de ritmo fijo (×3,01 del golpe por segundo) más la embestida (×9, 30 de maná), según tu Inteligencia. Arcos, báculos y Armas del Veredicto tienen su propio ritmo: sin estimación.</p>
   </div>
   <div class="card" id="acmp">
-    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#5fc8c0"><use href="#a-chest"/></svg>Comparador de armaduras</h3><p>Cada armadura con tus puntos y tu arma. La vida efectiva es la vida que aguantas contando la reducción de daño. La rareza de una armadura no cambia sus atributos.</p></header>
+    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#5fc8c0"><use href="#a-chest"/></svg>Comparador de armaduras</h3><p>Cada armadura con tus puntos y tu arma. La vida efectiva es la vida que aguantas contando la reducción de daño. Todas con la rareza de armadura que elegiste arriba: desde la 0.6.0 la rareza sube sus atributos.</p></header>
     <div class="scroll"><table id="aTable" class="wide"></table></div>
   </div>
   <div class="card" id="pocion">
@@ -664,7 +716,8 @@
       <li>Cada nivel pide un 20% más de XP que el anterior. Del 49 al 50 son 631.976 XP; del 57 al 58, unos 2,7 millones.</li>
       <li>Morir te quita el 20% de la XP que llevas en ese nivel. No te baja de nivel.</li>
       <li>Cada mob da siempre la misma XP. En grupo, se la lleva quien da el último golpe.</li>
-      <li>No hay pociones ni objetos que den más XP. El tesoro del clan sí puede darle más XP a todo el clan durante una semana.</li></ul></div>
+      <li>No hay pociones ni objetos que den más XP. El tesoro del clan sí puede darle más XP a todo el clan durante una semana.</li>
+      <li><a href="#farmeo" data-to="procesion">La Procesión de las Tres Cenizas</a> da el 10% de la XP de tu nivel por victoria (tope 700.000), a cada jugador. <span class="pill info">0.6.0</span></li></ul></div>
     <div class="card"><header class="nm"><span class="medal" style="--ac:#d6a640"><svg class="ic" aria-hidden="true"><use href="#x-coin"/></svg></span><h3>Oro</h3></header><ul class="clean">
       <li>Cuenta el oro que tienes en la bolsa en ese momento: cada compra te baja.</li>
       <li>Lo que vendes en el mercado no cuenta hasta que tocas «Cobrar ganancias».</li>
@@ -758,7 +811,7 @@
 <footer>
   <div class="wrap fgrid">
     <div class="fcred"><span class="medal" style="--ac:#e0525a"><svg class="ic" aria-hidden="true"><use href="#x-crown"/></svg></span><div><b>Creado por Mars</b><p>Jugador de Cursedon. Esta guía junta los datos sacados del cliente del juego, rutas medidas en la PBE y lo visto en el mercado. ¿Viste un error o tienes una idea? Búscalo en el juego como <b>Mars</b>.</p></div></div>
-    <div><b>Fuentes</b><p>Cliente PC 0.5.9 (build 38) del 21-12-2026, comparado con el 0.5.8 (build 33); los anuncios de cada parche; tres rutas medidas en la PBE y fotos del mercado del 11 al 21-12-2026. El mercado, los premios del clan y el ranking viven en el servidor: esos números solo se ven jugando.</p></div>
+    <div><b>Fuentes</b><p>Cliente PC 0.6.0 del 24-12-2026, comparado con el 0.5.9 (build 38) y el 0.5.8 (build 33); los anuncios de cada parche; tres rutas medidas en la PBE y fotos del mercado del 11 al 21-12-2026. El mercado, los premios del clan y el ranking viven en el servidor: esos números solo se ven jugando.</p></div>
     <div><b>Aviso</b><p>Guía hecha por un jugador: no es oficial ni está afiliada a los creadores de Cursedon. El juego está en PBE y cualquier parche puede cambiar los números. La página solo guarda tus ajustes en tu navegador.</p></div>
   </div>
   <div class="wrap"><div class="fbot"><span id="ftVer">Versión 1.0</span><span id="ftCopy">© 2026 Mars</span></div></div>

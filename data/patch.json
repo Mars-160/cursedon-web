@@ -1,57 +1,65 @@
 {
  "_info": "Último parche. Se dibuja en la pestaña «Último parche» y en el aviso de Inicio. Admite <b> en los textos.",
- "version": "0.5.9",
- "build": 38,
- "date": "2026-12-21",
- "title": "0.5.9, clanes y combate",
- "summary": "Heraldo del Clan, crítico por Destreza, báculos más fuertes y pociones que curan un % de tu vida. La XP y el botín de los mobs siguen igual.",
- "lead": "Salió el 21 de diciembre de 2026 (cliente PC 0.5.9, build 38). Trae el Heraldo del Clan, el crítico por Destreza, pociones que curan más y muchas funciones que pedía la comunidad. Toda la página ya usa estos datos.",
+ "version": "0.6.0",
+ "build": null,
+ "date": "2026-12-24",
+ "title": "0.6.0: la Procesión de las Tres Cenizas",
+ "summary": "Un jefe errante que da el 10% de la XP de tu nivel, la rareza ahora sube los atributos del equipo y el Arco del Velo sale en Torven. La XP y el botín de los mobs siguen igual.",
+ "lead": "Cliente PC 0.6.0, del 24 de diciembre de 2026. Todavía no hay anuncio oficial: estas notas salen de comparar los archivos del juego con los de la 0.5.9. Toda la página ya usa estos datos.",
  "tiles": [
+  {
+   "icon": "x-crown",
+   "label": "Procesión",
+   "value": "10%",
+   "sub": "de la XP de tu nivel por victoria"
+  },
+  {
+   "icon": "a-chest",
+   "label": "Rareza del equipo",
+   "value": "×1,4",
+   "sub": "atributos de una pieza legendaria"
+  },
   {
    "icon": "x-chest",
    "label": "XP y botín de los mobs",
    "value": "Igual",
-   "sub": "pero ahora reaparecen con el reloj real"
+   "sub": "la ruta da lo mismo"
   },
   {
-   "icon": "x-xp",
-   "label": "Crítico",
-   "value": "Nuevo",
-   "sub": "0,3% por punto de Destreza, pega ×1,5"
-  },
-  {
-   "icon": "x-potion",
-   "label": "Pociones",
-   "value": "+10%",
-   "sub": "de tu vida máxima en cada una"
-  },
-  {
-   "icon": "x-flag",
-   "label": "Clanes",
-   "value": "Heraldo",
-   "sub": "jefe de clan, tesoro y guerra por zonas"
+   "icon": "x-fire",
+   "label": "Torven",
+   "value": "Arco",
+   "sub": "el Arco del Velo ya sale en la forja"
   }
  ],
  "categories": {
+  "eve": [
+   "Evento",
+   "x-crown"
+  ],
+  "equ": [
+   "Equipo",
+   "a-chest"
+  ],
+  "for": [
+   "Forja",
+   "x-fire"
+  ],
+  "mob": [
+   "Mobs",
+   "x-kill"
+  ],
   "far": [
    "Farmeo",
    "x-map"
   ],
-  "com": [
-   "Combate",
-   "w-sword"
-  ],
-  "poc": [
-   "Pociones",
-   "x-potion"
+  "oro": [
+   "Oro y mercado",
+   "x-coin"
   ],
   "cla": [
    "Clanes",
    "x-flag"
-  ],
-  "oro": [
-   "Oro",
-   "x-coin"
   ],
   "int": [
    "Interfaz",
@@ -85,294 +93,236 @@
   ]
  },
  "top": 10,
- "moreLabel": "clanes, mercado, avisos, seguridad e interfaz",
+ "moreLabel": "oro, clanes, interfaz y arreglos",
  "notes": [
   {
-   "c": "com",
-   "ic": "x-xp",
-   "ac": "#d6a640",
-   "imp": "num",
-   "t": "Crítico por Destreza",
-   "d": "Cada punto de Destreza da 0,3% de probabilidad de crítico, hasta 30% con 100. Un crítico pega ×1,5, también con hechizos.",
-   "y": "Con 38 de Destreza pegas un 5,7% más de media; con 100, un 15% más.",
-   "to": [
-    "build",
-    "calc",
-    "Probar tu build"
-   ]
-  },
-  {
-   "c": "far",
-   "ic": "x-clock",
-   "ac": "#5fc8c0",
-   "imp": "num",
-   "t": "Los mobs reaparecen aunque salgas del juego",
-   "d": "Desde la 0.5.9 todos los mobs reaparecen con el reloj real: abrir el menú de pausa o dejar el juego en segundo plano ya no detiene la cuenta. Los tiempos son los mismos.",
-   "y": "Puedes salir al chat o a otra app entre vueltas y todo sigue reapareciendo. El Nigromante ya funcionaba así.",
-   "to": [
-    "grimorio",
-    "respawn",
-    "Ver la reaparición"
-   ]
-  },
-  {
-   "c": "com",
-   "ic": "w-dagger",
-   "ac": "#d6a640",
-   "imp": "num",
-   "t": "La Destreza pega con dagas, arcos y guanteletes",
-   "d": "Con estas armas, el bonus de daño es lo que sea mayor: Fuerza × 0,4 o Destreza × 0,3. Espadas, hachas, mazas, lanzas y mandobles siguen con la Fuerza.",
-   "y": "Con daga o arco, la Destreza ya rinde casi como la Fuerza y además da crítico. No repartas entre las dos.",
-   "to": [
-    "build",
-    "calc",
-    "Probar el estilo asesino o arquero"
-   ]
-  },
-  {
-   "c": "com",
-   "ic": "w-staff",
-   "ac": "#c9b8ff",
-   "imp": "num",
-   "t": "Báculos más fuertes",
-   "d": "Ahora pegan ×1,35 y suben más con la Inteligencia.",
-   "y": "Con 5 de Inteligencia pegan un 38% más que antes; con 60, un 54% más. Los hechizos cuestan hasta un 30% menos de maná.",
-   "to": [
-    "build",
-    "calc",
-    "Probar el estilo mago"
-   ]
-  },
-  {
-   "c": "poc",
-   "ic": "x-potion",
-   "ac": "#62d18a",
-   "imp": "num",
-   "t": "Las pociones curan más",
-   "d": "Cada poción cura su número más el 10% de tu vida o maná máximos. Se apilan hasta 50 (antes 10) y se toman más rápido con Constitución o Inteligencia.",
-   "y": "Con 360 de vida, la poción básica pasa de curar 25 a 61: gastas menos por vuelta.",
-   "to": [
-    "build",
-    "pocion",
-    "Calcular tus pociones"
-   ]
-  },
-  {
-   "c": "poc",
-   "ic": "x-potion",
-   "ac": "#62d18a",
-   "imp": "num",
-   "t": "Maika mejora tus pociones",
-   "d": "Nivel 1: 12.000 de oro (×1,25 y el 18% de tu vida). Nivel 2: 40.000 (×1,5 y el 26%).",
-   "y": "Con 360 de vida, la básica cura 96 con el nivel 1 y 131 con el nivel 2. Pagarlas te baja en el ranking de oro.",
-   "to": [
-    "build",
-    "pocion",
-    "Ver cuánto te curaría"
-   ]
-  },
-  {
-   "c": "cla",
-   "ic": "x-flag",
+   "c": "eve",
+   "ic": "x-crown",
    "ac": "#ff8a3d",
    "imp": "nuevo",
-   "t": "Heraldo del Clan",
-   "d": "Jefe con una sola vida para todo el clan: 3 millones + 300.000 por integrante. Peleas de hasta 5 min; cada golpe suyo quita el 11% de tu vida máxima.",
-   "y": "Da oro y XP según tu daño y tiene 50% de soltar el Hacha del Heraldo.",
-   "to": [
-    "clanes",
-    "heraldo",
-    "Calcular cuánto tarda tu clan"
-   ]
-  },
-  {
-   "c": "com",
-   "ic": "x-sync",
-   "ac": "#62d18a",
-   "imp": "num",
-   "t": "Recuperar tus puntos gratis, una vez",
-   "d": "Al entrar, el juego te ofrece una sola vez recuperar todos tus puntos para repartirlos de nuevo.",
-   "y": "Decide tu build antes de aceptarlo: después cuesta 15.000 (Poción del Olvido).",
-   "to": [
-    "build",
-    "calc",
-    "Armar tu build"
-   ]
-  },
-  {
-   "c": "com",
-   "ic": "w-dagger",
-   "ac": "#e0525a",
-   "imp": "num",
-   "t": "Daga Caprichosa más débil",
-   "d": "Daño 32 → 20, recarga 0,65 → 0,75 s, y el crítico de su pasiva pasa de ×4 a ×2.",
-   "to": [
-    "build",
-    "wcmp",
-    "Compararla con otras armas"
-   ]
-  },
-  {
-   "c": "far",
-   "ic": "x-chest",
-   "ac": "#5fc8c0",
-   "imp": "ok",
-   "t": "XP, oro y botín de los mobs",
-   "d": "No cambiaron: los mobs de la Arboleda, sus reapariciones, el trineo y los precios del tendero son los mismos.",
-   "y": "La ruta recomendada sigue en 112.650 XP y ~1.968 de oro de mobs por vuelta.",
+   "t": "La Procesión de las Tres Cenizas",
+   "d": "Un jefe errante en la Costa: tres peregrinos, La Carne, La Ceniza y El Ocaso, que recorren uno de 4 caminos. Hay que hablarles, acertar sus acertijos y vencerlos.",
+   "y": "Da el <b>10% de la XP de tu nivel</b> por victoria (tope 700.000), a cada jugador del grupo, más 450–750 de oro y un objeto de las Tres Cenizas.",
    "to": [
     "farmeo",
-    "plan",
-    "Ver farmeo y ruta"
+    "procesion",
+    "Ver la Procesión y sus acertijos"
    ]
   },
   {
-   "c": "cla",
-   "ic": "w-axe",
+   "c": "eve",
+   "ic": "x-clock",
    "ac": "#ff8a3d",
-   "imp": "nuevo",
-   "t": "Hacha del Heraldo",
-   "d": "Legendaria: daño 56, recarga 1,5 s, pega hasta a 4 enemigos, 30% de quemar y Tajo de Ascuas de +120 cada 14 s.",
+   "imp": "num",
+   "t": "Cuándo sale la Procesión",
+   "d": "Cada 15 min tira un 20% de salir, pero solo si hay alguien de nivel 30 o más cerca de sus caminos. De media sale una cada 75 min y dura 14 min caminando.",
+   "y": "Esperarla quieto en la Costa no supera a la ruta. Lo que suma es ir cuando salga.",
    "to": [
-    "clanes",
-    "hacha",
-    "Ver el hacha"
+    "farmeo",
+    "procesion",
+    "Ver cuánta XP te da"
    ]
   },
   {
-   "c": "cla",
-   "ic": "x-chest",
+   "c": "equ",
+   "ic": "a-chest",
    "ac": "#d6a640",
-   "imp": "nuevo",
-   "t": "Tesoro, contratos y guerra por zonas",
-   "d": "El tesoro da más XP y oro a todo el clan hasta el domingo; los contratos del día dan XP de clan y oro; en la guerra por zonas cada XP es un punto para tu clan.",
-   "y": "Donar al tesoro te baja en el ranking de oro. Hay topes por semana: lo que se pase, se devuelve.",
+   "imp": "num",
+   "t": "La rareza ahora sube los atributos",
+   "d": "Cada atributo del equipo sube ×1,1 / ×1,25 / ×1,4 según la rareza, y como mínimo +1 / +2 / +3. Antes una armadura legendaria daba lo mismo que una común.",
+   "y": "La Armadura del Custodio legendaria da CON 31 y FUE 6 en vez de 22 y 3. Forjar una armadura legendaria ahora sí vale la pena.",
    "to": [
-    "clanes",
-    "tesoro",
-    "Ver cómo funciona"
+    "build",
+    "calc",
+    "Probar con tu equipo"
    ]
   },
   {
-   "c": "cla",
-   "ic": "x-map",
-   "ac": "#c9b8ff",
-   "imp": "nuevo",
-   "t": "Dos zonas para la guerra de clanes",
-   "d": "Solo hay dos: la Arboleda (el pueblo y toda la ruta) y la Costa (todo lo demás, también las arenas de los portales). El clan que manda una zona tiene +10% de XP y de oro mientras está en ella.",
-   "y": "La semana cierra el domingo hacia las 19:00 (hora de Colombia).",
-   "to": [
-    "clanes",
-    "zonas",
-    "Ver la guerra por zonas"
-   ]
-  },
-  {
-   "c": "cla",
-   "ic": "x-moon",
-   "ac": "#efe3c0",
-   "imp": "nuevo",
-   "t": "Clanes de hasta 50 y La Luna",
-   "d": "Los clanes llegan a 50 integrantes, con descripción y «visto hace…» en la lista. La Luna, la montura del clan, todavía no llega.",
-   "to": [
-    "clanes",
-    "zonas",
-    "Ver la página de clanes"
-   ]
-  },
-  {
-   "c": "oro",
+   "c": "equ",
    "ic": "x-bag",
    "ac": "#d6a640",
    "imp": "num",
-   "t": "Mochila Mágica",
-   "d": "Burun la vende a 150.000: +60 casilleros para siempre, una por partida.",
-   "y": "Te baja 150.000 en el ranking de oro.",
+   "t": "Los efectos de los anillos también suben",
+   "d": "Los efectos de los anillos (Furia, Instinto, Espejo, Bola de fuego, Embestida y los de montura) suben ×1,1 / ×1,25 / ×1,4 con la rareza."
+  },
+  {
+   "c": "equ",
+   "ic": "w-sword",
+   "ac": "#e0525a",
+   "imp": "nuevo",
+   "t": "Cuatro objetos nuevos de las Tres Cenizas",
+   "d": "Espada y Báculo del Trino Juramento, Armadura de las Tres Cenizas y Anillo del Juramento de las Tres Cenizas. Solo salen de la Procesión y no se forjan.",
+   "y": "Los cuatro ya están en el Grimorio con lo que hace su pasiva.",
    "to": [
-    "mercado",
-    "gastos",
-    "Ver los gastos"
+    "grimorio",
+    "g-objetos",
+    "Verlos en el Grimorio"
    ]
   },
   {
-   "c": "int",
-   "ic": "x-clock",
-   "ac": "#c9b8ff",
-   "imp": "nuevo",
-   "t": "Avisos en el teléfono",
-   "d": "El teléfono avisa cuando el Nigromante vuelve a despertar y cuando hay diarias nuevas. El Pase avisa al completar una misión y al subir de nivel.",
-   "y": "Ya no hace falta contar a ojo los 15 min del Nigromante.",
+   "c": "for",
+   "ic": "x-fire",
+   "ac": "#ff8a3d",
+   "imp": "num",
+   "t": "El Arco del Velo ya sale en Torven",
+   "d": "Antes nunca salía. Ahora cualquier mezcla con Físico y Ligero (Acero, Piel, Paja, Pelaje, Tela) puede darlo.",
+   "y": "Las recetas viejas de la Espada del Velo ya no dan el 100%. La nueva: 50 Colmillos de jabalí + 10 Esencias arcanas + 6 Cristales.",
+   "to": [
+    "forja",
+    "fRec",
+    "Ver las recetas"
+   ]
+  },
+  {
+   "c": "mob",
+   "ic": "i-arbol",
+   "ac": "#62d18a",
+   "imp": "num",
+   "t": "Árboles guardián más peligrosos",
+   "d": "Los árboles guardián y los guardianes emboscada pegan su golpe en área cada 9 s (antes 11) y desde 35 m (antes 16). Tras 2 aturdimientos pasan 8 s sin poder ser aturdidos, igual que las estatuas.",
+   "y": "Ese tramo de la ruta puede tardar un poco más. Su XP, su botín y su reaparición no cambian.",
+   "to": [
+    "grimorio",
+    "mTable",
+    "Ver los mobs"
+   ]
+  },
+  {
+   "c": "mob",
+   "ic": "i-asesino",
+   "ac": "#a26ff0",
+   "imp": "ok",
+   "t": "Asesinos y magos del Velo te siguen más",
+   "d": "Te recuerdan 9 s (antes 6) y te siguen sin verte 4 s más: se escapan menos."
+  },
+  {
+   "c": "far",
+   "ic": "x-map",
+   "ac": "#5fc8c0",
+   "imp": "ok",
+   "t": "La ruta da lo mismo",
+   "d": "No cambió la XP, la vida, el oro, el botín ni la reaparición de ningún mob. La curva de XP y lo que quita morir tampoco.",
    "to": [
     "farmeo",
-    "rmap",
+    "plan",
     "Ver la ruta"
+   ]
+  },
+  {
+   "c": "far",
+   "ic": "x-fire",
+   "ac": "#ff8a3d",
+   "imp": "nuevo",
+   "t": "Fogata del Rey Orco",
+   "d": "Fogata nueva junto a la colonia orca y Nhal'Kor, para viajar y reaparecer. Hay que activarla una vez.",
+   "y": "Es la más cercana a los caminos de la Procesión."
+  },
+  {
+   "c": "oro",
+   "ic": "x-coin",
+   "ac": "#d6a640",
+   "imp": "nuevo",
+   "t": "Oro de la Procesión",
+   "d": "450–750 de oro por victoria. La primera victoria da el Nautilio Maldito: entregárselo a Valhen Ashborn completa la misión secreta «Ecos del Abismo» y da 3.000 de oro, una sola vez."
+  },
+  {
+   "c": "oro",
+   "ic": "x-shield",
+   "ac": "#d6a640",
+   "imp": "num",
+   "t": "Límites nuevos contra copias",
+   "d": "El servidor puede poner un tope a cuánto oro das o gastas, que sube derrotando enemigos y vendiendo. Las partidas nuevas necesitan 100 bajas para dar o vender objetos únicos.",
+   "to": [
+    "mercado",
+    "protec",
+    "Ver las reglas del mercado"
    ]
   },
   {
    "c": "oro",
    "ic": "x-scale",
    "ac": "#d6a640",
-   "imp": "nuevo",
-   "t": "Regla nueva en el mercado",
-   "d": "Si acabas de vender o dar un objeto, otro igual puede quedar bloqueado un rato («Ya diste un objeto igual hace poco»). Una partida de otra cuenta no puede comerciar.",
-   "y": "Es una protección contra duplicados: se libera sola, o antes si sigues jugando.",
+   "imp": "num",
+   "t": "La regla del objeto igual va por bajas",
+   "d": "Después de dar o vender un objeto, otro igual se libera derrotando enemigos (o esperando). Antes era por tiempo de juego. Las bajas dependen de la rareza y de cuántos diste."
+  },
+  {
+   "c": "oro",
+   "ic": "x-bag",
+   "ac": "#d6a640",
+   "imp": "ok",
+   "t": "Comprar por paquetes",
+   "d": "En los tenderos se puede elegir la cantidad antes de comprar."
+  },
+  {
+   "c": "cla",
+   "ic": "x-flag",
+   "ac": "#ff8a3d",
+   "imp": "num",
+   "t": "El Hacha del Heraldo, una vez por semana",
+   "d": "El Hacha del Heraldo se tira una sola vez por semana y por jugador. Solo los integrantes del clan suman daño para el premio semanal.",
    "to": [
-    "mercado",
-    "protec",
-    "Ver las protecciones"
+    "clanes",
+    "heraldo",
+    "Ver el Heraldo del Clan"
    ]
+  },
+  {
+   "c": "cla",
+   "ic": "x-chat",
+   "ac": "#ff8a3d",
+   "imp": "nuevo",
+   "t": "Aportes de la semana y chat del clan",
+   "d": "Página de aportes semanales («Más aportó esta semana»), chat del clan y la XP que juntaron entre todos."
+  },
+  {
+   "c": "int",
+   "ic": "x-gauge",
+   "ac": "#5fc8c0",
+   "imp": "nuevo",
+   "t": "Muñeco de entrenamiento con panel",
+   "d": "Muestra el último y el mejor golpe, el daño por segundo y el total, comparado con la tanda anterior. También se cubre y devuelve golpes para practicar el parry.",
+   "y": "Sirve para medir tu daño por segundo real y compararlo con la calculadora de Build.",
+   "to": [
+    "build",
+    "calc",
+    "Abrir la calculadora"
+   ]
+  },
+  {
+   "c": "int",
+   "ic": "x-ui",
+   "ac": "#5fc8c0",
+   "imp": "vis",
+   "t": "Números de daño y cámara libre",
+   "d": "Números de daño en pantalla (opcional), cámara libre, equipo visible en el perfil y una animación de herido con menos del 25% de vida."
+  },
+  {
+   "c": "equ",
+   "ic": "m-horse",
+   "ac": "#5fc8c0",
+   "imp": "ok",
+   "t": "El Lobo del Eco corre más",
+   "d": "La montura Lobo del Eco corre un 40% más rápido."
   },
   {
    "c": "seg",
    "ic": "x-shield",
    "ac": "#5fc8c0",
-   "imp": "nuevo",
-   "t": "Cuentas en revisión",
-   "d": "Si el juego ve un progreso fuera de lo normal, la cuenta queda en revisión y no puede vender ni intercambiar. También detecta programas de velocidad: lo que se haga así no cuenta online.",
-   "y": "Una sola sesión por cuenta, y las partidas quedan atadas a su cuenta."
-  },
-  {
-   "c": "int",
-   "ic": "x-ui",
-   "ac": "#e0525a",
    "imp": "vis",
-   "t": "Editor del HUD",
-   "d": "Mueve cada elemento y cambia su tamaño (del 50% al 200%) y su opacidad, también la barra del jefe. Hay tres diseños: Clásico, Moderno y Nuevo."
-  },
-  {
-   "c": "int",
-   "ic": "x-chat",
-   "ac": "#e0525a",
-   "imp": "vis",
-   "t": "Chat nuevo",
-   "d": "Tamaño ajustable y opción de silenciarlo; emojis, respuestas, mensajes privados y edición."
-  },
-  {
-   "c": "int",
-   "ic": "x-map",
-   "ac": "#e0525a",
-   "imp": "vis",
-   "t": "Minimapa y ruedas rápidas",
-   "d": "Tocar el minimapa abre el mapa, y los enemigos salen como puntos. Rueda de gestos y rueda rápida para armas, armaduras, anillos, monturas y pociones."
-  },
-  {
-   "c": "int",
-   "ic": "x-bag",
-   "ac": "#e0525a",
-   "imp": "vis",
-   "t": "Venta por lotes y nombres",
-   "d": "Venta al mercader por lotes, con candado para proteger objetos. Puedes ponerles nombre a monturas y mascotas (se pierde al venderlas)."
+   "t": "Anti-trampas",
+   "d": "El juego no deja jugar online si otra app lo duplica o lo modifica (clonadores de apps, espacios dobles y similares). Ábrelo desde su propio ícono."
   },
   {
    "c": "arr",
    "ic": "x-wrench",
    "ac": "#5fc8c0",
    "imp": "vis",
-   "t": "Mundos de 8 y arreglos",
-   "d": "Hasta 8 jugadores por mundo. Arreglos en el buzón, las fotos de perfil y los amigos."
+   "t": "Arreglos",
+   "d": "Avisa si un antivirus o la nube tiene tomado el archivo de guardado, reconecta mejor, el botín de la Procesión es personal en grupo y cambian algunos puntos del recorrido del trineo de Navidad."
   }
  ],
- "source": "Sacado del anuncio y de comparar los archivos del cliente 0.5.9 con los del 0.5.8. Lo que maneja el servidor (premios del Heraldo, escalones del tesoro, mercado) no está en el cliente.",
+ "source": "Sacado de comparar los archivos del cliente 0.6.0 con los de la 0.5.9: todavía no hay anuncio oficial. Lo que maneja el servidor (límites de oro, premios del clan, mercado) no está en el cliente.",
  "ranks": [
   {
    "title": "Nivel",
@@ -380,27 +330,27 @@
    "ac": "#c9b8ff",
    "pill": [
     "good",
-    "La ruta sigue igual"
+    "Nueva fuente de XP"
    ],
    "minis": [
     [
-     "112.650",
-     "XP por vuelta"
+     "10%",
+     "de tu nivel por Procesión"
     ],
     [
-     "~428.400",
-     "XP por hora"
+     "700.000",
+     "XP como tope"
     ]
    ],
    "items": [
-    "La XP de los mobs <b>no cambió</b>.",
-    "El Heraldo del Clan da XP según tu daño, y el tesoro del clan puede subir la XP de todo el clan hasta el domingo.",
-    "Más daño no da más XP por hora: la ruta ya va al ritmo de las reapariciones. Te deja más minutos libres en el pueblo."
+    "La ruta da la misma XP: <b>nada cambió</b> en los mobs.",
+    "La Procesión da el 10% de la XP de tu nivel a cada jugador del grupo: a nivel 60, 469.564 XP.",
+    "Sale una cada ~75 min y dura 14: no conviene esperarla quieto, sí ir cuando salga."
    ],
    "link": [
-    "clanes",
-    "tesoro",
-    "Ver el tesoro del clan"
+    "farmeo",
+    "procesion",
+    "Ver la Procesión"
    ]
   },
   {
@@ -408,28 +358,28 @@
    "icon": "x-coin",
    "ac": "#d6a640",
    "pill": [
-    "warn",
-    "Gastos nuevos"
+    "good",
+    "Un poco más"
    ],
    "minis": [
     [
-     "150.000",
-     "Mochila Mágica"
+     "450–750",
+     "oro por Procesión"
     ],
     [
-     "52.000",
-     "mejoras de pociones"
+     "3.000",
+     "por el Nautilio, una vez"
     ]
    ],
    "items": [
-    "Las pociones curan más: <b>gastas menos</b> por vuelta.",
-    "La Mochila Mágica, las mejoras de pociones de Maika (12.000 + 40.000) y donar al tesoro del clan te bajan en el ranking.",
-    "El Heraldo y los contratos del clan dan oro."
+    "Los mobs dan el mismo oro.",
+    "La Procesión suma 450–750 por victoria y 3.000 una sola vez por el Nautilio Maldito.",
+    "El servidor puede limitar cuánto oro das o gastas; el límite sube jugando y vendiendo."
    ],
    "link": [
     "mercado",
-    "gastos",
-    "Ver todos los gastos"
+    "protec",
+    "Ver las reglas del mercado"
    ]
   },
   {
@@ -451,27 +401,27 @@
     ]
    ],
    "items": [
-    "Los mobs y sus tiempos de reaparición son los mismos, y ahora siguen corriendo aunque pauses o salgas del juego.",
-    "El crítico y los cambios a dagas, arcos y báculos acortan la vuelta, pero los kills por hora los marcan las reapariciones.",
+    "Los mobs y sus reapariciones no cambiaron.",
+    "Los árboles guardián pegan más seguido y desde más lejos: ese tramo puede tardar un poco más.",
     "En grupo, la baja sigue siendo de quien da el último golpe."
    ],
    "link": [
     "build",
     "calc",
-    "Probar tu build con la 0.5.9"
+    "Probar tu build con la 0.6.0"
    ]
   }
  ],
- "ranksNote": "XP y kills por hora con la ruta recomendada a 4 vueltas por hora.",
+ "ranksNote": "Kills por hora con la ruta recomendada a 4 vueltas por hora.",
  "previous": {
-  "title": "Parche anterior: 11-12-2026, interfaz renovada",
+  "title": "Parche anterior: 21-12-2026, 0.5.9 (clanes y combate)",
   "items": [
-   "Interfaz nueva: menús, HUD, mercado y Pase del Velo.",
-   "Pedidos de compra en el mercado. Un pedido abierto saca su oro de la bolsa.",
-   "Más protección contra trampas: un mob que vuelve antes de tiempo (por ejemplo, al reconectar) no da XP, oro, botín ni baja.",
-   "Al entrar se carga tu partida más avanzada.",
-   "Animaciones de espada en primera persona, arreglos en la experiencia, los portales y las armaduras, y mejor rendimiento en el pueblo.",
-   "Pase del Velo al triple el fin de semana (ya terminó)."
+   "Heraldo del Clan, tesoro del clan y guerra por zonas.",
+   "Crítico por Destreza (0,3% por punto, ×1,5) y báculos más fuertes.",
+   "Pociones que curan además un % de tu vida máxima; Maika las mejora.",
+   "Los mobs reaparecen con el reloj real, aunque pauses o salgas del juego.",
+   "Recuperar tus puntos gratis una sola vez.",
+   "Mochila Mágica, editor del HUD y chat nuevo."
   ]
  }
 }

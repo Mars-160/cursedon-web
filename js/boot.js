@@ -26,6 +26,7 @@ const APP_SCRIPTS = [
   'js/app/25-navegacion.js',
   'js/app/26-parche.js',
   'js/app/27-tooltip.js',
+  'js/app/28-procesion.js',
   'js/app/99-arranque.js',
   'js/auth/discord.js'
 ];

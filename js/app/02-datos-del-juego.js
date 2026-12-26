@@ -71,6 +71,10 @@ const val=it=>it.t==='Poción'?0:it.t==='Material'?(it.r.npc||0):/^Huevo/.test(i
 const LV={};DROPS.forEach(d=>d.ks.forEach(k=>LV[k]=(LV[k]||0)+d.p*qavg(d.q)*val(d.it)));
 const OBS=DATA.market.obs;
 const UPGUSE=DATA.items.upgradeUse;
+// 0.6.0: la rareza sube cada atributo del equipo: el mayor entre redondeo(valor × mult) y valor + suma.
+const RSTAT={c:[1,0],r:[1.1,1],e:[1.25,2],l:[1.4,3]};
+const rstat=(v,k)=>v?Math.max(rh(v*RSTAT[k||'c'][0]),v+RSTAT[k||'c'][1]):0;
+const ratt=(a,k)=>Object.fromEntries(Object.entries(a||{}).map(([s,v])=>[s,rstat(v,k)]));
 // Textos de cada objeto: fx (qué hace su pasiva o habilidad), note (otras notas) y desc (texto del juego).
 const ITXT=DATA.items.texts||{};
 function pasOf(r){const t=ITXT[r.n]||{},p=r.p||'',hold=/^Mantener:\s*/.test(p),name=p.replace(/^Mantener:\s*/,'');

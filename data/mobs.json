@@ -1,5 +1,5 @@
 {
- "_info": "Mobs de la Arboleda (cliente 0.5.9). k: clave, xp, o: oro mín–máx, r: reaparición, rm: minutos, e/ev: esencias, b: vida base, m: nivel máximo, d: golpe base.",
+ "_info": "Mobs de la Arboleda (cliente 0.6.0: XP, vida, oro y reaparición iguales que en la 0.5.9). k: clave, xp, o: oro mín–máx, r: reaparición, rm: minutos, e/ev: esencias, b: vida base, m: nivel máximo, d: golpe base.",
  "mobs": [
   {
    "k": "nigro",

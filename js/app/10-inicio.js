@@ -2,7 +2,7 @@
 /* ---------- datos generales (data/meta.json) ---------- */
 const META=DATA.meta;
 {const c=META.client,st=META.site,pd=isoDMY0(DATA.patch.date);
- $('#hdChip').textContent=`Cliente ${c.platform} ${c.version} · build ${c.build} · parche del ${pd}`;
+ $('#hdChip').textContent=`Cliente ${c.platform} ${c.version}${c.build!=null?` · build ${c.build}`:''} · parche del ${pd}`;
  $('#byline').innerHTML=`Guía de la comunidad creada por <b>${st.creator}</b> · versión ${st.version}`;
  $('#ftVer').textContent=`Versión ${st.version} · datos al ${isoDMY0(st.dataDate)} · cliente ${c.platform} ${c.version}`;
  $('#ftCopy').textContent=`© ${st.dataDate.slice(0,4)} ${st.creator}`;
