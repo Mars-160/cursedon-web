@@ -1,5 +1,16 @@
 # Cambios
 
+## 1.3.0 · pociones en el Grimorio (26-12-2026)
+
+- Grimorio: capítulo nuevo «Pociones», con ilustración propia. Trae las 8 recetas de alquimia de Maika en tarjetas (sustancias, precio y efecto), en qué fórmulas va cada sustancia, quién vende las pociones de vida y maná, una tabla de cuánto cura cada poción según tu vida y tu maná (sin mejora y con las mejoras de Maika) y qué mobs las sueltan.
+- Comprobado en el cliente 0.6.0: nombres, efectos y precios de Maika (6, 7, 35.000, 5.000 y 15.000), curación base (25, 27 y 29), pilas de 50 y +15% durante 5 min.
+- Los buscadores encuentran las pociones por nombre o por sustancia. Nuevo acceso «Recetas de pociones» en Inicio.
+- Forja: la tarjeta de alquimia ya no repite la tabla y lleva al Grimorio. Mercado: enlaces a la calculadora y a las recetas.
+
+## 1.2.1 · nombre de la fogata (26-12-2026)
+
+- La fogata nueva de la 0.6.0 se llama en el juego «Camino del Rey Orco»; está en el sitio de Nhal'Kor, a ~80 m de la colonia orca (comprobado en los archivos del cliente: no existía en la 0.5.9).
+
 ## 1.2.0 · cliente 0.6.0 (25-12-2026)
 
 - Datos del cliente PC 0.6.0 (build del 24-12-2026): versión del cliente, parche nuevo con 21 cambios y notas de la 0.5.9 como anterior. La build puede quedar vacía si no se conoce (el chip no la muestra).

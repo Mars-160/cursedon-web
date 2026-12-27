@@ -33,6 +33,7 @@
 | `26-parche.js` | Último parche desde `patch.json` |
 | `27-tooltip.js` | Tooltips |
 | `28-procesion.js` | Calculadora de la Procesión de las Tres Cenizas |
+| `29-pociones.js` | Grimorio → Pociones: recetas de Maika, vendedores, curación y botín |
 | `99-arranque.js` | Dibuja todo al cargar |
 
 ## Convenciones

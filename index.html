@@ -128,13 +128,14 @@
 <!-- GRIMORIO -->
 <section id="grimorio" class="view" hidden>
   <div class="banner"><img src="img/grimorio.webp" alt="Ilustración: un grimorio abierto sobre un atril de piedra, con runas que flotan en la noche" width="1600" height="380" loading="lazy" decoding="async"><div class="bt"><h2>El Grimorio</h2>
-    <p class="lead">Todo lo que guarda la Arboleda en un solo libro: objetos, mobs y botín. Busca lo que quieras o abre un capítulo.</p>
+    <p class="lead">Todo lo que guarda la Arboleda en un solo libro: objetos, mobs, botín y pociones. Busca lo que quieras o abre un capítulo.</p>
     <div class="gsr"><label for="gQ2">Busca en el Grimorio</label><input type="search" id="gQ2" placeholder="Escama, Hacha del Heraldo, lobo…" autocomplete="off"><div id="gRes2" class="gres"></div></div>
   </div></div>
   <div class="chaps" role="group" aria-label="Capítulos del Grimorio">
     <button type="button" class="chapb" data-chap="objetos"><img src="img/objetos.webp" alt="" width="1600" height="380" loading="lazy" decoding="async"><span><b>Objetos</b><small id="chN1"></small></span></button>
     <button type="button" class="chapb" data-chap="mobs"><img src="img/mobs.webp" alt="" width="1600" height="380" loading="lazy" decoding="async"><span><b>Bestiario</b><small id="chN2"></small></span></button>
     <button type="button" class="chapb" data-chap="drops"><img src="img/drops.webp" alt="" width="1600" height="380" loading="lazy" decoding="async"><span><b>Botín</b><small id="chN3"></small></span></button>
+    <button type="button" class="chapb" data-chap="pociones"><img src="img/pociones.webp" alt="" width="1600" height="380" loading="lazy" decoding="async"><span><b>Pociones</b><small id="chN4"></small></span></button>
   </div>
   <div class="chap" data-chap="objetos" id="g-objetos"><p class="lead chl">Materiales, armas, armaduras, anillos y monturas del cliente 0.6.0, con lo que paga el tendero y de dónde sale cada uno. Toca uno para abrir su ficha.</p>  <div class="card">
     <div class="ctl">
@@ -186,6 +187,40 @@
       <label class="fld">Vueltas de la ruta<input type="number" id="dRuns" min="1" max="999" value="10"></label>
     </div>
     <div class="tiles" id="dOut"></div>
+  </div>
+</div>
+  <div class="chap" data-chap="pociones" id="g-pociones" hidden><p class="lead chl">Las 8 fórmulas de alquimia de Maika, quién vende cada poción, cuánto te cura y qué mobs las sueltan. Datos del cliente 0.6.0.</p>
+  <div class="card" id="pRec">
+    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#62d18a"><use href="#x-potion"/></svg>Recetas de Maika</h3><p>Maika, la alquimista, tiene una mesa de experimentos: cada intento cuesta 500 de oro y mezcla 2 o 3 sustancias. Cuando aciertas una fórmula, desde entonces te vende esa poción al precio de la tarjeta. Con estas recetas aciertas al primer intento: descubrir las 8 cuesta 4.000.</p></header>
+    <div class="rcps" id="pCards"></div>
+    <p class="note">El tendero paga el 25% de lo que cuestan (1.250 por una de atributo, 8.750 por la de Restablecimiento): la alquimia es un gasto, no una fuente de oro. No hay pociones de experiencia. Las de atributo suben un 15% del total que tengas en ese atributo.</p>
+  </div>
+  <div class="g2">
+    <div class="card" id="pSus">
+      <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#bfe6ff"><use href="#x-book"/></svg>Las 6 sustancias</h3><p>En qué fórmulas va cada una. La pista de la propia Maika: la Sal de Escarcha va en todo lo que repone.</p></header>
+      <ul class="susl" id="pSusL"></ul>
+    </div>
+    <div class="card" id="pShop">
+      <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#d6a640"><use href="#x-coin"/></svg>Dónde comprar pociones de vida y maná</h3><p>Hay tres clases: la básica cura 25, la del cuervo 27 y la mayor 29, más el % de tu vida o maná máximos. Se apilan hasta 50 por casilla.</p></header>
+      <div class="scroll"><table>
+        <thead><tr><th>Quién</th><th>Clase</th><th class="n">Vida</th><th class="n">Maná</th></tr></thead><tbody>
+        <tr><td>Enano del pueblo</td><td>Básica (25)</td><td class="n">4</td><td class="n">5</td></tr>
+        <tr><td>Mercader ambulante</td><td>Básica (25)</td><td class="n">5</td><td class="n">6</td></tr>
+        <tr><td>Kaira</td><td>Del cuervo (27)</td><td class="n">6</td><td class="n">7</td></tr>
+        <tr><td>Maika</td><td>Mayor (29), tras descubrir la fórmula</td><td class="n">6</td><td class="n">7</td></tr>
+      </tbody></table></div>
+      <p class="note">Precio por poción. Los mobs sueltan muchas (abajo): en una vuelta de la ruta suelen sobrar y casi no hace falta comprar.</p>
+    </div>
+  </div>
+  <div class="card" id="pCalc">
+    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#e0525a"><use href="#x-potion"/></svg>¿Cuánto te cura cada poción?</h3><p>Cura = su número × la mejora de Maika + un % de tu vida o maná máximos (10% sin mejora, 18% con el nivel 1 y 26% con el nivel 2). Pon tu vida y tu maná máximos: los ves en tu perfil o en <a href="#build" data-to="pocion">Build</a>, con tus puntos.</p></header>
+    <div class="ctl"><label class="fld">Tu vida máxima<input type="number" id="pcVida" min="1" max="5000" step="1" value="300" inputmode="numeric"></label><label class="fld">Tu maná máximo<input type="number" id="pcMana" min="1" max="5000" step="1" value="250" inputmode="numeric"></label></div>
+    <div class="scroll"><table id="pcT"></table></div>
+    <p class="note">Cada punto de Constitución hace que tomes las de vida un 0,45% más rápido, y cada punto de Inteligencia, las de maná; como mucho, en la mitad de tiempo. Las mejoras de Maika se pagan una vez y valen para todas las pociones de vida y maná.</p>
+  </div>
+  <div class="card" id="pDropC">
+    <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#d6a640"><use href="#x-chest"/></svg>Qué mobs sueltan pociones</h3><p>Caen en paquetes de 5. Cada línea de botín se tira por separado.</p></header>
+    <div class="scroll"><table id="pDrop"></table></div>
   </div>
 </div>
 </section>
@@ -268,7 +303,7 @@
           <li>Recorre uno de 4 caminos de la Costa: de la colonia orca al cementerio, de los espantapájaros a las casas del oeste, del camino de Leonard a la colonia pasando por el pueblo, o la vuelta del sur.</li>
           <li><b>Cada 15 min tira un 20% de salir</b>, pero solo si hay alguien de nivel 30 o más cerca de sus caminos. De media, una cada 75 min. Dura 14 min caminando y después hay 15 min de espera.</li>
           <li>La lleva el dueño del mundo, y los turnos siguen contando entre sesiones.</li>
-          <li><b>Fogata del Rey Orco</b> (nueva), junto a la colonia orca y Nhal'Kor: actívala una vez para llegar rápido cuando salga.</li>
+          <li><b>Fogata nueva «Camino del Rey Orco»</b>, en el sitio de Nhal'Kor, a ~80 m de la colonia orca. Actívala una vez pasando por ahí («Se escuchan los tambores del Rey Orco…») y desde entonces puedes viajar y reaparecer en ella para llegar rápido cuando salga.</li>
         </ul>
         <h4>La pelea</h4>
         <ul class="clean">
@@ -297,7 +332,7 @@
         </ul>
       </div>
     </div>
-    <p class="note"><b>Cómo sacarle provecho:</b> esperarla quieta en la Costa no supera a la ruta. Lo que suma es no perderse las que salen: con alguien de nivel 30 o más cerca de sus caminos, tú sigues con la ruta y viajas a la Fogata del Rey Orco cuando aparece. En grupo cada uno cobra su XP entera y la vida del jefe solo sube un 65% por jugador.</p>
+    <p class="note"><b>Cómo sacarle provecho:</b> esperarla quieta en la Costa no supera a la ruta. Lo que suma es no perderse las que salen: con alguien de nivel 30 o más cerca de sus caminos, tú sigues con la ruta y viajas a la fogata del Camino del Rey Orco cuando aparece. En grupo cada uno cobra su XP entera y la vida del jefe solo sube un 65% por jugador.</p>
   </div>
   <div class="card" id="fuera">
     <header class="nm"><span class="medal" style="--ac:#5fc8c0"><svg class="ic" aria-hidden="true"><use href="#x-map"/></svg></span><div style="display:grid;gap:4px"><h3>¿Y fuera de la ruta? <span class="pill info">0.6.0</span></h3><p>Todo lo que hay en el mapa según el cliente 0.6.0. Fuera de la Arboleda, solo la Procesión vale la pena para XP: ningún mob fijo de la Costa se acerca a la ruta.</p></div></header>
@@ -395,19 +430,8 @@
       <p class="note">+1 a +3 cuesta 160 de oro y da +12 por golpe: siempre conviene. +4 a +6 son 60.000 de oro por +21.</p>
     </div>
     <div class="card">
-      <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#62d18a"><use href="#x-potion"/></svg>Alquimia de Maika</h3><p>Cada experimento cuesta 500. Al acertar una fórmula, Maika vende esa poción a precio fijo. Estas son las 8 fórmulas: no hace falta experimentar a ciegas. Desde la 0.5.9 Maika también mejora tus pociones (12.000 y 40.000): <a href="#build" data-to="pocion">mira cuánto curan</a>.</p></header>
-      <details class="more"><summary>Ver las 8 fórmulas</summary><div class="mb"><div class="scroll"><table class="stack">
-        <thead><tr><th>Poción</th><th>Sustancias</th><th class="n">Precio</th><th>Efecto</th></tr></thead>
-        <tbody>
-          <tr><td>Vida mayor</td><td>Sangre de raíz + Sal de escarcha</td><td class="n">6</td><td>Cura 29</td></tr>
-          <tr><td>Maná mayor</td><td>Rocío lunar + Sal de escarcha</td><td class="n">7</td><td>Maná 29</td></tr>
-          <tr><td>Restablecimiento</td><td>Sangre de raíz + Rocío lunar + Sal de escarcha</td><td class="n">35.000</td><td>Restaura todo</td></tr>
-          <tr><td>Fuerza</td><td>Polvo de hueso + Ceniza del velo</td><td class="n">5.000</td><td>+15% de Fuerza 5 min</td></tr>
-          <tr><td>Destreza</td><td>Ámbar de savia + Ceniza del velo</td><td class="n">5.000</td><td>+15% de Destreza 5 min</td></tr>
-          <tr><td>Constitución</td><td>Sangre de raíz + Ceniza del velo</td><td class="n">5.000</td><td>+15% de Constitución 5 min</td></tr>
-          <tr><td>Inteligencia</td><td>Rocío lunar + Ceniza del velo</td><td class="n">5.000</td><td>+15% de Inteligencia 5 min</td></tr>
-          <tr><td>Olvido</td><td>Rocío lunar + Polvo de hueso + Ámbar de savia</td><td class="n">15.000</td><td>Devuelve todos los puntos de atributo</td></tr>
-        </tbody></table></div></div></details>
+      <header><h3 class="nm"><svg class="ic" aria-hidden="true" style="--ac:#62d18a"><use href="#x-potion"/></svg>Alquimia de Maika</h3><p>Cada experimento cuesta 500. Al acertar una fórmula, Maika vende esa poción a precio fijo. Las 8 fórmulas, qué lleva cada una y cuánto curan las pociones están en el Grimorio. Desde la 0.5.9 Maika también mejora tus pociones (12.000 y 40.000): <a href="#build" data-to="pocion">mira cuánto curan con tu build</a>.</p></header>
+      <p><a class="btn" href="#grimorio" data-to="pRec">Ver las recetas de pociones</a></p>
       <p class="note">El tendero paga el 25%: la alquimia es un gasto, no una fuente de oro. No hay pociones de experiencia.</p>
     </div>
   </div>
@@ -612,7 +636,7 @@
       </ul>
     </div>
     <div class="card">
-      <header><h3 class="nm"><svg class="ic" aria-hidden="true"><use href="#x-potion"/></svg>Pociones</h3><p>Valen poco: el tendero paga 3. Comprarlas resta oro del ranking. Desde la 0.5.9 curan su número más el 10% de tu vida o maná máximos, así que se gastan menos. <a href="#build" data-to="pocion">Calcula cuánto te curan</a>.</p></header>
+      <header><h3 class="nm"><svg class="ic" aria-hidden="true"><use href="#x-potion"/></svg>Pociones</h3><p>Valen poco: el tendero paga 3. Comprarlas resta oro del ranking. Desde la 0.5.9 curan su número más el 10% de tu vida o maná máximos, así que se gastan menos. <a href="#grimorio" data-to="pCalc">Calcula cuánto te curan</a> y mira <a href="#grimorio" data-to="pRec">las recetas de Maika</a>.</p></header>
       <div class="scroll"><table>
         <thead><tr><th>Quién</th><th class="n">Vida</th><th class="n">Maná</th><th>Nota</th></tr></thead><tbody>
         <tr><td>Enano del pueblo</td><td class="n">4</td><td class="n">5</td><td>Lo más barato</td></tr>
