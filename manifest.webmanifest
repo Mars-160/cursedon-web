@@ -1,0 +1,34 @@
+{
+  "name": "Fragmentos del Grimorio",
+  "short_name": "Grimorio",
+  "description": "Guía no oficial de Cursedon escrita por Mars: Grimorio de objetos, mobs y botín, forja, build, clanes y farmeo.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b090d",
+  "theme_color": "#0b090d",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

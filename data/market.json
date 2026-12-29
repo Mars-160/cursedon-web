@@ -1,0 +1,10 @@
+{
+ "_info": "Precios por defecto de «¿Cuánto vale una vuelta?» (Farmeo y ruta). Vienen con lo que paga el tendero. Lo que pongas aquí se ve en la página pública.",
+ "value": {
+  "ess": 3,
+  "pel": 4,
+  "pla": 5,
+  "fra": 5,
+  "note": "Precios del tendero: Esencia del Velo 3, Pelaje 4, Placa 5 y Fragmento de maná 5."
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "_info": "Ruta recomendada de 5 paradas. respawn: minutos de reaparición que usa el planificador; lap: minutos por vuelta.",
+ "stops": [
+  {
+   "id": "P1",
+   "n": "Nigromante",
+   "d": "El jefe del Velo. Empieza la vuelta por él: reaparece a los 15 min.",
+   "mobs": [
+    [
+     "nigro",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "P2",
+   "n": "Templarios",
+   "d": "Camino al Nigromante (2 templarios + 2 magos), y capilla y cementerio (3 templarios + 4 árboles, uno de ellos junto al Nigromante).",
+   "mobs": [
+    [
+     "templ",
+     5
+    ],
+    [
+     "tmago",
+     2
+    ],
+    [
+     "arbol",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "P3",
+   "n": "Mazmorra de la salamandra",
+   "d": "5 esqueletos y 2 guerreros de la gruta, 2 estatuas y la salamandra.",
+   "mobs": [
+    [
+     "esq",
+     5
+    ],
+    [
+     "guerr",
+     2
+    ],
+    [
+     "estatua",
+     2
+    ],
+    [
+     "sala",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "P4",
+   "n": "Bosque",
+   "d": "Claro de los lobos, árboles, lobos del cruce y jabalíes.",
+   "mobs": [
+    [
+     "lobo",
+     8
+    ],
+    [
+     "arbol",
+     3
+    ],
+    [
+     "jabali",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "P5",
+   "n": "Campamento bandido",
+   "d": "2 árboles, el evento (3 asesinos + 1 mago) y el grupo (4 asesinos + 2 magos).",
+   "mobs": [
+    [
+     "arbol",
+     2
+    ],
+    [
+     "asesino",
+     7
+    ],
+    [
+     "magov",
+     3
+    ]
+   ]
+  }
+ ],
+ "respawn": {
+  "nigro": 15,
+  "sala": 10,
+  "templ": 10,
+  "tmago": 10,
+  "estatua": 20,
+  "guerr": 10,
+  "arbol": 20,
+  "esq": 10,
+  "asesino": 10,
+  "magov": 10,
+  "emb": 35,
+  "jabali": 10,
+  "lobo": 10
+ },
+ "lap": 10.5
+}

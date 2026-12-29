@@ -1,0 +1,8 @@
+# Dependabot revisa cada mes si hay versiones nuevas de las acciones de GitHub que usa .github/workflows/
+# y abre un pull request para actualizarlas. La página no tiene paquetes de npm, así que no hay nada más que vigilar.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"

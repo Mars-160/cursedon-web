@@ -1,0 +1,28 @@
+name: Error en la guía
+description: Un dato equivocado, algo que no se ve bien o un botón que no funciona.
+title: "[Error] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Gracias por avisar. Si es un fallo de seguridad, no lo cuentes aquí; usa «Report a vulnerability» en la pestaña Security.
+  - type: input
+    id: donde
+    attributes:
+      label: ¿Dónde está?
+      description: Pestaña, sección o dirección de la página.
+      placeholder: "Grimorio → Bestiario → Lobo"
+    validations:
+      required: true
+  - type: textarea
+    id: que
+    attributes:
+      label: ¿Qué está mal y qué debería decir?
+      description: Si es un dato del juego, cuenta cómo lo comprobaste (versión del cliente, captura).
+    validations:
+      required: true
+  - type: input
+    id: equipo
+    attributes:
+      label: Navegador y aparato
+      placeholder: "Chrome en Windows, Safari en iPhone…"

@@ -1,0 +1,12 @@
+name: Idea para la guía
+description: Algo que te gustaría ver en Fragmentos del Grimorio.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: ¿Qué te gustaría?
+      description: Cuéntalo como jugador: qué quieres saber o hacer y en qué parte de la guía.
+    validations:
+      required: true

@@ -1,0 +1,11 @@
+# Carpeta que arma tools/dist.mjs para Cloudflare Pages: se crea en cada publicación, no se sube.
+dist/
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.env
+.env.*
+.dev.vars
+.wrangler/
