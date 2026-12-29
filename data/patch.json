@@ -4,7 +4,7 @@
  "build": null,
  "date": "2026-12-24",
  "title": "0.6.0: la Procesión de las Tres Cenizas",
- "summary": "Un jefe errante que da el 10% de la XP de tu nivel, la rareza ahora sube los atributos del equipo y el Arco del Velo sale en Torven. La XP y el botín de los mobs siguen igual.",
+ "summary": "Un jefe errante que da el 10% de la XP de tu nivel, la rareza ahora sube los atributos de armaduras y anillos y el Arco del Velo sale en Torven. La XP y el botín de los mobs siguen igual.",
  "lead": "Cliente PC 0.6.0, del 24 de diciembre de 2026. Todavía no hay anuncio oficial: estas notas salen de comparar los archivos del juego con los de la 0.5.9. Toda la página ya usa estos datos.",
  "tiles": [
   {
@@ -115,7 +115,7 @@
    "ac": "#ff8a3d",
    "imp": "num",
    "t": "Cuándo sale la Procesión",
-   "d": "Cada 15 min tira un 20% de salir, pero solo si hay alguien de nivel 30 o más cerca de sus caminos. De media sale una cada 75 min y dura 14 min caminando.",
+   "d": "Cada 15 min tira un 20% de salir, pero solo si hay alguien de nivel 30 o más cerca de sus caminos. De media sale una cada 75 min. Si nadie la ve, se va a los ~4 min, al llegar al final de su camino.",
    "y": "Esperarla quieto en la Costa no supera a la ruta. Lo que suma es ir cuando salga.",
    "to": [
     "farmeo",
@@ -129,7 +129,7 @@
    "ac": "#d6a640",
    "imp": "num",
    "t": "La rareza ahora sube los atributos",
-   "d": "Cada atributo del equipo sube ×1,1 / ×1,25 / ×1,4 según la rareza, y como mínimo +1 / +2 / +3. Antes una armadura legendaria daba lo mismo que una común.",
+   "d": "Cada atributo de armaduras y anillos sube ×1,1 / ×1,25 / ×1,4 según la rareza, y como mínimo +1 / +2 / +3. Antes una armadura legendaria daba lo mismo que una común. Los atributos de las armas no cambian: en ellas la rareza sigue subiendo solo el daño.",
    "y": "La Armadura del Custodio legendaria da CON 31 y FUE 6 en vez de 22 y 3. Forjar una armadura legendaria ahora sí vale la pena.",
    "to": [
     "build",
@@ -158,6 +158,15 @@
     "g-objetos",
     "Verlos en el Grimorio"
    ]
+  },
+  {
+   "c": "equ",
+   "ic": "w-axe",
+   "ac": "#ff8a3d",
+   "imp": "num",
+   "t": "Hacha del Heraldo más rápida",
+   "d": "Su recarga baja de 1,5 s a 1,1 s: pega un ~36% más rápido. No venía en el anuncio; está en los datos del cliente.",
+   "y": "Con Destreza 46, unos 3,4 golpes por segundo (estimado; confírmalo con el muñeco de entrenamiento)."
   },
   {
    "c": "for",
@@ -345,7 +354,7 @@
    "items": [
     "La ruta da la misma XP: <b>nada cambió</b> en los mobs.",
     "La Procesión da el 10% de la XP de tu nivel a cada jugador del grupo: a nivel 60, 469.564 XP.",
-    "Sale una cada ~75 min y dura 14: no conviene esperarla quieto, sí ir cuando salga."
+    "Sale una cada ~75 min y, si nadie la mira, se va en ~4 min: conviene tener a alguien cerca de sus caminos e ir cuando salga."
    ],
    "link": [
     "farmeo",

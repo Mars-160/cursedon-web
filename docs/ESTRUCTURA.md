@@ -3,7 +3,7 @@
 ## Cómo arranca
 
 1. `index.html` trae el marcado de las 10 pestañas (todas en la misma página) y al final `js/boot.js`.
-2. `boot.js` lee los 9 archivos de `data/` (o los borradores del panel con `?preview=1`), mete los íconos de `assets/icons.svg` en la página y carga los scripts de `js/app/` **en orden** (`async=false`).
+2. `boot.js` lee los 9 archivos de `data/` (o los borradores del panel con `?preview=1`), mete los íconos de `assets/icons.svg` en la página y carga `js/app.js`, que es la unión de los scripts de `js/app/` en orden (`node tools/build.mjs`; el flujo de GitHub lo hace al publicar). Con `?dev=1` carga los archivos sueltos de `APP_SCRIPTS` (`async=false`), y si `js/app.js` no está, también.
 3. Los scripts de `js/app/` son scripts clásicos que comparten el ámbito global: lo que declara uno (`const`, `function`) lo usan los siguientes. Por eso el número del nombre importa.
 4. `99-arranque.js` dibuja todo y abre la pestaña del enlace (`#build`, `#grimorio`…). La navegación es por `#` y no necesita configurar el servidor.
 
@@ -21,7 +21,6 @@
 | `14-mapa.js` | Mapa SVG de la ruta |
 | `15-objetos.js` | Catálogo del Grimorio |
 | `16-forja.js` | Simulador de forja, recetas, ganancia de forjar |
-| `17-mercado.js` | Tendero y «Qué se vende y a cuánto» |
 | `18-build.js` | Build: fórmulas 0.6.0 (`stats`, rareza de arma, armadura y anillo), estilos, reparto óptimo, comparadores, pociones, compartir |
 | `19-clanes.js` | Calculadoras del Heraldo y de la guerra por zonas |
 | `20-rankings.js` | Curva de XP y «¿Cuánto me falta?» |
@@ -34,6 +33,11 @@
 | `27-tooltip.js` | Tooltips |
 | `28-procesion.js` | Calculadora de la Procesión de las Tres Cenizas |
 | `29-pociones.js` | Grimorio → Pociones: recetas de Maika, vendedores, curación y botín |
+| `30-jefes.js` | Páginas de jefes (`#jefe-<id>`), tarjetas del Bestiario y búsqueda |
+| `31-tier.js` | Grimorio → Tier list (daño, armaduras, pasivas) |
+| `32-forja-tengo.js` | Forja → Con lo que tengo (búsqueda de recetas) |
+| `33-mapa-cofres.js` | Grimorio → Mapa del mundo (imagen `img/mapa-mundo.webp` sacada del terreno del cliente) con zoom, arrastre y marcadores de cofres, secretos, fogatas y jefes |
+| `34-portada.js` | Portada: ascuas del canvas sobre la ilustración y «Fragmento del día» (objeto o bestia y consejo, según el día de Colombia; consejos en `FRAG_TIPS`) |
 | `99-arranque.js` | Dibuja todo al cargar |
 
 ## Convenciones
@@ -47,4 +51,12 @@
 
 1. En `index.html`: el enlace en `<nav class="wrap tabs">` y la `<section id="nueva" class="view" hidden>`.
 2. Añade `'nueva'` a `VIEWS` en `25-navegacion.js`.
-3. Su código en un archivo nuevo de `js/app/` (por ejemplo `28-nueva.js`), agrégalo a `APP_SCRIPTS` en `boot.js` y a `SHELL` en `sw.js`, y sube `VERSION` en `sw.js`.
+3. Su código en un archivo nuevo de `js/app/` (por ejemplo `34-nueva.js`), agrégalo a `APP_SCRIPTS` en `boot.js`, corre `node tools/build.mjs` y sube `VERSION` en `sw.js`.
+
+## Estilo visual (1.6.1, «grimorio de medianoche»)
+
+- Fondo negro (`--bg`, con grano y manchas hechos con SVG en `--grain` y `--blot`); cabecera y pie como bandas negras con bordes y remaches de bronce.
+- Todo lo que se lee va en folios morados (`.card`, `dialog`): color `--panel`, borde de bronce y una segunda regla dorada por dentro. Lo que va dentro de un folio (fichas, herramientas, avisos) es un pozo más oscuro (`--panel2`, `--well`).
+- Bronce envejecido (`--bronze`) en bordes, medallones, botones y controles; dorado (`--gold`) para títulos, reglas, foco y el botón marcado; morado vivo (`--acc`) para lo seleccionado (botón principal, capítulo abierto, números de paso); barras con `--bar` (bronce a dorado). Tinta: `--ink`, `--mute`, `--dim`. Los colores de rareza (`--rc`, `--rr`, `--re`, `--rl`) no cambian.
+- Tipos: Grenze Gotisch para títulos grandes (marca, `h1`, `h2`, capítulos, jefes, letras de la tier list) y Alegreya para todo lo demás; los números de tablas y fichas van con cifras alineadas (`lining-nums tabular-nums`). Los archivos están en `assets/fonts/` (licencia OFL, sin pedir nada a Google).
+- Esquinas casi rectas (2–3 px): son páginas y metal, no botones de app.

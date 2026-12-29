@@ -1,5 +1,5 @@
 {
- "_info": "Botín. tables: lo que suelta cada grupo; lootKeys: mob de cada tabla; rare: drops raros; perLap: lo que suelta una vuelta completa [objeto, cantidad, tendero].",
+ "_info": "Botín. tables: lo que suelta cada grupo de la ruta; lootKeys: mob de cada tabla; rare: drops raros; perLap: lo que suelta una vuelta completa [objeto, cantidad, tendero]. drops (cliente 0.6.0, 29-12): por mob [objeto, probabilidad, mínimo, máximo, unidades por paquete, rareza al caer: [común, rara, épica, legendaria] en % o una letra si es fija]. others: enemigos fuera de la ruta [clave, nombre, zona, grupo, vida, XP, oro mín, oro máx, reaparición, página de jefe, nota].",
  "tables": [
   [
    "Nigromante",
@@ -314,14 +314,14 @@
    3
   ],
   [
-   "Pelaje Velado",
-   8,
-   4
-  ],
-  [
    "Corteza del Guardián",
    8.25,
    5
+  ],
+  [
+   "Pelaje Velado",
+   8,
+   4
   ],
   [
    "Placa del Juramento",
@@ -330,7 +330,7 @@
   ],
   [
    "Acero Sombrío",
-   4.5,
+   4.55,
    5
   ],
   [
@@ -355,7 +355,7 @@
   ],
   [
    "Fragmento de Hierro Tosco",
-   2.4,
+   2.45,
    5
   ],
   [
@@ -380,7 +380,7 @@
   ],
   [
    "Esencia Arcana",
-   0.8,
+   0.75,
    8
   ],
   [
@@ -390,7 +390,7 @@
   ],
   [
    "Glándula del Manantial",
-   0.3,
+   0.35,
    14
   ],
   [
@@ -400,7 +400,7 @@
   ],
   [
    "Fragmento del Corazón",
-   0.2,
+   0.25,
    8
   ],
   [
@@ -422,6 +422,1058 @@
    "Réquiem del Velo",
    0.03,
    0
+  ]
+ ],
+ "drops": {
+  "nigro": [
+   [
+    "Poción de vida",
+    1.0,
+    2,
+    3,
+    5,
+    null
+   ],
+   [
+    "Poción de maná",
+    1.0,
+    1,
+    2,
+    5,
+    null
+   ],
+   [
+    "Esencia del Nigromante",
+    1.0,
+    1,
+    1,
+    1,
+    null
+   ],
+   [
+    "Fragmento del Corazón",
+    0.25,
+    1,
+    1,
+    1,
+    null
+   ],
+   [
+    "Réquiem del Velo",
+    0.03,
+    1,
+    1,
+    1,
+    [
+     55.0,
+     25.0,
+     15.0,
+     5.0
+    ]
+   ]
+  ],
+  "sala": [
+   [
+    "Escama Abisal",
+    1.0,
+    2,
+    3,
+    1,
+    null
+   ],
+   [
+    "Glándula del Manantial",
+    0.35,
+    1,
+    1,
+    1,
+    null
+   ],
+   [
+    "Huevo de Salamandra Abisal",
+    0.05,
+    1,
+    1,
+    1,
+    "e"
+   ]
+  ],
+  "templ": [
+   [
+    "Poción de vida",
+    0.2,
+    1,
+    1,
+    5,
+    null
+   ],
+   [
+    "Placa del Juramento",
+    0.65,
+    1,
+    3,
+    1,
+    null
+   ],
+   [
+    "Sello Templario",
+    0.2,
+    1,
+    1,
+    1,
+    null
+   ],
+   [
+    "Espada azul de los templarios",
+    0.04,
+    1,
+    1,
+    1,
+    [
+     55.0,
+     25.0,
+     15.0,
+     5.0
+    ]
+   ]
+  ],
+  "tmago": [
+   [
+    "Poción de maná",
+    0.35,
+    1,
+    1,
+    5,
+    null
+   ],
+   [
+    "Runa del Juramento",
+    0.55,
+    1,
+    1,
+    1,
+    null
+   ],
+   [
+    "Cristal Consagrado Roto",
+    0.2,
+    1,
+    1,
+    1,
+    null
+   ],
+   [
+    "Báculo del Velo",
+    0.04,
+    1,
+    1,
+    1,
+    [
+     40.0,
+     25.0,
+     15.0,
+     20.0
+    ]
+   ]
+  ],
+  "estatua": [
+   [
+    "Corteza del Guardián",
+    0.75,
+    1,
+    1,
+    1,
+    null
+   ],
+   [
+    "Núcleo de Raíz Viva",
+    0.2,
+    1,
+    1,
+    1,
+    null
+   ]
+  ],
+  "guerr": [
+   [
+    "Fragmento de Hierro Tosco",
+    0.35,
+    1,
+    1,
+    1,
+    null
+   ],
+   [
+    "Poción de vida",
+    0.12,
+    1,
+    1,
+    5,
+    null
+   ]
+  ],
+  "arbol": [
+   [
+    "Corteza del Guardián",
+    0.75,
+    1,
+    1,
+    1,
+    null
+   ],
+   [
+    "Núcleo de Raíz Viva",
+    0.2,
+    1,
+    1,
+    1,
+    null
+   ]
+  ],
+  "esq": [
+   [
+    "Fragmento de Hierro Tosco",
+    0.35,
+    1,
+    1,
+    1,
+    null
+   ],
+   [
+    "Poción de vida",
+    0.12,
+    1,
+    1,
+    5,
+    null
+   ]
+  ],
+  "asesino": [
+   [
+    "Poción de vida",
+    0.18,
+    1,
+    1,
+    5,
+    null
+   ],
+   [
+    "Acero Sombrío",
+    0.65,
+    1,
+    1,
+    1,
+    null
+   ],
+   [
+    "Tela del Velo",
+    0.4,
+    1,
+    1,
+    1,
+    null
+   ],
+   [
+    "Daga del Velo Sombrío",
+    0.04,
+    1,
+    1,
+    1,
+    [
+     55.0,
+     25.0,
+     15.0,
+     5.0
+    ]
+   ]
+  ],
+  "magov": [
+   [
+    "Poción de maná",
+    0.3,
+    1,
+    1,
+    5,
+    null
+   ],
+   [
+    "Fragmento de Maná Corrupto",
+    0.7,
+    1,
+    3,
+    1,
+    null
+   ],
+   [
+    "Esencia Arcana",
+    0.25,
+    1,
+    1,
+    1,
+    null
+   ]
+  ],
+  "emb": [
+   [
+    "Corteza del Guardián",
+    0.75,
+    1,
+    1,
+    1,
+    null
+   ],
+   [
+    "Núcleo de Raíz Viva",
+    0.2,
+    1,
+    1,
+    1,
+    null
+   ]
+  ],
+  "jabali": [
+   [
+    "Colmillo de Jabalí Velado",
+    1.0,
+    1,
+    1,
+    1,
+    null
+   ]
+  ],
+  "lobo": [
+   [
+    "Pelaje Velado",
+    1.0,
+    1,
+    1,
+    1,
+    null
+   ]
+  ],
+  "lobo_c": [
+   [
+    "Piel",
+    1.0,
+    3,
+    7,
+    1,
+    null
+   ],
+   [
+    "Daga de Aventurero",
+    0.3,
+    0,
+    1,
+    1,
+    [
+     80.0,
+     10.0,
+     1.0,
+     9.0
+    ]
+   ]
+  ],
+  "espantap": [
+   [
+    "Paja",
+    1.0,
+    1,
+    5,
+    1,
+    null
+   ],
+   [
+    "Anillo de Embestida",
+    0.2,
+    0,
+    1,
+    1,
+    [
+     80.0,
+     20.0,
+     0,
+     0
+    ]
+   ]
+  ],
+  "esq_m": [
+   [
+    "Piedra Arcana",
+    1.0,
+    1,
+    2,
+    1,
+    null
+   ],
+   [
+    "Anillo de Fuego",
+    0.4,
+    1,
+    1,
+    1,
+    [
+     55.0,
+     25.0,
+     15.0,
+     5.0
+    ]
+   ]
+  ],
+  "esq_g": [
+   [
+    "Trozo de Armadura",
+    1.0,
+    1,
+    3,
+    1,
+    null
+   ]
+  ],
+  "nig_i": [
+   [
+    "Pergamino Arruinado",
+    1.0,
+    1,
+    3,
+    1,
+    null
+   ]
+  ],
+  "nig_a": [
+   [
+    "Piedra Arcana",
+    1.0,
+    1,
+    3,
+    1,
+    null
+   ]
+  ],
+  "nig_1": [
+   [
+    "Núcleo de la Putrefacción",
+    1.0,
+    1,
+    3,
+    1,
+    null
+   ],
+   [
+    "Devoralmas",
+    0.2,
+    1,
+    1,
+    1,
+    [
+     55.0,
+     25.0,
+     15.0,
+     5.0
+    ]
+   ]
+  ],
+  "orco_d": [
+   [
+    "Diente de Orco",
+    1.0,
+    1,
+    3,
+    1,
+    null
+   ],
+   [
+    "Hacha Orca",
+    0.5,
+    1,
+    1,
+    1,
+    [
+     55.0,
+     25.0,
+     15.0,
+     5.0
+    ]
+   ]
+  ],
+  "orco_g": [
+   [
+    "Fragmento de Hierro Tosco",
+    1.0,
+    1,
+    3,
+    1,
+    null
+   ],
+   [
+    "Espada Orca",
+    0.5,
+    1,
+    1,
+    1,
+    [
+     55.0,
+     25.0,
+     15.0,
+     5.0
+    ]
+   ]
+  ],
+  "orco_t": [
+   [
+    "Corazón Endurecido",
+    1.0,
+    1,
+    1,
+    1,
+    null
+   ],
+   [
+    "Maza Orca",
+    0.5,
+    1,
+    1,
+    1,
+    [
+     55.0,
+     25.0,
+     15.0,
+     5.0
+    ]
+   ]
+  ],
+  "gorvak": [
+   [
+    "Insignia del Rey Orco",
+    1.0,
+    1,
+    1,
+    1,
+    null
+   ],
+   [
+    "Maza del Rey Gorvak",
+    0.5,
+    1,
+    1,
+    1,
+    [
+     55.0,
+     25.0,
+     15.0,
+     5.0
+    ]
+   ]
+  ],
+  "licantropo": [
+   [
+    "Piel",
+    0.5,
+    3,
+    7,
+    1,
+    null
+   ],
+   [
+    "Daga de Aventurero",
+    0.3,
+    0,
+    1,
+    1,
+    [
+     80.0,
+     10.0,
+     1.0,
+     9.0
+    ]
+   ],
+   [
+    "Anillo del instinto",
+    1.0,
+    1,
+    1,
+    1,
+    [
+     30.0,
+     45.0,
+     20.0,
+     5.0
+    ]
+   ]
+  ],
+  "nhalkor": [
+   [
+    "Armadura de Nhal'Kor",
+    1.0,
+    1,
+    1,
+    1,
+    [
+     0.0,
+     40.0,
+     45.0,
+     15.0
+    ]
+   ]
+  ],
+  "gob_d": [
+   [
+    "Daga Goblin",
+    0.3,
+    1,
+    1,
+    1,
+    [
+     55.0,
+     25.0,
+     15.0,
+     5.0
+    ]
+   ]
+  ],
+  "gob_as": [
+   [
+    "Daga Goblin",
+    0.4,
+    1,
+    1,
+    1,
+    [
+     55.0,
+     25.0,
+     15.0,
+     5.0
+    ]
+   ]
+  ],
+  "gob_ar": [
+   [
+    "Hacha Goblin",
+    0.35,
+    1,
+    1,
+    1,
+    [
+     55.0,
+     25.0,
+     15.0,
+     5.0
+    ]
+   ]
+  ],
+  "gob_c": [
+   [
+    "Maza Goblin",
+    0.35,
+    1,
+    1,
+    1,
+    [
+     55.0,
+     25.0,
+     15.0,
+     5.0
+    ]
+   ]
+  ],
+  "reygoblin": [
+   [
+    "Lanza del Rey Goblin",
+    0.25,
+    1,
+    1,
+    1,
+    [
+     55.0,
+     25.0,
+     15.0,
+     5.0
+    ]
+   ]
+  ],
+  "duende": [
+   [
+    "Daga Goblin",
+    0.3,
+    1,
+    1,
+    1,
+    [
+     55.0,
+     25.0,
+     15.0,
+     5.0
+    ]
+   ]
+  ],
+  "jefesaco": [
+   [
+    "Lanza del Rey Goblin",
+    0.25,
+    1,
+    1,
+    1,
+    [
+     55.0,
+     25.0,
+     15.0,
+     5.0
+    ]
+   ]
+  ],
+  "hyoika": [
+   [
+    "Último Beso de Hyoika",
+    1.0,
+    1,
+    1,
+    1,
+    [
+     0.0,
+     40.0,
+     45.0,
+     15.0
+    ]
+   ]
+  ],
+  "procesion": [
+   [
+    "Báculo del Trino Juramento",
+    0.07,
+    1,
+    1,
+    1,
+    [
+     0.0,
+     40.0,
+     45.0,
+     15.0
+    ]
+   ],
+   [
+    "Espada del Trino Juramento",
+    0.07,
+    1,
+    1,
+    1,
+    [
+     0.0,
+     40.0,
+     45.0,
+     15.0
+    ]
+   ],
+   [
+    "Armadura de las Tres Cenizas",
+    0.07,
+    1,
+    1,
+    1,
+    [
+     0.0,
+     40.0,
+     45.0,
+     15.0
+    ]
+   ],
+   [
+    "Anillo del Juramento de las Tres Cenizas",
+    0.1,
+    1,
+    1,
+    1,
+    [
+     0.0,
+     40.0,
+     45.0,
+     15.0
+    ]
+   ]
+  ],
+  "heraldo": [
+   [
+    "Hacha del Heraldo",
+    0.5,
+    1,
+    1,
+    1,
+    "l"
+   ]
+  ]
+ },
+ "others": [
+  [
+   "lobo_c",
+   "Lobo",
+   "Costa: bosque del inicio",
+   "costa",
+   50,
+   12,
+   0,
+   5,
+   "5–10 min",
+   "",
+   "15 lobos en el bosque del inicio."
+  ],
+  [
+   "espantap",
+   "Espantapájaros",
+   "Costa: campos del pueblo",
+   "costa",
+   80,
+   25,
+   0,
+   5,
+   "5–10 min",
+   "",
+   "11 espantapájaros."
+  ],
+  [
+   "esq_g",
+   "Esqueleto guerrero",
+   "Costa: cementerio y catacumba",
+   "costa",
+   90,
+   35,
+   0,
+   5,
+   "5–10 min",
+   "",
+   "5 en el cementerio y 4 en la catacumba."
+  ],
+  [
+   "esq_m",
+   "Esqueleto mago",
+   "Costa: cementerio y catacumba",
+   "costa",
+   50,
+   45,
+   0,
+   5,
+   "5–10 min",
+   "",
+   "3 en el cementerio y 2 en la catacumba."
+  ],
+  [
+   "nig_i",
+   "Nigromante inicial",
+   "Costa: catacumba de Veta Muerta",
+   "costa",
+   110,
+   100,
+   3,
+   7,
+   "paga una vez cada 5 min",
+   "",
+   "2 en la catacumba."
+  ],
+  [
+   "nig_a",
+   "Nigromante avanzado",
+   "Costa: catacumba de Veta Muerta",
+   "costa",
+   180,
+   200,
+   3,
+   15,
+   "paga una vez cada 5 min",
+   "",
+   "1 en la catacumba."
+  ],
+  [
+   "nig_1",
+   "Primer nigromante",
+   "Costa (de la historia)",
+   "costa",
+   1440,
+   500,
+   5,
+   10,
+   "",
+   "",
+   "Suelta el Núcleo de la Putrefacción, el catalizador de los objetos ocultos de Valhen."
+  ],
+  [
+   "orco_d",
+   "Orco débil",
+   "Costa: colonia orca",
+   "costa",
+   55,
+   28,
+   3,
+   8,
+   "se repite al terminar",
+   "",
+   "4 por pelea en la colonia orca."
+  ],
+  [
+   "orco_g",
+   "Orco guerrero",
+   "Costa: colonia orca",
+   "costa",
+   120,
+   45,
+   8,
+   14,
+   "se repite al terminar",
+   "",
+   "1 por pelea."
+  ],
+  [
+   "orco_t",
+   "Orco tanque",
+   "Costa: colonia orca",
+   "costa",
+   280,
+   95,
+   24,
+   42,
+   "se repite al terminar",
+   "",
+   "1 por pelea."
+  ],
+  [
+   "gorvak",
+   "Gorvak, Rey del Hierro Roto",
+   "Costa: colonia orca",
+   "jefe",
+   850,
+   450,
+   90,
+   140,
+   "se repite al terminar",
+   "gorvak",
+   "Sale en la última oleada."
+  ],
+  [
+   "licantropo",
+   "Licántropo",
+   "Costa (secreto)",
+   "jefe",
+   420,
+   90,
+   25,
+   40,
+   "una sola vez",
+   "licantropo",
+   "Aparece tras matar 30 lobos de la Costa."
+  ],
+  [
+   "nhalkor",
+   "Nhal'Kor",
+   "Costa (secreto)",
+   "jefe",
+   600,
+   220,
+   60,
+   120,
+   "una sola vez",
+   "nhalkor",
+   ""
+  ],
+  [
+   "gob_d",
+   "Goblin débil",
+   "Arboleda: campamento goblin",
+   "goblin",
+   220,
+   200,
+   6,
+   12,
+   "se repite al terminar",
+   "",
+   "7 por pelea."
+  ],
+  [
+   "gob_as",
+   "Goblin asesino",
+   "Arboleda: campamento goblin",
+   "goblin",
+   340,
+   320,
+   10,
+   18,
+   "se repite al terminar",
+   "",
+   "2 por pelea."
+  ],
+  [
+   "gob_ar",
+   "Goblin armado",
+   "Arboleda: campamento goblin",
+   "goblin",
+   420,
+   380,
+   12,
+   20,
+   "se repite al terminar",
+   "",
+   "2 por pelea."
+  ],
+  [
+   "gob_c",
+   "Goblin con cota de malla",
+   "Arboleda: campamento goblin",
+   "goblin",
+   650,
+   520,
+   16,
+   26,
+   "se repite al terminar",
+   "",
+   "1 por pelea."
+  ],
+  [
+   "reygoblin",
+   "Rey Goblin",
+   "Arboleda: campamento goblin",
+   "jefe",
+   4000,
+   1000,
+   60,
+   100,
+   "se repite al terminar",
+   "reygoblin",
+   "En Brutal, ×1,3 de vida."
+  ],
+  [
+   "duende",
+   "Duende ladrón y goblin cargador",
+   "Portal de los goblins (Navidad)",
+   "evento",
+   220,
+   200,
+   6,
+   12,
+   "",
+   "",
+   ""
+  ],
+  [
+   "jefesaco",
+   "Jefe del Saco",
+   "Portal de los goblins (Navidad)",
+   "jefe",
+   3200,
+   1000,
+   60,
+   100,
+   "",
+   "jefesaco",
+   ""
+  ],
+  [
+   "hyoika",
+   "Hyoika",
+   "Evento de Halloween (terminado)",
+   "jefe",
+   2000,
+   650,
+   180,
+   320,
+   "",
+   "hyoika",
+   ""
   ]
  ]
 }

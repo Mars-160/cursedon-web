@@ -26,6 +26,8 @@ jobs:
           node-version: 20
       - name: Revisar los datos
         run: node tools/validate-data.mjs
+      - name: Unir el código en js/app.js
+        run: node tools/build.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

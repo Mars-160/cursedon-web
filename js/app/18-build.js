@@ -15,7 +15,7 @@ const STY={
  arq:{n:'Arquero',d:'Arcos. La Destreza da daño y crítico.',ic:'w-bow',ac:'#62d18a',types:['w-bow'],w:'Arco de Sangre',a:'Armadura del Explorador Velado',tip:'Como con las dagas, cuenta lo que sea mayor: Fuerza × 0,4 o Destreza × 0,3. Con 100 de Destreza llegas al 30% de crítico.'},
  mago:{n:'Mago',d:'Báculos. Pega con Inteligencia.',ic:'w-staff',ac:'#c9b8ff',types:['w-staff'],w:'Báculo de Sangre',a:'Conjunto de la Aurora Velada',tip:'Desde la 0.5.9 los báculos pegan ×1,35 y suben más con la Inteligencia (con 60, 2,7 veces su daño). La Fuerza no sirve; la Destreza solo da crítico.'}};
 const ATR=[['F','Fuerza','w-sword','#e0525a'],['D','Destreza','w-dagger','#d6a640'],['C','Constitución','a-chest','#5fc8c0'],['I','Inteligencia','w-staff','#c9b8ff']];
-function stats(o){const eq=k=>rstat(o.w.a[k]||0,o.rar)+rstat(o.a?.a[k]||0,o.ar)+rstat(o.g?.a[k]||0,o.gr);
+function stats(o){const eq=k=>(o.w.a[k]||0)+rstat(o.a?.a[k]||0,o.ar)+rstat(o.g?.a[k]||0,o.gr);
  const F=5+o.pF+eq('F'),D=15+o.pD+eq('D'),C=5+o.pC+eq('C'),I=5+o.pI+eq('I');const base=rh(o.w.d*RM[o.rar]);
  const dmg=o.w.staff?rh((base+UPG[o.up])*1.35*(1+I/60))+5:base+UPG[o.up]+rh(Math.max(.4*F,DEXW(o.w)?.3*D:0))+5;
  const crit=Math.min(.003*D,.3),cd=Math.max(rh(dmg*1.5),dmg+1),avg=dmg+(cd-dmg)*crit;
@@ -105,7 +105,7 @@ function copyText(t,okMsg){const done=()=>bShow(t,okMsg),fail=()=>{bShow(t,'Sele
  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done,()=>{try{const o=$('#bShOut');o.hidden=false;o.value=t;o.select();document.execCommand('copy')?done():fail()}catch(e){fail()}});else{const o=$('#bShOut');o.hidden=false;o.value=t;o.select();document.execCommand('copy')?done():fail()}}catch(e){fail()}}
 $('#bShCode').addEventListener('click',()=>copyText(bCode(),'Código copiado. Quien lo pegue aquí verá tu mismo build.'));
 $('#bShDc').addEventListener('click',()=>{const S=LASTB,w=W[BS.w],a=ARM[BS.a],st=STY[styOf(w)].n;
- const t=`**Mi build de Cursedon** (nivel ${BS.L}, ${st})\nPuntos: FUE ${BS.F} · DES ${BS.D} · CON ${BS.C} · INT ${BS.I}\nArma: ${w.n} ${RN[BS.r].toLowerCase()} +${BS.u}${a?` · Armadura: ${a.n} ${RN[BS.ar].toLowerCase()}`:''}\nDaño medio ${f(S.avg)} · Crítico ${pc(S.crit,1)} · Vida ${f(S.life)} · Recibes el ${pc(1-S.red)}${S.dps?` · ≈ ${f(S.dps)} de daño por segundo`:''}\nCódigo: ${bCode()}\n_Calculado con el dashboard de Cursedon de Mars_`;
+ const t=`**Mi build de Cursedon** (nivel ${BS.L}, ${st})\nPuntos: FUE ${BS.F} · DES ${BS.D} · CON ${BS.C} · INT ${BS.I}\nArma: ${w.n} ${RN[BS.r].toLowerCase()} +${BS.u}${a?` · Armadura: ${a.n} ${RN[BS.ar].toLowerCase()}`:''}\nDaño medio ${f(S.avg)} · Crítico ${pc(S.crit,1)} · Vida ${f(S.life)} · Recibes el ${pc(1-S.red)}${S.dps?` · ≈ ${f(S.dps)} de daño por segundo`:''}\nCódigo: ${bCode()}\n_Calculado en Fragmentos del Grimorio, la guía de Cursedon de Mars: ${location.origin}${location.pathname}_`;
  copyText(t,'Texto copiado: pégalo en Discord.')});
 $('#bShLoad').addEventListener('click',()=>{const ok=bLoad($('#bShIn').value);$('#bShMsg').textContent=ok?'Build cargado.':'Ese código no es válido. Debe empezar por CUR1.';if(ok)$('#bShOut').hidden=true});
 $('#bShIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('#bShLoad').click()});

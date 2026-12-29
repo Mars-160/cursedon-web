@@ -1,7 +1,7 @@
 // Cursedon · Arranque: dibuja todas las pestañas y abre la del enlace.
-$('#chN1').textContent=`${ALL.length-2} objetos: materiales, armas, armaduras, anillos y monturas`;$('#chN2').textContent=`${MOBS.length} mobs: vida a tu nivel, XP y reaparición`;$('#chN3').textContent='Qué suelta cada mob y cuántos kills hacen falta';$('#chN4').textContent='Las 8 recetas de Maika, quién las vende y cuánto curan';
-renderMobs();renderLuck();{const m=sget('min');if(paceK==='otro'&&m)$('#pMin').value=m}setPace(paceK);renderObj();setProfit();renderForge();renderNpc();renderBuild();renderClan();renderZonas();renderVal();renderXp();renderHoy();show();
+$('#chN1').textContent=`${ALL.length-2} objetos: materiales, armas, armaduras, anillos y monturas`;$('#chN2').textContent=`${MOBS.length} mobs: vida a tu nivel, XP y reaparición`;$('#chN3').textContent='Qué suelta cada mob y cuántos kills hacen falta';$('#chN4').textContent='Las 8 recetas de Maika, quién las vende y cuánto curan';$('#chN5').textContent='Las armas que más pegan, las mejores armaduras y pasivas';$('#chN6').textContent='El mundo del juego con cofres, secretos, fogatas y jefes';$('#chN7').textContent='Cómo cuentan nivel, oro y kills, y cuánto te falta';$('#chN8').textContent='Cómo funciona el mercado y de dónde sale el oro';$('#chN2').textContent=`${MOBS.length} mobs y ${BOSSES.length} jefes con su página`;
+renderMobs();renderOthers();renderLuck();{const m=sget('min');if(paceK==='otro'&&m)$('#pMin').value=m}setPace(paceK);renderObj();setProfit();renderForge();renderBuild();renderClan();renderZonas();renderVal();renderXp();renderHoy();show();
 limit('pProd',8,'Ver todo lo que suelta');{const i=DAILY.findIndex(r=>r.d===gameDay());limit('cDaily',7,'Ver todos los días',Math.max(0,i))}
-setTable('torven',parseRec(REC[0][2]));
+setTable('torven',parseRec(REC[0][2]));goalSync(REC[0][0],REC[0][1]);
 setInterval(renderHoy,60000);
 const topB=$('#toTop');addEventListener('scroll',()=>{topB.hidden=scrollY<900},{passive:true});topB.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));

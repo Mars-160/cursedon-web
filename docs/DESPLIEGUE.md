@@ -24,9 +24,21 @@ Con ~600 KB por primera visita (imágenes incluidas) y la caché del navegador y
 
 Si un cambio de datos tiene un error, el flujo se detiene y la página sigue con la versión anterior: no se rompe.
 
-### Dominio propio (opcional)
+### Dominio propio: grimorix.com
 
-Si algún día compras un dominio (por ejemplo `cursedon-datos.com`): Settings → Pages → Custom domain, y en tu proveedor del dominio un registro CNAME hacia `<tu-usuario>.github.io`. Si usas Discord, cambia también la dirección de retorno (docs/DISCORD.md).
+Con el flujo de GitHub Actions no hace falta archivo `CNAME`: el dominio se pone en la configuración del repositorio.
+
+1. Compra el dominio en un registrador (Namecheap, Porkbun, Cloudflare, GoDaddy…).
+2. **Verifícalo en tu cuenta** (evita que otro lo use): GitHub → tu foto → Settings → Pages → «Add a domain» → escribe `grimorix.com`. GitHub te da un registro TXT (`_github-pages-challenge-Mars-160` y un valor): créalo en el registrador, espera unos minutos y pulsa «Verify».
+3. En el registrador, en la zona DNS de `grimorix.com`:
+   - 4 registros **A** con host `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+   - (Opcional, IPv6) 4 registros **AAAA** con host `@`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
+   - 1 registro **CNAME** con host `www` y valor `mars-160.github.io`.
+   - Borra cualquier otro registro A, AAAA o CNAME de `@` o `www` que traiga el registrador («parking»). No uses comodines (`*`).
+4. En el repositorio: Settings → Pages → Custom domain → `grimorix.com` → Save. Espera a que diga que el DNS está bien (puede tardar de minutos a 24 h).
+5. Marca «Enforce HTTPS» cuando GitHub lo deje (el certificado tarda un rato).
+
+Después, `https://mars-160.github.io/cursedon-web/` redirige solo a `https://grimorix.com/`. Lo que cada jugador tenía guardado en el navegador (build, ritmo, inventario de la forja) no pasa al dominio nuevo, porque el navegador lo guarda por dirección: avisa en Discord. Si usas Discord para iniciar sesión, cambia también la dirección de retorno (docs/DISCORD.md). El panel queda en `https://grimorix.com/admin.html`.
 
 ## Cloudflare Pages, paso a paso
 

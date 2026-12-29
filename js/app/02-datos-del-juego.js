@@ -2,6 +2,7 @@
 /* ---------- MOBS ---------- */
 const MOBS=DATA.mobs.mobs;
 const M=Object.fromEntries(MOBS.map(m=>[m.k,m]));
+const BOSSMK={nigro:'nigromante',sala:'salamandra'};
 const oro=m=>(m.o[0]+m.o[1])/2;
 const hp=(m,L)=>m.fix?m.b:m.unk?(L===49?m.hp49:null):Math.round(m.b*Math.min(1+(m.boss?.08:.05)*Math.max(0,L-m.m),m.boss?3.5:2.5));
 const hit=(m,L)=>m.unk?null:m.fix?m.d:Math.round(m.d*Math.min(1+(m.boss?.05:.03)*Math.max(0,L-m.m),m.boss?2.2:1.9));
@@ -69,11 +70,25 @@ const DROPS=[];LOOT.forEach(([g,rows],i)=>rows.forEach(r=>{const ks=LK[i]||(/Pel
 const qavg=t=>{const m=t.match(/\(([\d–]+)\)/);const x=(m?m[1]:t.split(' ')[0]).split('–').map(Number);return x[1]?(x[0]+x[1])/2:x[0]};
 const val=it=>it.t==='Poción'?0:it.t==='Material'?(it.r.npc||0):/^Huevo/.test(it.n)?5250:it.r.b<0?-it.r.b:it.r.b*(it.n==='Báculo del Velo'?2.625:1.875);
 const LV={};DROPS.forEach(d=>d.ks.forEach(k=>LV[k]=(LV[k]||0)+d.p*qavg(d.q)*val(d.it)));
-const OBS=DATA.market.obs;
+
+/* ---------- BESTIARIO COMPLETO: botín de cada enemigo (cliente 0.6.0) ---------- */
+// MDROP[mob] = [[objeto, probabilidad, mínimo, máximo, unidades por paquete, rareza al caer]]; rareza: [común, rara, épica, legendaria] en % o letra fija
+const MDROP=DATA.loot.drops||{};
+const OTH=(DATA.loot.others||[]).map(([k,n,zone,grp,hp,xp,o0,o1,r,boss,note])=>({k,n,zone,grp,b:hp,xp,o:[o0,o1],r,boss,note,other:1}));
+const MOBNAME=k=>(M[k]&&M[k].n)||(OTH.find(x=>x.k===k)||{}).n||({heraldo:'Heraldo del Clan',procesion:'La Procesión de las Tres Cenizas'})[k]||k;
+const MOBPAGE={nigro:'nigromante',sala:'salamandra',heraldo:'heraldo',procesion:'procesion'};OTH.forEach(o=>{if(o.boss)MOBPAGE[o.k]=o.boss});
+// la cantidad se tira entre el mínimo y el máximo (los dos incluidos): con mínimo 0 a veces no cae nada aunque salga la tirada
+const dropEff=d=>{const[,p,mn,mx]=d;return mn>=1?p:p*(mx-Math.max(mn,1)+1)/(mx-mn+1)};
+const rarArr=r=>r==null?null:typeof r==='string'?RK.map(k=>k===r?100:0):r;
+const dropQ=d=>{const[,,mn,mx,pk]=d;const q=mn===mx?`${mn}`:`${mn}–${mx}`;return pk>1?`${q} paquete${mx>1?'s':''} de ${pk}`:q};
+const SRC={};Object.entries(MDROP).forEach(([k,rows])=>rows.forEach(d=>{(SRC[d[0]]=SRC[d[0]]||[]).push({k,d})}));
+const MOBX={lobo_c:'i-lobo',esq_g:'i-guerr',esq_m:'i-esq',nig_i:'i-nigro',nig_a:'i-nigro',nig_1:'i-nigro',espantap:'p-forest',orco_d:'w-axe',orco_g:'w-sword',orco_t:'w-mace',gorvak:'x-crown',licantropo:'i-lobo',nhalkor:'x-crown',gob_d:'w-dagger',gob_as:'w-dagger',gob_ar:'w-axe',gob_c:'w-mace',reygoblin:'x-crown',duende:'w-dagger',jefesaco:'x-crown',hyoika:'x-crown',heraldo:'x-crown',procesion:'x-crown'};
+const mobI=(k,c='')=>MOBI[k]?mob(k,c):`<span class="mob ${c}">${ic(MOBX[k]||'x-kill')}</span>`;
 const UPGUSE=DATA.items.upgradeUse;
 // 0.6.0: la rareza sube cada atributo del equipo: el mayor entre redondeo(valor × mult) y valor + suma.
 const RSTAT={c:[1,0],r:[1.1,1],e:[1.25,2],l:[1.4,3]};
 const rstat=(v,k)=>v?Math.max(rh(v*RSTAT[k||'c'][0]),v+RSTAT[k||'c'][1]):0;
+const RDROP=DATA.items.rarDrop||{};
 const ratt=(a,k)=>Object.fromEntries(Object.entries(a||{}).map(([s,v])=>[s,rstat(v,k)]));
 // Textos de cada objeto: fx (qué hace su pasiva o habilidad), note (otras notas) y desc (texto del juego).
 const ITXT=DATA.items.texts||{};

@@ -1,4 +1,4 @@
-// Cursedon · Cargador del aplicativo (creado por Mars).
+// Fragmentos del Grimorio · Cargador de la página (creado por Mars).
 // 1) Lee los datos del juego (data/*.json). 2) Pone los íconos. 3) Carga el código en orden.
 // Con ?preview=1 usa los borradores del panel de admin guardados en este navegador.
 (() => {
@@ -15,7 +15,6 @@ const APP_SCRIPTS = [
   'js/app/14-mapa.js',
   'js/app/15-objetos.js',
   'js/app/16-forja.js',
-  'js/app/17-mercado.js',
   'js/app/18-build.js',
   'js/app/19-clanes.js',
   'js/app/20-rankings.js',
@@ -28,10 +27,18 @@ const APP_SCRIPTS = [
   'js/app/27-tooltip.js',
   'js/app/28-procesion.js',
   'js/app/29-pociones.js',
+  'js/app/30-jefes.js',
+  'js/app/31-tier.js',
+  'js/app/32-forja-tengo.js',
+  'js/app/33-mapa-cofres.js',
+  'js/app/34-portada.js',
   'js/app/99-arranque.js',
   'js/auth/discord.js'
 ];
-const preview = new URLSearchParams(location.search).has('preview');
+const params = new URLSearchParams(location.search);
+const preview = params.has('preview');
+// js/app.js es la unión de APP_SCRIPTS (node tools/build.mjs); con ?dev=1 se cargan los archivos sueltos.
+const BUNDLE = params.has('dev') ? null : 'js/app.js';
 const boot = document.getElementById('boot');
 
 function fail(err) {
@@ -73,7 +80,9 @@ function loadScripts(list) {
   window.DATA = Object.fromEntries(entries);
   document.body.insertAdjacentHTML('afterbegin', sprite);
   if (preview) document.getElementById('previewBar').hidden = false;
-  await loadScripts(APP_SCRIPTS);
+  // Si js/app.js no está (por ejemplo, no se subió), se cargan los archivos sueltos.
+  if (BUNDLE) await loadScripts([BUNDLE]).catch(() => loadScripts(APP_SCRIPTS));
+  else await loadScripts(APP_SCRIPTS);
   boot.remove();
 })().catch(fail);
 

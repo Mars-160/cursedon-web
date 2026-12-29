@@ -54,11 +54,8 @@
 
     const mk = all.market;
     if (need('market', isObj(mk), 'No es un objeto.')) {
-      need('market', isObj(mk.obs) && Object.values(mk.obs).every(isStr), 'Las notas por objeto deben ser textos.');
-      need('market', isArr(mk.sells) && mk.sells.every(isStr), '«Se vende» debe ser una lista de textos.');
-      need('market', isArr(mk.nosell) && mk.nosell.every(isStr), '«Casi no se vende» debe ser una lista de textos.');
-      need('market', isArr(mk.sales) && mk.sales.every(r => isArr(r) && r.length === 3), 'Cada venta vista lleva 3 columnas.');
-      need('market', isArr(mk.offers) && mk.offers.every(r => isArr(r) && r.length === 2), 'Cada equipo en venta lleva 2 columnas.');
+      if (mk.obs !== undefined) need('market', isObj(mk.obs) && Object.values(mk.obs).every(isStr), 'Las notas por objeto deben ser textos.');
+      ['sells', 'nosell'].forEach(k => { if (mk[k] !== undefined) need('market', isArr(mk[k]) && mk[k].every(isStr), `«${k}» debe ser una lista de textos.`); });
       need('market', isObj(mk.value) && ['ess', 'pel', 'pla', 'fra'].every(k => isNum(mk.value[k]) && mk.value[k] >= 0), 'Los precios de «¿Cuánto vale una vuelta?» deben ser números.');
       if (all.items && isObj(mk.obs)) {
         const names = new Set([...(all.items.materials || []), ...(all.items.weapons || []), ...(all.items.armors || []), ...(all.items.rings || []), ...(all.items.mounts || [])].map(r => r[0]));

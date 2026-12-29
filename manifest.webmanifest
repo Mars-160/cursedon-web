@@ -1,13 +1,13 @@
 {
-  "name": "Cursedon · Datos del juego",
-  "short_name": "Cursedon",
-  "description": "Guía de la comunidad de Cursedon hecha por Mars: Grimorio, build, forja, clanes, mercado y farmeo.",
+  "name": "Fragmentos del Grimorio",
+  "short_name": "Grimorio",
+  "description": "Guía no oficial de Cursedon escrita por Mars: Grimorio de objetos, mobs y botín, forja, build, clanes y farmeo.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#111513",
-  "theme_color": "#111513",
+  "background_color": "#0b090d",
+  "theme_color": "#0b090d",
   "icons": [
     {
       "src": "icons/icon-192.png",

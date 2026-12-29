@@ -1,6 +1,6 @@
-# Cursedon · Datos del juego
+# Fragmentos del Grimorio
 
-Guía de la comunidad de **Cursedon** creada por **Mars**: el Grimorio (objetos, mobs y botín), calculadora de build, forja, clanes, mercado, ruta de farmeo, rankings y calendario, con datos sacados del cliente del juego (PC 0.6.0).
+Guía no oficial de **Cursedon** escrita por **Mars**: el Grimorio (objetos, mobs y botín), calculadora de build, forja, clanes, ruta de farmeo y calendario; el mercado y los rankings están dentro del Grimorio, con datos sacados del cliente del juego (PC 0.6.0).
 
 Es una página web estática: **un clic y funciona**, sin cuentas ni registro. Se puede instalar en el celular como app y sigue funcionando sin conexión.
 
@@ -12,13 +12,11 @@ Es una página web estática: **un clic y funciona**, sin cuentas ni registro. S
 |---|---|
 | Inicio | Buscador, herramientas, consejos, «Hoy» y aviso del último parche |
 | Último parche | Notas del parche por tema y qué cambia en cada ranking |
-| Grimorio | Objetos (con ficha de cada uno), Bestiario y Botín |
+| Grimorio | Objetos (con ficha de cada uno), Bestiario con jefes, Botín, Pociones, Tier list, Mapa del mundo, Rankings y Mercado |
 | Forja | Simulador exacto, recetas y si conviene forjar para vender |
 | Build | Estilos, reparto de puntos, ficha de daño y aguante, comparadores, pociones y compartir build |
 | Clanes | Heraldo del Clan, tesoro, contratos y guerra por zonas |
-| Mercado | Tendero, qué se vende y a cuánto, gastos y reglas |
 | Farmeo y ruta | Ruta recomendada, ritmo por hora, valor de una vuelta y qué hay fuera de la ruta |
-| Rankings | Cuánto te falta para tu nivel meta |
 | Calendario | Diarias predichas, reinicios y eventos |
 
 Además: **panel de admin** (`admin.html`, sin enlace en la página y cerrado con tu token de GitHub) para actualizar los datos sin tocar código, e **inicio de sesión con Discord** preparado y apagado.
@@ -42,7 +40,10 @@ Antes de subir cambios hechos a mano:
 
 ```bash
 node tools/validate-data.mjs
+node tools/build.mjs     # solo si cambiaste algo en js/app/
 ```
+
+El flujo de GitHub también une el código al publicar, así que `js/app.js` nunca queda viejo.
 
 ## Publicarlo gratis
 
@@ -54,16 +55,18 @@ Opciones y pasos en [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md). La recomendada es 
 index.html            la página (marcado de las 10 pestañas)
 admin.html            panel de admin
 css/                  estilos (app.css y admin.css)
-js/boot.js            carga los datos, los íconos y el código en orden
-js/app/               el código de cada pestaña (01 … 99, se ejecutan en ese orden)
+js/boot.js            carga los datos, los íconos y el código (js/app.js)
+js/app.js             todo el código en un solo archivo (sale de js/app/ con node tools/build.mjs)
+js/app/               el código de cada pestaña (01 … 99, en ese orden; ?dev=1 los carga sueltos)
 js/admin/             el panel de admin
 js/auth/discord.js    inicio de sesión con Discord (apagado)
 js/lib/               validación de datos y etiquetas de tablas en celular
 data/                 los datos del juego en JSON
 assets/icons.svg      íconos propios
+assets/fonts/         tipos Grenze Gotisch y Alegreya (licencia OFL), servidos desde la página
 img/                  ilustraciones propias (ningún arte del juego)
 sw.js, manifest.webmanifest, icons/   app instalable y sin conexión
-tools/                servidor local y validador de datos
+tools/                servidor local, validador de datos y unión del código
 docs/                 despliegue, datos, Discord y estructura del código
 ```
 

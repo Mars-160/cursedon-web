@@ -4,22 +4,22 @@ Todo lo que cambia con los parches o con el mercado vive en `data/`. El código 
 
 | Archivo | Qué tiene | Dónde se ve |
 |---|---|---|
-| `meta.json` | Versión de la página, fecha de los datos, creador, cliente del juego, aviso de Inicio, Discord | Cabecera, Inicio y pie |
+| `meta.json` | Nombre y versión de la página, fecha de los datos, creador, dominio previsto (`site.domain`), cliente del juego, aviso de Inicio, Discord | Cabecera, Inicio y pie |
 | `patch.json` | El último parche: título, fichas, notas, rankings y parche anterior | Último parche y aviso de Inicio |
-| `market.json` | Qué se vende, ventas vistas, equipo en venta, precios de «¿Cuánto vale una vuelta?» y la nota de mercado de cada objeto | Mercado, Farmeo y fichas |
+| `market.json` | Precios por defecto de «¿Cuánto vale una vuelta?» (vienen con lo que paga el tendero). La página ya no muestra datos del mercado | Farmeo |
 | `dailies.json` | Las diarias predichas de cada día | Inicio («Hoy») y Calendario |
 | `mobs.json` | Mobs de la Arboleda | Bestiario, Build, Farmeo |
 | `route.json` | Paradas de la ruta, reaparición y minutos por vuelta | Farmeo y ruta |
-| `items.json` | Materiales, armas, armaduras, anillos y monturas, y en `texts` qué hace cada pasiva, otras notas y el texto del juego | Grimorio, Build, Forja, Mercado |
-| `loot.json` | Botín de cada mob, drops raros y lo que suelta una vuelta | Botín y Farmeo |
-| `forge.json` | Herreros, recetas y catalizadores | Forja |
+| `items.json` | Materiales, armas, armaduras, anillos y monturas, y en `texts` qué hace cada pasiva, otras notas y el texto del juego | Grimorio, Build y Forja |
+| `loot.json` | Botín de cada mob de la ruta, drops raros y lo que suelta una vuelta; en `drops`, el botín completo de todos los enemigos con la rareza al caer, y en `others`, los enemigos fuera de la ruta | Botín, Bestiario, fichas y Farmeo |
+| `forge.json` | Herreros (con sus mejoras en `ups`), recetas y catalizadores | Forja |
 
 Cada archivo empieza con un campo `_info` que explica sus columnas.
 
 ## Con el panel de admin (lo normal)
 
 1. Abre `admin.html` escribiendo la dirección (la página no tiene enlace al panel; guárdala en favoritos). En la página publicada pide tu usuario, el repositorio y tu token de GitHub: solo entra alguien que puede cambiar el repositorio. En local (`node tools/serve.mjs`) abre directo.
-2. Edita en General, Último parche, Mercado, Diarias o **Textos de objetos** (qué hace cada pasiva; con «Solo las pasivas que no dicen qué hacen» ves las que faltan). Para lo demás está **Datos avanzados** (el JSON completo, con «Comprobar» antes de «Aplicar»).
+2. Edita en General, Último parche, Valor de una vuelta, Diarias o **Textos de objetos** (qué hace cada pasiva; con «Solo las pasivas que no dicen qué hacen» ves las que faltan). Para lo demás está **Datos avanzados** (el JSON completo, con «Comprobar» antes de «Aplicar»).
 3. Tus cambios quedan como **borrador en tu navegador**. Nadie más los ve.
 4. **Ver con mis cambios** abre la página con tus borradores (sale una franja amarilla arriba).
 5. **Publicar** revisa los datos y te deja:

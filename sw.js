@@ -1,56 +1,40 @@
-// Cursedon · Service worker: la página abre rápido y sigue funcionando sin conexión.
+// Fragmentos del Grimorio · Service worker: la página abre rápido y sigue funcionando sin conexión.
 // Al cambiar código, CSS o imágenes, sube VERSION para que los jugadores reciban la versión nueva.
+// El código va en js/app.js (node tools/build.mjs); los archivos sueltos de js/app/ se piden solo con ?dev=1.
 // Los datos (data/*.json) siempre se piden primero a la red: los cambios del panel de admin se ven al volver a abrir.
-const VERSION = 'cursedon-1.3.0';
+const VERSION = 'grimorio-1.6.2';
 const SHELL = [
  "./",
  "index.html",
  "css/app.css",
  "js/boot.js",
+ "js/app.js",
  "js/lib/stack-labels.js",
  "assets/icons.svg",
+ "assets/fonts/alegreya.woff2",
+ "assets/fonts/alegreya-italic.woff2",
+ "assets/fonts/grenze-gotisch.woff2",
  "favicon.svg",
  "manifest.webmanifest",
  "icons/icon-192.png",
- "js/app/01-utilidades.js",
- "js/app/02-datos-del-juego.js",
- "js/app/03-render.js",
- "js/app/10-inicio.js",
- "js/app/11-grimorio.js",
- "js/app/12-farmeo.js",
- "js/app/13-experiencia.js",
- "js/app/14-mapa.js",
- "js/app/15-objetos.js",
- "js/app/16-forja.js",
- "js/app/17-mercado.js",
- "js/app/18-build.js",
- "js/app/19-clanes.js",
- "js/app/20-rankings.js",
- "js/app/21-calendario.js",
- "js/app/22-ver-mas.js",
- "js/app/23-ficha.js",
- "js/app/24-buscador.js",
- "js/app/25-navegacion.js",
- "js/app/26-parche.js",
- "js/app/27-tooltip.js",
- "js/app/28-procesion.js",
-  "js/app/29-pociones.js",
- "js/app/99-arranque.js",
- "js/auth/discord.js",
  "img/build.webp",
  "img/calendario.webp",
  "img/clanes.webp",
  "img/drops.webp",
-  "img/pociones.webp",
  "img/forja.webp",
  "img/grimorio.webp",
+ "img/guia.webp",
  "img/hero.webp",
+ "img/mapa-mundo.webp",
+ "img/mapa.webp",
  "img/mercado.webp",
  "img/mobs.webp",
  "img/objetos.webp",
  "img/parche.webp",
+ "img/pociones.webp",
  "img/progresion.webp",
- "img/ruta.webp"
+ "img/ruta.webp",
+ "img/tier.webp"
 ];
 
 self.addEventListener('install', e => {
@@ -78,8 +62,6 @@ self.addEventListener('fetch', e => {
   if (url.origin === location.origin) {
     if (url.pathname.includes('/data/') || url.pathname.endsWith('admin.html') || url.pathname.includes('/js/admin/') || url.pathname.includes('/auth/')) { e.respondWith(networkFirst(req)); return; }
     if (req.mode === 'navigate') { e.respondWith(networkFirst(req).catch(() => caches.match('index.html'))); return; }
-    e.respondWith(staleWhileRevalidate(req));
-  } else if (url.hostname.endsWith('fonts.googleapis.com') || url.hostname.endsWith('fonts.gstatic.com')) {
     e.respondWith(staleWhileRevalidate(req));
   }
 });

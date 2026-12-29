@@ -1,13 +1,13 @@
-// Cursedon · Panel de admin (creado por Mars).
+// Fragmentos del Grimorio · Panel de admin (creado por Mars).
 // Edita los datos de data/*.json, los guarda como borrador en este navegador (localStorage «cur:draft:<archivo>»),
 // deja verlos en la página con ?preview=1 y los publica: descarga de archivos o commit directo a GitHub con un token.
 (() => {
 'use strict';
-const FILES = { meta: 'Datos generales', patch: 'Último parche', market: 'Mercado', dailies: 'Diarias', mobs: 'Mobs', route: 'Ruta', items: 'Objetos', loot: 'Botín', forge: 'Forja' };
-const SECTIONS = [['general', 'General', ['meta']], ['parche', 'Último parche', ['patch']], ['mercado', 'Mercado', ['market']], ['diarias', 'Diarias', ['dailies']],
+const FILES = { meta: 'Datos generales', patch: 'Último parche', market: 'Valor de una vuelta', dailies: 'Diarias', mobs: 'Mobs', route: 'Ruta', items: 'Objetos', loot: 'Botín', forge: 'Forja' };
+const SECTIONS = [['general', 'General', ['meta']], ['parche', 'Último parche', ['patch']], ['mercado', 'Valor de una vuelta', ['market']], ['diarias', 'Diarias', ['dailies']],
   ['objetos', 'Textos de objetos', ['items']], ['avanzado', 'Datos avanzados', ['mobs', 'route', 'items', 'loot', 'forge']], ['publicar', 'Publicar', []]];
 const TABS = [['', '(sin enlace)'], ['resumen', 'Inicio'], ['parche', 'Último parche'], ['grimorio', 'Grimorio'], ['forja', 'Forja'], ['build', 'Build'], ['clanes', 'Clanes'],
-  ['mercado', 'Mercado'], ['farmeo', 'Farmeo y ruta'], ['progresion', 'Rankings'], ['calendario', 'Calendario']];
+  ['mercado', 'Grimorio · Mercado'], ['farmeo', 'Farmeo y ruta'], ['progresion', 'Grimorio · Rankings'], ['calendario', 'Calendario']];
 const PILLS = [['good', 'Verde'], ['warn', 'Amarillo'], ['crit', 'Rojo'], ['info', 'Azul'], ['dim', 'Gris']];
 const orig = {}, cur = {};
 let memToken = '', ICONS = [], view = 'general', advFile = 'mobs', obsRows = [], obsExtra = 0, objCat = 'weapons', objQ = '', objMiss = false;
@@ -118,22 +118,11 @@ function vParche() {
 }
 
 function vMercado() {
-  const F = 'market', M = cur.market;
-  obsRows = [...Object.entries(M.obs), ...Array.from({ length: obsExtra }, () => ['', ''])];
-  const sale = (r, i) => `<div class="arow" style="--cols:1.2fr 1fr 1fr auto"><input data-f="${F}" data-p="sales.${i}.0" data-t="text" value="${esc(r[0])}" aria-label="Objeto"><input data-f="${F}" data-p="sales.${i}.1" data-t="text" value="${esc(r[1])}" aria-label="Se vendió a"><input data-f="${F}" data-p="sales.${i}.2" data-t="text" value="${esc(r[2])}" aria-label="No se vendió a"><button type="button" class="mini" data-act="del" data-f="${F}" data-p="sales" data-i="${i}" aria-label="Quitar">✕</button></div>`;
-  const offer = (r, i) => `<div class="arow" style="--cols:1fr 1.4fr auto"><input data-f="${F}" data-p="offers.${i}.0" data-t="text" value="${esc(r[0])}" aria-label="Objeto"><input data-f="${F}" data-p="offers.${i}.1" data-t="text" value="${esc(r[1])}" aria-label="Precio pedido"><button type="button" class="mini" data-act="del" data-f="${F}" data-p="offers" data-i="${i}" aria-label="Quitar">✕</button></div>`;
-  const obs = ([k, v], i) => `<div class="arow" style="--cols:1fr 2fr auto"><input list="itemNames" data-obs="k" data-i="${i}" value="${esc(k)}" aria-label="Objeto"><textarea data-obs="v" data-i="${i}" aria-label="Nota">${esc(v)}</textarea><button type="button" class="mini" data-act="obsdel" data-i="${i}" aria-label="Quitar">✕</button></div>`;
-  return `<h2>Mercado</h2><p class="lead">«Qué se vende y a cuánto», los precios de «¿Cuánto vale una vuelta?» y la nota de mercado de cada ficha.</p>
-  <div class="card"><h3>Qué se vende y a cuánto</h3><div class="fgrid2">
-    ${fld(F, 'lead', 'Introducción', { t: 'area', wide: true })}${fld(F, 'period', 'Fecha que sale en las fichas', { wide: true, ph: 'Mercado visto del 11 al 21-12-2026.' })}
-    ${fld(F, 'sells', 'Se vende (uno por línea)', { t: 'lines', wide: true })}${fld(F, 'nosell', 'Casi no se vende (uno por línea)', { t: 'lines', wide: true })}</div></div>
-  <div class="card"><h3>Ventas vistas</h3><p class="note">Objeto · se vendió a · no se vendió a.</p>${M.sales.map(sale).join('')}<div class="abar" style="margin-top:8px">${addBtn(F, 'sales', 'sale', 'Añadir venta')}</div></div>
-  <div class="card"><h3>Equipo en venta</h3>${fld(F, 'offersTitle', 'Título', { ph: 'Equipo en venta el 21-12' })}<p class="note">Objeto · precio pedido.</p>${M.offers.map(offer).join('')}<div class="abar" style="margin-top:8px">${addBtn(F, 'offers', 'offer', 'Añadir objeto')}</div></div>
-  <div class="card"><h3>¿Cuánto vale una vuelta?</h3><div class="fgrid2">
+  const F = 'market';
+  return `<h2>Valor de una vuelta</h2><p class="lead">Los precios con los que arranca «¿Cuánto vale una vuelta?» en Farmeo y ruta. Vienen con lo que paga el tendero. Lo que pongas aquí se ve en la página pública: la página ya no muestra datos del mercado (qué se vende, ventas vistas ni precios por objeto).</p>
+  <div class="card"><h3>Precios por defecto</h3><div class="fgrid2">
     ${fld(F, 'value.ess', 'Esencia del Velo', { t: 'num' })}${fld(F, 'value.pel', 'Pelaje', { t: 'num' })}${fld(F, 'value.pla', 'Placa', { t: 'num' })}${fld(F, 'value.fra', 'Fragmento de maná', { t: 'num' })}
-    ${fld(F, 'value.note', 'Nota de los precios', { t: 'area', wide: true })}</div></div>
-  <div class="card"><h3>Nota de mercado de cada ficha (${obsRows.length})</h3><p class="note">El nombre tiene que ser igual al del objeto. Elige de la lista para no equivocarte.</p>
-    ${obsRows.map(obs).join('')}<div class="abar" style="margin-top:8px"><button type="button" class="btn" data-act="obsadd">Añadir nota</button></div></div>`;
+    ${fld(F, 'value.note', 'Nota debajo de la calculadora', { t: 'area', wide: true })}</div></div>`;
 }
 
 function vDiarias() {
@@ -284,7 +273,7 @@ $('#aBody').addEventListener('click', async e => {
   else if (act === 'dlall') { for (const x of changedList()) { download(x); await new Promise(r => setTimeout(r, 400)); } }
   else if (act === 'gh') publishGH(b);
 });
-function syncObs() { cur.market.obs = Object.fromEntries(obsRows.filter(r => r[0].trim()).map(r => [r[0].trim(), r[1]])); obsExtra = obsRows.filter(r => !r[0].trim()).length; save('market'); }
+function syncObs() { if (!cur.market) return; cur.market.obs = Object.fromEntries(obsRows.filter(r => r[0].trim()).map(r => [r[0].trim(), r[1]])); obsExtra = obsRows.filter(r => !r[0].trim()).length; save('market'); }
 function download(f) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([dumps(cur[f])], { type: 'application/json' }));

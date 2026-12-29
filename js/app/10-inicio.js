@@ -1,10 +1,10 @@
-// Cursedon · Inicio: datos generales, aviso, «Hoy» y consejos.
+// Fragmentos del Grimorio · Inicio: datos generales, aviso, «Hoy» y consejos.
 /* ---------- datos generales (data/meta.json) ---------- */
 const META=DATA.meta;
 {const c=META.client,st=META.site,pd=isoDMY0(DATA.patch.date);
  $('#hdChip').textContent=`Cliente ${c.platform} ${c.version}${c.build!=null?` · build ${c.build}`:''} · parche del ${pd}`;
- $('#byline').innerHTML=`Guía de la comunidad creada por <b>${st.creator}</b> · versión ${st.version}`;
- $('#ftVer').textContent=`Versión ${st.version} · datos al ${isoDMY0(st.dataDate)} · cliente ${c.platform} ${c.version}`;
+ $('#byline').innerHTML=`Páginas halladas y ordenadas por <b>${st.creator}</b>`;
+ $('#ftVer').textContent=`Fragmentos del Grimorio ${st.version}, con datos del ${isoDMY0(st.dataDate)} (cliente ${c.platform} ${c.version})`;
  $('#ftCopy').textContent=`© ${st.dataDate.slice(0,4)} ${st.creator}`;
  const nt=META.notice;if(nt&&nt.enabled&&nt.text&&sget('notice')!==nt.text){const el=$('#notice');el.hidden=false;el.className='notice '+(nt.type||'info');$('#noticeT').innerHTML=nt.text;$('#noticeX').onclick=()=>{el.hidden=true;sset('notice',nt.text)}}}
 
