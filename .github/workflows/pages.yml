@@ -1,10 +1,13 @@
-# Copia de la página en GitHub Pages (mars-160.github.io/cursedon-web) mientras se termina la mudanza a grimorix.org.
-# La página principal la publica Cloudflare Pages con «node tools/dist.mjs». Este flujo usa lo mismo y sube dist/.
-# Al terminar la mudanza se cambia por el flujo de redirección (ver docs/DESPLIEGUE.md).
-name: Publicar en GitHub Pages
+# GitHub Pages (mars-160.github.io/cursedon-web) ya no publica la guía: solo lleva a https://grimorix.org,
+# conservando la sección (#forja, #build…). La guía la publica Cloudflare Pages (ver docs/DESPLIEGUE.md).
+# Sube solo la carpeta redirect/ y corre únicamente cuando esa carpeta o este archivo cambian.
+name: Redirigir GitHub Pages a grimorix.org
 on:
   push:
     branches: [main]
+    paths:
+      - "redirect/**"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,14 +24,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Revisar los datos, unir el código y armar dist/
-        run: node tools/dist.mjs --base /cursedon-web/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: redirect
       - id: deployment
         uses: actions/deploy-pages@v4
