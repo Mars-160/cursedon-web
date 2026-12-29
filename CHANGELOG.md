@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.6.3 · portada que cabe en pantallas bajas (29-12-2026)
+
+- En portátiles y en Windows con la escala al 125–150% (ventanas de unos 600–730 px de alto) la portada se salía de la pantalla y se veía «con zoom». Ahora el título, el texto, el botón y el buscador se ajustan también al alto de la ventana: el grimorio abierto entero cabe desde 1340 × 600.
+- Cabecera más baja (97 px en vez de 131); con poca altura se oculta la línea «Guía no oficial…», que sigue en la portada y en el pie.
+- Los banners de las demás pestañas y de los jefes también se acortan en ventanas bajas.
+- Arreglo: algunas reglas de la portada de la 1.6.2 no se aplicaban (pesaba más una regla vieja).
+
 ## 1.6.2 · portada como grimorio abierto (29-12-2026)
 
 - **Portada nueva:** un grimorio abierto, con tapas oscuras, esquineras y lomo de bronce. En la página izquierda va el título, el texto y el buscador; en la derecha, la ilustración con ascuas doradas que suben y runas que brillan (se quedan quietas si el jugador pide menos movimiento, y se pausan cuando la portada no se ve).

@@ -2,7 +2,7 @@
 // Al cambiar código, CSS o imágenes, sube VERSION para que los jugadores reciban la versión nueva.
 // El código va en js/app.js (node tools/build.mjs); los archivos sueltos de js/app/ se piden solo con ?dev=1.
 // Los datos (data/*.json) siempre se piden primero a la red: los cambios del panel de admin se ven al volver a abrir.
-const VERSION = 'grimorio-1.6.2';
+const VERSION = 'grimorio-1.6.3';
 const SHELL = [
  "./",
  "index.html",
