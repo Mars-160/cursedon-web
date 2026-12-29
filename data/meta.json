@@ -15,7 +15,7 @@
   "build": null
  },
  "notice": {
-  "enabled": true,
+  "enabled": false,
   "type": "info",
   "text": "Nos mudamos a grimorix.org"
  },
