@@ -20,8 +20,8 @@
   "text": "Nos mudamos a grimorix.org"
  },
  "discord": {
-  "enabled": false,
-  "clientId": "",
+  "enabled": true,
+  "clientId": "1587568904220184630",
   "scopes": [
    "identify"
   ]
