@@ -15,9 +15,9 @@
   "build": null
  },
  "notice": {
-  "enabled": false,
+  "enabled": true,
   "type": "info",
-  "text": ""
+  "text": "Nos mudamos a grimorix.org"
  },
  "discord": {
   "enabled": false,
