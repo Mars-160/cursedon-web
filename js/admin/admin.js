@@ -187,7 +187,7 @@ function vAvanzado() {
 
 function vPublicar() {
   const ch = changedList(), issues = CurValidate.check(cur), errs = issues.filter(x => x.level === 'error');
-  const gh = (() => { try { return JSON.parse(localStorage.getItem('cur:gh') || '{}'); } catch (e) { return {}; } })();
+  const gh = ghCfg();
   const vl = issues.length ? issues.map(x => `<div class="${x.level}">${x.level === 'error' ? '✕' : '!'} <b>${x.file}.json</b>: ${esc(x.msg)}</div>`).join('') : '<div class="ok">✓ Todos los datos pasan la revisión.</div>';
   const rows = ch.length ? ch.map(f => `<div class="chg"><div><b>data/${f}.json</b> · ${FILES[f]}<br><small>${(dumps(cur[f]).length / 1024).toFixed(1)} KB (antes ${(dumps(orig[f]).length / 1024).toFixed(1)} KB)</small></div><div class="abar"><button type="button" class="btn" data-act="dl" data-f="${f}">Descargar</button><button type="button" class="btn danger" data-act="discard" data-f="${f}">Descartar</button></div></div>`).join('') : '<p class="note">No hay cambios sin publicar.</p>';
   return `<h2>Publicar</h2><p class="lead">Revisa, descarga o sube a GitHub los archivos que cambiaste.</p>
@@ -198,7 +198,7 @@ function vPublicar() {
   <div class="card"><h3>Opción 2: publicar directo en GitHub</h3>
     <p class="note">Necesitas un token «fine-grained» solo para el repositorio de la página, con permiso <b>Contents: Read and write</b> (<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">crear token</a>). El token se usa solo desde este navegador para hablar con GitHub y no se guarda en la página.</p>
     <div class="fgrid2">
-      <label class="af">Usuario u organización<input id="ghOwner" value="${esc(gh.owner || '')}" placeholder="Mars"></label>
+      <label class="af">Usuario u organización<input id="ghOwner" value="${esc(gh.owner || '')}" placeholder="Mars-160"></label>
       <label class="af">Repositorio<input id="ghRepo" value="${esc(gh.repo || '')}" placeholder="cursedon-web"></label>
       <label class="af">Rama<input id="ghBranch" value="${esc(gh.branch || 'main')}"></label>
       <label class="af">Carpeta del proyecto en el repositorio<input id="ghDir" value="${esc(gh.dir || '')}" placeholder="(vacío si está en la raíz)"></label>
@@ -207,7 +207,7 @@ function vPublicar() {
       <label class="af wide">Mensaje del cambio<input id="ghMsg" value="Datos: actualizados desde el panel de admin"></label></div>
     <div class="abar" style="margin-top:10px"><button type="button" class="btn pri" data-act="gh"${ch.length && !errs.length ? '' : ' disabled'}>Publicar ${ch.length} archivo${ch.length === 1 ? '' : 's'} en GitHub</button>${errs.length ? '<span class="note">Corrige los errores de la revisión antes de publicar.</span>' : ''}</div>
     <div class="vlist" id="ghLog"></div>
-    <p class="note">Si la página está en GitHub Pages, se actualiza sola en uno o dos minutos. Los jugadores ven los datos nuevos al volver a abrirla.</p></div>`;
+    <p class="note">Todos los archivos se suben en un solo cambio. Cloudflare Pages vuelve a publicar la página sola en uno o dos minutos; los jugadores ven los datos nuevos al volver a abrirla.</p></div>`;
 }
 
 // ---------- eventos ----------
@@ -281,37 +281,53 @@ function download(f) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 const b64 = str => { const bytes = new TextEncoder().encode(str); let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); };
+// Publica todos los archivos cambiados en UN solo commit (API de datos de Git: árbol + commit + rama).
+// Así cada publicación es un único cambio en main: Cloudflare construye la página una sola vez y nunca queda a medias.
 async function publishGH(btn) {
   const owner = $('#ghOwner').value.trim(), repo = $('#ghRepo').value.trim(), branch = $('#ghBranch').value.trim() || 'main', dir = $('#ghDir').value.trim().replace(/^\/|\/$/g, ''), token = $('#ghToken').value.trim(), message = $('#ghMsg').value.trim() || 'Datos: actualizados desde el panel de admin';
   const log = $('#ghLog'), line = (cls, t) => log.insertAdjacentHTML('beforeend', `<div class="${cls}">${t}</div>`);
   log.innerHTML = '';
   if (!owner || !repo || !token) { line('error', '✕ Completa usuario, repositorio y token.'); return; }
+  const files = changedList();
+  if (!files.length) { line('ok', 'No hay cambios para publicar.'); return; }
   localStorage.setItem('cur:gh', JSON.stringify({ owner, repo, branch, dir }));
   $('#ghRemember').checked ? sessionStorage.setItem('cur:gh:token', token) : sessionStorage.removeItem('cur:gh:token');
   btn.disabled = true;
-  const H = { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token, 'X-GitHub-Api-Version': '2022-11-28' };
-  let ok = 0;
-  for (const f of changedList()) {
-    const path = (dir ? dir + '/' : '') + 'data/' + f + '.json', url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}`;
-    try {
-      let sha;
-      const g = await fetch(url + '?ref=' + encodeURIComponent(branch), { headers: H });
-      if (g.ok) sha = (await g.json()).sha; else if (g.status !== 404) throw new Error(g.status === 401 ? 'el token no sirve (401)' : g.status === 403 ? 'el token no tiene permiso (403)' : 'GitHub respondió ' + g.status);
-      const r = await fetch(url, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, H), body: JSON.stringify({ message: `${message} (${f}.json)`, content: b64(dumps(cur[f])), branch, sha }) });
-      if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.message || 'GitHub respondió ' + r.status); }
-      orig[f] = clone(cur[f]); localStorage.removeItem('cur:draft:' + f); ok++;
-      line('ok', `✓ ${esc(path)} publicado.`);
-    } catch (err) { line('error', `✕ ${esc(path)}: ${esc(err.message)}`); }
-  }
+  const H = { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token, 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' };
+  const api = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, ref = 'heads/' + branch.split('/').map(encodeURIComponent).join('/');
+  const call = async (path, method = 'GET', body) => {
+    let r;
+    try { r = await fetch(api + path, { method, headers: H, body: body && JSON.stringify(body) }); }
+    catch (e) { throw new Error('no se pudo hablar con GitHub; revisa tu conexión'); }
+    if (r.ok) return r.json();
+    const j = await r.json().catch(() => ({}));
+    throw new Error(r.status === 401 ? 'el token no sirve (401): revisa que no haya vencido'
+      : r.status === 403 ? 'el token no tiene permiso para escribir (403): necesita Contents: Read and write'
+      : r.status === 404 ? 'no encontré el repositorio o la rama (404)'
+      : r.status === 409 || r.status === 422 ? 'alguien cambió la rama mientras publicabas: vuelve a pulsar Publicar'
+      : (j.message || 'GitHub respondió ' + r.status));
+  };
+  const paths = files.map(f => (dir ? dir + '/' : '') + 'data/' + f + '.json');
+  try {
+    line('ok', `Publicando ${files.length} archivo${files.length === 1 ? '' : 's'} en un solo cambio…`);
+    const head = await call(`/git/ref/${ref}`);
+    const base = await call(`/git/commits/${head.object.sha}`);
+    const tree = await call('/git/trees', 'POST', { base_tree: base.tree.sha, tree: files.map((f, i) => ({ path: paths[i], mode: '100644', type: 'blob', content: dumps(cur[f]) })) });
+    const commit = await call('/git/commits', 'POST', { message: `${message} (${files.map(f => f + '.json').join(', ')})`, tree: tree.sha, parents: [head.object.sha] });
+    await call(`/git/refs/${ref}`, 'PATCH', { sha: commit.sha });
+    files.forEach((f, i) => { orig[f] = clone(cur[f]); localStorage.removeItem('cur:draft:' + f); line('ok', `✓ ${esc(paths[i])} publicado.`); });
+    line('ok', `✓ Cambio ${esc(commit.sha.slice(0, 7))} en ${esc(branch)}. La página se vuelve a publicar sola en uno o dos minutos.`);
+    toast(`${files.length} archivo${files.length === 1 ? '' : 's'} publicado${files.length === 1 ? '' : 's'} en GitHub.`);
+  } catch (err) { line('error', `✕ No se publicó nada: ${esc(err.message)}.`); }
   btn.disabled = false; renderNav();
-  if (ok) toast(`${ok} archivo${ok === 1 ? '' : 's'} publicado${ok === 1 ? '' : 's'} en GitHub.`);
 }
 
 // ---------- candado ----------
 // El panel solo se abre con un token de GitHub de alguien que puede cambiar el repositorio.
 // En un servidor local (node tools/serve.mjs) se abre directo; con ?lock=1 se puede probar el candado.
 const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !new URLSearchParams(location.search).has('lock');
-const ghCfg = () => { try { return JSON.parse(localStorage.getItem('cur:gh') || '{}'); } catch (e) { return {}; } };
+const repoDefault = () => { const [owner = '', repo = ''] = String((orig.meta && orig.meta.site && orig.meta.site.repo) || '').split('/'); return { owner, repo }; };
+const ghCfg = () => { let c = {}; try { c = JSON.parse(localStorage.getItem('cur:gh') || '{}'); } catch (e) {} const d = repoDefault(); return Object.assign({}, c, { owner: c.owner || d.owner, repo: c.repo || d.repo }); };
 async function checkToken(owner, repo, token) {
   let r;
   try {

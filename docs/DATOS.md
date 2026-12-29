@@ -18,7 +18,7 @@ Cada archivo empieza con un campo `_info` que explica sus columnas.
 
 ## Con el panel de admin (lo normal)
 
-1. Abre `admin.html` escribiendo la dirección (la página no tiene enlace al panel; guárdala en favoritos). En la página publicada pide tu usuario, el repositorio y tu token de GitHub: solo entra alguien que puede cambiar el repositorio. En local (`node tools/serve.mjs`) abre directo.
+1. Abre `https://grimorix.org/admin` escribiendo la dirección (la página no tiene enlace al panel; guárdala en favoritos). En la página publicada pide tu token de GitHub (usuario y repositorio ya vienen puestos): solo entra alguien que puede cambiar el repositorio. En local (`node tools/serve.mjs`) abre directo.
 2. Edita en General, Último parche, Valor de una vuelta, Diarias o **Textos de objetos** (qué hace cada pasiva; con «Solo las pasivas que no dicen qué hacen» ves las que faltan). Para lo demás está **Datos avanzados** (el JSON completo, con «Comprobar» antes de «Aplicar»).
 3. Tus cambios quedan como **borrador en tu navegador**. Nadie más los ve.
 4. **Ver con mis cambios** abre la página con tus borradores (sale una franja amarilla arriba).
@@ -26,7 +26,7 @@ Cada archivo empieza con un campo `_info` que explica sus columnas.
    - **Descargar** los archivos cambiados y subirlos a la carpeta `data/` del repositorio (en GitHub: «Add file → Upload files»), o
    - **Publicar en GitHub** directo, con un token «fine-grained» solo para ese repositorio y permiso *Contents: Read and write*. El token solo se usa desde tu navegador para hablar con GitHub.
 
-Si la página está en GitHub Pages, se actualiza sola en uno o dos minutos.
+«Publicar en GitHub» sube todos los archivos cambiados en un solo commit. Cloudflare Pages vuelve a publicar la página sola en uno o dos minutos (si los datos tienen un error, no publica y queda la versión anterior).
 
 ### Cuando sale un parche nuevo
 

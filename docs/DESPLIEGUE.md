@@ -1,53 +1,69 @@
-# Dónde publicar la página (gratis)
+# Despliegue: Cloudflare Pages y grimorix.org
 
-La página es estática (HTML, CSS, JS y JSON): no necesita servidor ni base de datos. Por eso puede estar en un hosting gratis que **no se duerme**: abre al instante a cualquier hora.
+La página es estática (HTML, CSS, JS y JSON). Desde la 1.7.0 la publica **Cloudflare Pages** unido a este repositorio de GitHub, en **https://grimorix.org**. La copia de GitHub Pages (`mars-160.github.io/cursedon-web`) queda solo para llevar a los jugadores a la dirección nueva.
 
-Datos revisados el 22-12-2026. Los planes gratis cambian: revisa el enlace de cada uno antes de decidir.
+Datos revisados el 29-12-2026 en la documentación de Cloudflare y GitHub (enlaces al final).
 
-| Opción | Gratis | Ancho de banda | Lo bueno | Lo malo |
-|---|---|---|---|---|
-| **GitHub Pages** (recomendada) | Sí, con repositorio público | Límite blando de 100 GB al mes | Todo en el mismo lugar que el código; el flujo ya viene listo; el panel de admin publica directo ahí | El repositorio tiene que ser público en el plan gratis; no es para sitios comerciales |
-| **Cloudflare Pages** | Sí | Ilimitado | El más generoso y rápido en todo el mundo | Una cuenta más; 500 publicaciones al mes |
-| **Render (Static Site)** | Sí | Cuenta contra el ancho de banda incluido del plan | Es donde está tecnificate-cio; los sitios estáticos no se duermen | El ancho de banda gratis es más limitado |
-| Netlify | Sí, con 300 créditos al mes | El ancho de banda gasta créditos (unos 15 GB al mes como mucho) | Fácil | Límite duro: si se acaban los créditos, la página se cae hasta el mes siguiente |
+## Cómo se publica
 
-Referencias: [límites de GitHub Pages](https://docs.github.com/pages/getting-started-with-github-pages/github-pages-limits) · [planes de Cloudflare Pages](https://pages.cloudflare.com/) · [Render gratis](https://render.com/docs/free) · [precios de Netlify](https://www.netlify.com/pricing/).
+1. Subes un cambio a `main` (con GitHub Desktop o desde el panel de admin).
+2. Cloudflare lo ve y ejecuta `node tools/dist.mjs`:
+   - revisa los datos (`tools/validate-data.mjs`); si hay un error, se detiene y la página sigue con la versión anterior;
+   - une el código en `js/app.js` (`tools/build.mjs`);
+   - copia a `dist/` solo los archivos de la página (fuera quedan `docs/`, `tools/`, `README.md`, `CHANGELOG.md`, `.github/` y `redirect/`).
+3. Cloudflare publica `dist/` en su red. Tarda uno o dos minutos.
 
-Con ~600 KB por primera visita (imágenes incluidas) y la caché del navegador y del modo app, 100 GB alcanzan para decenas de miles de visitas al mes.
+## Configuración del proyecto en Cloudflare
 
-## GitHub Pages, paso a paso
+| Campo | Valor |
+|---|---|
+| Repositorio | `Mars-160/cursedon-web` |
+| Rama de producción | `main` |
+| Framework preset | None |
+| Build command | `node tools/dist.mjs` |
+| Build output directory | `dist` |
+| Root directory | vacío |
+| Node.js | 22 (lo fija `.node-version`) |
+| Build watch paths, excluir | `docs/*`, `*.md`, `redirect/*`, `.github/*` |
+| Preview branches | None (no hace falta: solo se trabaja en `main`) |
+| Dominios | `grimorix.org` en el proyecto; `www.grimorix.org` redirige con un Bulk Redirect |
+| Dominio registrado en | Spaceship (servidores de nombres cambiados a los dos de Cloudflare, DNSSEC apagado en Spaceship) |
 
-1. Crea un repositorio **público** en GitHub (por ejemplo `cursedon-web`) y sube todos los archivos de esta carpeta (incluidas las carpetas ocultas `.github` y el archivo `.nojekyll`).
-2. En el repositorio: **Settings → Pages → Build and deployment → Source: «GitHub Actions»**.
-3. Listo: cada vez que subes un cambio a `main`, el flujo `.github/workflows/pages.yml` revisa los datos y publica. La primera vez tarda unos minutos.
-4. La página queda en `https://<tu-usuario>.github.io/cursedon-web/`. El panel, en `…/cursedon-web/admin.html`: no tiene enlace en la página y pide tu token de GitHub para entrar.
+Plan gratis: 500 publicaciones al mes, una a la vez, hasta 20.000 archivos y 25 MiB por archivo. La página tiene unos 100 archivos y 2 MB. El panel publica todo en un solo commit, así que cada publicación del panel gasta una sola publicación de Cloudflare.
 
-Si un cambio de datos tiene un error, el flujo se detiene y la página sigue con la versión anterior: no se rompe.
+## Cabeceras (`_headers`)
 
-### Dominio propio: grimorix.com
+Cloudflare lee `_headers` de `dist/` y no lo sirve. Pone:
 
-Con el flujo de GitHub Actions no hace falta archivo `CNAME`: el dominio se pone en la configuración del repositorio.
+- seguridad en todas las páginas: `Content-Security-Policy` (solo archivos propios, más `api.github.com` para el panel, Discord para el inicio de sesión y Web Analytics de Cloudflare), `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` y `Strict-Transport-Security`;
+- `X-Robots-Tag: noindex` en el panel, en `auth/` y en la dirección `*.pages.dev`.
 
-1. Compra el dominio en un registrador (Namecheap, Porkbun, Cloudflare, GoDaddy…).
-2. **Verifícalo en tu cuenta** (evita que otro lo use): GitHub → tu foto → Settings → Pages → «Add a domain» → escribe `grimorix.com`. GitHub te da un registro TXT (`_github-pages-challenge-Mars-160` y un valor): créalo en el registrador, espera unos minutos y pulsa «Verify».
-3. En el registrador, en la zona DNS de `grimorix.com`:
-   - 4 registros **A** con host `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
-   - (Opcional, IPv6) 4 registros **AAAA** con host `@`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
-   - 1 registro **CNAME** con host `www` y valor `mars-160.github.io`.
-   - Borra cualquier otro registro A, AAAA o CNAME de `@` o `www` que traiga el registrador («parking»). No uses comodines (`*`).
-4. En el repositorio: Settings → Pages → Custom domain → `grimorix.com` → Save. Espera a que diga que el DNS está bien (puede tardar de minutos a 24 h).
-5. Marca «Enforce HTTPS» cuando GitHub lo deje (el certificado tarda un rato).
+Si un día agregas algo que se carga de otro sitio (una imagen, un script), agrégalo a la política o el navegador lo bloquea. Pruébalo antes con `node tools/dist.mjs` y `node tools/serve.mjs --dist`, que aplica las mismas cabeceras.
 
-Después, `https://mars-160.github.io/cursedon-web/` redirige solo a `https://grimorix.com/`. Lo que cada jugador tenía guardado en el navegador (build, ritmo, inventario de la forja) no pasa al dominio nuevo, porque el navegador lo guarda por dirección: avisa en Discord. Si usas Discord para iniciar sesión, cambia también la dirección de retorno (docs/DISCORD.md). El panel queda en `https://grimorix.com/admin.html`.
+Cloudflare quita el `.html` de las direcciones: `/admin.html` lleva a `/admin` y `/index.html` a `/`. Los enlaces viejos siguen funcionando.
 
-## Cloudflare Pages, paso a paso
+## Panel de admin
 
-1. Sube el proyecto a GitHub (pasos 1 de arriba).
-2. En Cloudflare: **Workers & Pages → Create → Pages → Connect to Git**, elige el repositorio.
-3. Build command: vacío. Build output directory: `/`.
-4. Opcional: como «build command» pon `node tools/validate-data.mjs` para que no publique datos rotos.
+- Dirección: `https://grimorix.org/admin` (guárdala en favoritos; la página no la enlaza).
+- Usuario y repositorio vienen rellenados desde `data/meta.json` (`site.repo`). Solo pegas el token.
+- Token: «fine-grained», solo para `Mars-160/cursedon-web`, permiso **Contents: Read and write**, con vencimiento. Se crea en GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens.
+- Lo guardado en el navegador depende de la dirección: en grimorix.org el panel empieza sin borradores ni datos guardados.
 
-## Después de publicar
+## Después de cambiar código, estilos o imágenes
 
-- **Código, estilos o imágenes:** sube `VERSION` en `sw.js` (por ejemplo `cursedon-1.0.1`) para que los jugadores con la app instalada reciban la versión nueva.
-- **Datos:** no hace falta tocar `sw.js`; los datos siempre se piden primero a la red.
+Sube `VERSION` en `sw.js` (por ejemplo `grimorio-1.7.1`) para que quien tiene la app instalada reciba la versión nueva. Para cambios de datos no hace falta: los datos siempre se piden primero a la red.
+
+## La dirección vieja de GitHub Pages
+
+Mientras dura la mudanza, `.github/workflows/pages.yml` publica la misma `dist/` en GitHub Pages (con `--base /cursedon-web/`). Al terminar se reemplaza por el flujo de redirección: GitHub Pages pasa a servir solo `redirect/`, una página que lleva a `https://grimorix.org/` conservando la sección (`#forja`, `#build`…) y un service worker que borra la copia guardada de la versión vieja.
+
+No cambies el nombre del repositorio mientras la redirección haga falta: GitHub no redirige las direcciones de GitHub Pages cuando se renombra un repositorio, y el enlace viejo dejaría de funcionar.
+
+## Referencias
+
+- [Cloudflare Pages: Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/) y [configuración de compilación](https://developers.cloudflare.com/pages/configuration/build-configuration/)
+- [Dominios propios en Pages](https://developers.cloudflare.com/pages/configuration/custom-domains/) y [redirigir www al dominio](https://developers.cloudflare.com/pages/how-to/www-redirect/)
+- [Archivo _headers](https://developers.cloudflare.com/pages/configuration/headers/), [límites](https://developers.cloudflare.com/pages/platform/limits/), [build watch paths](https://developers.cloudflare.com/pages/configuration/build-watch-paths/)
+- [Cómo sirve Pages las direcciones](https://developers.cloudflare.com/pages/configuration/serving-pages/)
+- [Renombrar un repositorio de GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository)
+- [Spaceship: usar servidores de nombres de otro proveedor](https://www.spaceship.com/knowledgebase/connect-domain-custom-nameservers/)

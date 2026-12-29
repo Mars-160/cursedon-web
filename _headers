@@ -1,0 +1,28 @@
+# Fragmentos del Grimorio · Cabeceras HTTP para Cloudflare Pages.
+# Cloudflare lee este archivo al publicar (va en la raíz de dist/) y no lo sirve como página.
+# Límite: 100 reglas y 2.000 caracteres por línea. Si una cabecera se repite en dos reglas, Cloudflare une los valores con comas.
+
+# Seguridad para todas las páginas.
+# La política de contenido (CSP) solo deja cargar archivos de la propia página, más:
+#   api.github.com (panel de admin), discord.com y cdn.discordapp.com (inicio de sesión con Discord, hoy apagado)
+#   y static.cloudflareinsights.com (Web Analytics de Cloudflare, si lo activas).
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cdn.discordapp.com; font-src 'self'; connect-src 'self' https://api.github.com https://discord.com https://cloudflareinsights.com; manifest-src 'self'; worker-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'
+
+# El panel y el retorno de Discord no deben salir en buscadores.
+# Cloudflare quita el .html de la dirección (/admin.html pasa a /admin), así que van las dos formas.
+/admin
+  X-Robots-Tag: noindex, nofollow
+/admin.html
+  X-Robots-Tag: noindex, nofollow
+/auth/*
+  X-Robots-Tag: noindex, nofollow
+
+# La dirección de prueba de Cloudflare (*.pages.dev) tampoco: en buscadores solo debe salir grimorix.org.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex

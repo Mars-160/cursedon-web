@@ -3,7 +3,7 @@
 ## Cómo arranca
 
 1. `index.html` trae el marcado de las 10 pestañas (todas en la misma página) y al final `js/boot.js`.
-2. `boot.js` lee los 9 archivos de `data/` (o los borradores del panel con `?preview=1`), mete los íconos de `assets/icons.svg` en la página y carga `js/app.js`, que es la unión de los scripts de `js/app/` en orden (`node tools/build.mjs`; el flujo de GitHub lo hace al publicar). Con `?dev=1` carga los archivos sueltos de `APP_SCRIPTS` (`async=false`), y si `js/app.js` no está, también.
+2. `boot.js` lee los 9 archivos de `data/` (o los borradores del panel con `?preview=1`), mete los íconos de `assets/icons.svg` en la página y carga `js/app.js`, que es la unión de los scripts de `js/app/` en orden (`node tools/build.mjs`; al publicar lo hace `node tools/dist.mjs`, que también revisa los datos y arma `dist/` para Cloudflare Pages). Con `?dev=1` carga los archivos sueltos de `APP_SCRIPTS` (`async=false`), y si `js/app.js` no está, también.
 3. Los scripts de `js/app/` son scripts clásicos que comparten el ámbito global: lo que declara uno (`const`, `function`) lo usan los siguientes. Por eso el número del nombre importa.
 4. `99-arranque.js` dibuja todo y abre la pestaña del enlace (`#build`, `#grimorio`…). La navegación es por `#` y no necesita configurar el servidor.
 
@@ -60,3 +60,20 @@
 - Bronce envejecido (`--bronze`) en bordes, medallones, botones y controles; dorado (`--gold`) para títulos, reglas, foco y el botón marcado; morado vivo (`--acc`) para lo seleccionado (botón principal, capítulo abierto, números de paso); barras con `--bar` (bronce a dorado). Tinta: `--ink`, `--mute`, `--dim`. Los colores de rareza (`--rc`, `--rr`, `--re`, `--rl`) no cambian.
 - Tipos: Grenze Gotisch para títulos grandes (marca, `h1`, `h2`, capítulos, jefes, letras de la tier list) y Alegreya para todo lo demás; los números de tablas y fichas van con cifras alineadas (`lining-nums tabular-nums`). Los archivos están en `assets/fonts/` (licencia OFL, sin pedir nada a Google).
 - Esquinas casi rectas (2–3 px): son páginas y metal, no botones de app.
+
+## Archivos del repositorio (1.7.0)
+
+| Archivo | Para qué |
+|---|---|
+| `_headers` | Cabeceras HTTP de Cloudflare Pages: seguridad y `noindex` del panel |
+| `robots.txt`, `sitemap.xml` | Qué pueden leer los buscadores y dónde está la página |
+| `tools/dist.mjs` | Revisa los datos, une el código y arma `dist/` (lo que publica Cloudflare) |
+| `tools/serve.mjs --dist` | Sirve `dist/` como Cloudflare, con las cabeceras de `_headers` |
+| `.node-version` | Versión de Node que usa Cloudflare al construir (22) |
+| `.editorconfig`, `.gitattributes` | Mismo formato y saltos de línea (LF) en cualquier editor y en Windows |
+| `.github/workflows/pages.yml` | Copia en GitHub Pages durante la mudanza; luego, solo la redirección |
+| `.github/dependabot.yml` | Avisa cada mes si hay versiones nuevas de las acciones de GitHub |
+| `.github/ISSUE_TEMPLATE/` | Formularios «Error en la guía» e «Idea para la guía» |
+| `LICENSE`, `SECURITY.md` | Derechos del contenido y cómo avisar de un fallo de seguridad |
+
+La página no usa `eval` ni scripts dentro del HTML: la política de contenido de `_headers` los bloquea. Los scripts van siempre en archivos `.js` y los botones se conectan con `addEventListener`.

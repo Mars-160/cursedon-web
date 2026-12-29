@@ -47,7 +47,9 @@ function fail(err) {
   boot.classList.add('err');
   boot.innerHTML = local
     ? '<b>Abre el aplicativo desde un servidor</b><span>Los navegadores no dejan leer los datos abriendo el archivo directo.<br>En la carpeta del proyecto ejecuta <code>node tools/serve.mjs</code> y entra a <code>http://localhost:5173</code>.</span>'
-    : '<b>No se pudieron cargar los datos</b><span>Revisa tu conexión y vuelve a cargar la página.</span><button class="btn" onclick="location.reload()">Volver a cargar</button>';
+    : '<b>No se pudieron cargar los datos</b><span>Revisa tu conexión y vuelve a cargar la página.</span><button class="btn" type="button" id="bootRetry">Volver a cargar</button>';
+  const retry = document.getElementById('bootRetry');
+  if (retry) retry.addEventListener('click', () => location.reload()); // sin onclick en el HTML: lo exige la política de seguridad
 }
 
 async function readJSON(name) {

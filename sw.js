@@ -2,10 +2,10 @@
 // Al cambiar código, CSS o imágenes, sube VERSION para que los jugadores reciban la versión nueva.
 // El código va en js/app.js (node tools/build.mjs); los archivos sueltos de js/app/ se piden solo con ?dev=1.
 // Los datos (data/*.json) siempre se piden primero a la red: los cambios del panel de admin se ven al volver a abrir.
-const VERSION = 'grimorio-1.6.3';
+// En Cloudflare Pages /index.html redirige a / y /admin.html a /admin: por eso la portada se guarda como «./».
+const VERSION = 'grimorio-1.7.1';
 const SHELL = [
  "./",
- "index.html",
  "css/app.css",
  "js/boot.js",
  "js/app.js",
@@ -60,8 +60,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === location.origin) {
-    if (url.pathname.includes('/data/') || url.pathname.endsWith('admin.html') || url.pathname.includes('/js/admin/') || url.pathname.includes('/auth/')) { e.respondWith(networkFirst(req)); return; }
-    if (req.mode === 'navigate') { e.respondWith(networkFirst(req).catch(() => caches.match('index.html'))); return; }
+    if (url.pathname.includes('/data/') || /\/admin(\.html)?$/.test(url.pathname) || url.pathname.includes('/js/admin/') || url.pathname.includes('/auth/')) { e.respondWith(networkFirst(req)); return; }
+    if (req.mode === 'navigate') { e.respondWith(networkFirst(req).catch(() => caches.match('./'))); return; }
     e.respondWith(staleWhileRevalidate(req));
   }
 });

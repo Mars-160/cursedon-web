@@ -1,5 +1,20 @@
 # Cambios
 
+## 1.7.1 · dominio grimorix.org (29-12-2026)
+
+- La dirección de la página es **https://grimorix.org** (dominio comprado en Spaceship). Cambian el enlace canónico, la vista previa de enlaces (`og:image`), `robots.txt`, `sitemap.xml`, `meta.json` (`site.domain` y `site.url`), la redirección del enlace viejo de GitHub Pages, el README, la licencia y la documentación. `grimorix.com` ya no se usa.
+
+## 1.7.0 · lista para Cloudflare Pages y grimorix.com (29-12-2026)
+
+- **Publicación en Cloudflare Pages:** `node tools/dist.mjs` revisa los datos, une el código y arma `dist/` solo con los archivos de la página. Si los datos tienen un error, no publica. `.node-version` fija Node 22.
+- **Cabeceras de seguridad** (`_headers`): política de contenido, sin marcos de otros sitios, HTTPS obligatorio y el panel, `auth/` y `*.pages.dev` fuera de los buscadores. `robots.txt` y `sitemap.xml` apuntan a grimorix.com.
+- **Panel de admin:** publica todos los archivos cambiados en **un solo commit** (antes uno por archivo): una sola publicación de Cloudflare por cambio y nunca a medias. Usuario y repositorio ya vienen puestos (`site.repo` en `meta.json`); solo pides el token.
+- **Dirección nueva:** enlace canónico y vista previa de enlaces (`og:image`) en `https://grimorix.com/`.
+- **Compatibilidad con Cloudflare:** la app sin conexión ya no guarda `index.html` aparte (Cloudflare lo redirige a `/`); el panel se reconoce también como `/admin`; la página de error usa enlaces desde la raíz.
+- Sin scripts dentro del HTML: el retorno de Discord pasa a `js/auth/discord-return.js` y el botón «Volver a cargar» usa `addEventListener`.
+- **Repositorio más ordenado:** README nuevo, `LICENSE`, `SECURITY.md`, `.editorconfig`, `.gitattributes`, Dependabot para las acciones de GitHub y formularios de issues. `tools/serve.mjs --dist` sirve la página como Cloudflare para probarla.
+- La copia de GitHub Pages sigue igual mientras dura la mudanza (ahora publica la misma `dist/`).
+
 ## 1.6.3 · portada que cabe en pantallas bajas (29-12-2026)
 
 - En portátiles y en Windows con la escala al 125–150% (ventanas de unos 600–730 px de alto) la portada se salía de la pantalla y se veía «con zoom». Ahora el título, el texto, el botón y el buscador se ajustan también al alto de la ventana: el grimorio abierto entero cabe desde 1340 × 600.

@@ -1,0 +1,8 @@
+# Saltos de línea iguales en Windows y en GitHub (LF), y archivos binarios sin tocar.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.woff2 binary
+*.zip binary

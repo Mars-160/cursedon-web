@@ -1,6 +1,6 @@
-# Publica la página en GitHub Pages cada vez que se sube un cambio a main.
-# Antes revisa los datos (data/*.json): si hay un error, no publica.
-# Activar una vez en GitHub: Settings → Pages → Source: «GitHub Actions».
+# Copia de la página en GitHub Pages (mars-160.github.io/cursedon-web) mientras se termina la mudanza a grimorix.org.
+# La página principal la publica Cloudflare Pages con «node tools/dist.mjs». Este flujo usa lo mismo y sube dist/.
+# Al terminar la mudanza se cambia por el flujo de redirección (ver docs/DESPLIEGUE.md).
 name: Publicar en GitHub Pages
 on:
   push:
@@ -23,14 +23,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - name: Revisar los datos
-        run: node tools/validate-data.mjs
-      - name: Unir el código en js/app.js
-        run: node tools/build.mjs
+          node-version: 22
+      - name: Revisar los datos, unir el código y armar dist/
+        run: node tools/dist.mjs --base /cursedon-web/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: dist
       - id: deployment
         uses: actions/deploy-pages@v4

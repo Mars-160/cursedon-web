@@ -13,7 +13,7 @@ La página funciona sin cuentas. El inicio de sesión con Discord ya está progr
 
 1. Entra a <https://discord.com/developers/applications> → **New Application** (por ejemplo «Cursedon Datos»).
 2. En **OAuth2 → Redirects**, añade la dirección exacta de retorno de tu página publicada:
-   - GitHub Pages: `https://<tu-usuario>.github.io/cursedon-web/auth/discord.html`
+   - La página: `https://grimorix.org/auth/discord.html` (Cloudflare la abre como `/auth/discord`; el inicio de sesión funciona igual)
    - En local, para probar: `http://localhost:5173/auth/discord.html`
 3. Copia el **Client ID** (OAuth2 → Client information). El *Client Secret* **no** se usa ni se pone en ningún archivo.
 4. En el panel de admin → General → «Inicio de sesión con Discord»: pega el Client ID y marca «Mostrar Entrar con Discord». Publica `meta.json`.
