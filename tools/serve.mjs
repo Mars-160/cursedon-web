@@ -52,6 +52,9 @@ createServer(async (req, res) => {
     let file = normalize(join(ROOT, path.endsWith('/') ? path + 'index.html' : path));
     if (file !== ROOT && !file.startsWith(ROOT + sep)) { res.writeHead(403).end('Prohibido'); return; }
     if (DIST && !(await isFile(file)) && !extname(file) && await isFile(file + '.html')) file += '.html';
+    if (DIST && !path.endsWith('/') && !(await isFile(file)) && await isFile(join(file, 'index.html'))) { // como Cloudflare: /objetos/x → /objetos/x/
+      res.writeHead(308, { Location: path + '/' + url.search }).end(); return;
+    }
     if (!(await isFile(file)) || (DIST && file === join(ROOT, '_headers'))) {
       res.writeHead(404, { 'Content-Type': TYPES['.html'], ...headersFor(path) }).end(await readFile(join(ROOT, '404.html')).catch(() => 'No encontrado'));
       return;

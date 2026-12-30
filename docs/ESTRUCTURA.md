@@ -77,3 +77,15 @@
 | `LICENSE`, `SECURITY.md` | Derechos del contenido y cómo avisar de un fallo de seguridad |
 
 La página no usa `eval` ni scripts dentro del HTML: la política de contenido de `_headers` los bloquea. Los scripts van siempre en archivos `.js` y los botones se conectan con `addEventListener`.
+
+## Direcciones propias (1.8)
+
+| Archivo | Para qué |
+|---|---|
+| `tools/modelo.mjs` | Carga en Node el mismo modelo de datos de la app (`01-utilidades.js`, `02-datos-del-juego.js` y la lista `BOSSES` de `30-jefes.js`) |
+| `tools/paginas.mjs` | Genera `/objetos/<slug>/`, `/jefes/<id>/`, `/bestiario/<slug>/`, los tres índices y el `sitemap.xml` dentro de `dist/` |
+| `js/app/35-direcciones.js` | Abre la ficha de la dirección al cargar (`<meta name="grimorio:abrir">`), vuelve a `/#pestaña` al navegar y pone «Copiar enlace» |
+| `js/app/02-datos-del-juego.js` | `slugOf`, `urlItem`, `urlBoss`, `urlMob`: las mismas cuentas para la app y para el armado |
+| `img/og/jefes/*.jpg` | Imagen al compartir de cada jefe (1200 × 630) |
+
+Cada página propia es `index.html` con `<base href="/">`, su título, descripción, canónico, `og:*`, migas de pan en JSON-LD y un resumen en HTML (`#prerender`) que la app quita al arrancar. `show(vista)` en `25-navegacion.js` acepta una vista para dibujarla sin cambiar la dirección.

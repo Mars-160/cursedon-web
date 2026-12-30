@@ -10,7 +10,8 @@ Datos revisados el 29-12-2026 en la documentación de Cloudflare y GitHub (enlac
 2. Cloudflare lo ve y ejecuta `node tools/dist.mjs`:
    - revisa los datos (`tools/validate-data.mjs`); si hay un error, se detiene y la página sigue con la versión anterior;
    - une el código en `js/app.js` (`tools/build.mjs`);
-   - copia a `dist/` solo los archivos de la página (fuera quedan `docs/`, `tools/`, `README.md`, `CHANGELOG.md`, `.github/` y `redirect/`).
+   - copia a `dist/` solo los archivos de la página (fuera quedan `docs/`, `tools/`, `README.md`, `CHANGELOG.md`, `.github/` y `redirect/`);
+   - genera una página por objeto, jefe y bestia, los índices `/objetos/`, `/jefes/` y `/bestiario/` y el `sitemap.xml` (`tools/paginas.mjs`). Como se generan en cada publicación, siempre coinciden con los datos.
 3. Cloudflare publica `dist/` en su red. Tarda uno o dos minutos.
 
 ## Configuración del proyecto en Cloudflare
@@ -29,7 +30,7 @@ Datos revisados el 29-12-2026 en la documentación de Cloudflare y GitHub (enlac
 | Dominios | `grimorix.org` en el proyecto; `www.grimorix.org` redirige con un Bulk Redirect |
 | Dominio registrado en | Spaceship (servidores de nombres cambiados a los dos de Cloudflare, DNSSEC apagado en Spaceship) |
 
-Plan gratis: 500 publicaciones al mes, una a la vez, hasta 20.000 archivos y 25 MiB por archivo. La página tiene unos 100 archivos y 2 MB. El panel publica todo en un solo commit, así que cada publicación del panel gasta una sola publicación de Cloudflare.
+Plan gratis: 500 publicaciones al mes, una a la vez, hasta 20.000 archivos y 25 MiB por archivo. Con las páginas propias, `dist/` tiene unos 280 archivos y 20 MB (cada página propia es una copia de `index.html` con su resumen). El panel publica todo en un solo commit, así que cada publicación del panel gasta una sola publicación de Cloudflare.
 
 ## Cabeceras (`_headers`)
 
@@ -55,7 +56,7 @@ Sube `VERSION` en `sw.js` (por ejemplo `grimorio-1.7.1`) para que quien tiene la
 
 ## La dirección vieja de GitHub Pages
 
-Mientras dura la mudanza, `.github/workflows/pages.yml` publica la misma `dist/` en GitHub Pages (con `--base /cursedon-web/`). Al terminar se reemplaza por el flujo de redirección: GitHub Pages pasa a servir solo `redirect/`, una página que lleva a `https://grimorix.org/` conservando la sección (`#forja`, `#build`…) y un service worker que borra la copia guardada de la versión vieja.
+Desde el 29-12-2026 (mudanza terminada), `.github/workflows/pages.yml` publica en GitHub Pages solo `redirect/`: una página que lleva a `https://grimorix.org/` conservando la sección (`#forja`, `#build`…) y un service worker que borra la copia guardada de la versión vieja. Ese flujo corre solo si cambia `redirect/` o el propio flujo.
 
 No cambies el nombre del repositorio mientras la redirección haga falta: GitHub no redirige las direcciones de GitHub Pages cuando se renombra un repositorio, y el enlace viejo dejaría de funcionar.
 

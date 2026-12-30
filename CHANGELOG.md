@@ -1,5 +1,14 @@
 # Cambios
 
+## 1.8.0 · una dirección propia para cada objeto, jefe y bestia (29-12-2026)
+
+- **Direcciones propias:** cada objeto tiene su página en `grimorix.org/objetos/<nombre>/` (126), cada jefe en `grimorix.org/jefes/<id>/` (13) y cada bestia en `grimorix.org/bestiario/<nombre>/` (26), más los índices `/objetos/`, `/jefes/` y `/bestiario/`. Al abrir una, la guía carga con esa ficha o ese jefe ya abierto.
+- **Para buscadores y Discord:** cada página tiene su título, descripción, enlace canónico, vista previa y migas de pan, y un resumen en HTML que se lee sin JavaScript. El `sitemap.xml` lista las 169 direcciones. Los jefes tienen su propia imagen al compartir (`img/og/jefes/`).
+- **«Copiar enlace»** en las fichas de objetos y bestias y en las páginas de jefes.
+- Desde una dirección propia, las pestañas cambian sin recargar y la dirección vuelve a la de siempre (`/#forja`, `/#grimorio`…). Al cerrar la ficha queda en `/#grimorio`.
+- Las páginas se generan solas en cada publicación de Cloudflare (`tools/paginas.mjs`, con el mismo modelo de datos que la app: `tools/modelo.mjs`), así que siempre dicen lo mismo que los datos publicados.
+- Pie: enlaces a los tres índices del Grimorio.
+
 ## 1.7.1 · dominio grimorix.org (29-12-2026)
 
 - La dirección de la página es **https://grimorix.org** (dominio comprado en Spaceship). Cambian el enlace canónico, la vista previa de enlaces (`og:image`), `robots.txt`, `sitemap.xml`, `meta.json` (`site.domain` y `site.url`), la redirección del enlace viejo de GitHub Pages, el README, la licencia y la documentación. `grimorix.com` ya no se usa.

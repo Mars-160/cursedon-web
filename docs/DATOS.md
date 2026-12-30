@@ -49,3 +49,7 @@ GitHub Actions hace la misma revisión antes de publicar y no publica si hay err
 ## Lo que el navegador de cada jugador guarda
 
 Solo ajustes, nunca datos personales: el ritmo de farmeo, el bonus de zona, el build (estilo, puntos, equipo), la vista del catálogo, el último capítulo del Grimorio, si cerró la bienvenida o el aviso. Todo con claves `cur:…` en `localStorage`. Los borradores del panel usan `cur:draft:<archivo>`.
+
+## Direcciones propias y nombres
+
+Desde la 1.8, la dirección de cada objeto y bestia sale de su nombre (`Hacha del Heraldo` → `/objetos/hacha-del-heraldo/`); la de cada jefe, de su id en `js/app/30-jefes.js`. Si cambias el nombre de un objeto en el panel, su dirección cambia y el enlace viejo deja de funcionar: corrige nombres solo cuando haga falta.

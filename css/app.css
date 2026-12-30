@@ -486,3 +486,29 @@ main{padding-block:22px 56px}
 @media(max-width:860px){.banner.hero.book{--ph:clamp(150px,24vh,200px)}.banner.hero.book .plate{min-height:0;height:var(--ph)}.banner.hero.book::before{top:var(--ph)}}
 @media(max-height:640px) and (min-width:861px){main{padding-top:14px}.banner.hero.book{padding:9px}.banner.hero.book h1{font-size:clamp(40px,9.6vh,60px)}.banner.hero.book .bt{gap:8px;padding-block:18px}.banner.hero.book .lead{line-height:1.42}}
 .banner{min-height:clamp(180px,min(22vw,40vh),270px)}.jban{min-height:clamp(220px,min(30vw,52vh),380px)}
+
+/* ===== 1.8 · direcciones propias (/objetos/…, /jefes/…, /bestiario/…) ===== */
+/* Resumen en HTML de cada página propia: lo leen los buscadores y se ve mientras carga la app, que lo quita al arrancar. */
+.prerender{margin:18px 0;display:grid;gap:12px;max-width:80ch}
+.prerender h1{margin:0;font-family:var(--f-disp);font-weight:400;font-size:clamp(34px,5vw,52px);line-height:1.05;color:var(--gold)}
+.prerender h2{margin:10px 0 0;font-size:19px;color:var(--gold)}
+.prerender .lead{margin:0;font-size:18px;color:var(--ink)}
+.prerender ul{margin:0;padding-inline-start:20px;display:grid;gap:4px}
+.crumbs{font-size:14px;color:var(--dim)}
+.crumbs a{color:var(--link)}
+.pre-dl{margin:0;display:grid;gap:6px}
+.pre-dl div{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.pre-dl dt{color:var(--mute)}
+.pre-dl dd{margin:0;color:var(--ink)}
+.pre-list{columns:3 220px;column-gap:24px;list-style:none;padding:0!important}
+.pre-list.wide{columns:1}
+.pre-list li{break-inside:avoid;padding:2px 0}
+.pre-list a{color:var(--link)}
+/* «Copiar enlace» en la ficha y en la página del jefe */
+.btn.sm{min-height:34px;padding:5px 12px;font-size:15px}
+#dlgHead .share{margin:8px 0 0}
+.jback{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+/* Índices del pie */
+.fidx{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.fidx a{color:var(--link)}
+@media (max-width:560px){.pre-dl div{grid-template-columns:1fr;gap:2px}}

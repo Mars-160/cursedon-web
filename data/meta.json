@@ -2,7 +2,7 @@
  "_info": "Datos generales del aplicativo. site.url: dirección pública (grimorix.org, en Cloudflare Pages). site.repo: usuario/repositorio de GitHub que usa el panel. notice: aviso opcional arriba de Inicio. discord: inicio de sesión (apagado; ver docs/DISCORD.md).",
  "site": {
   "name": "Fragmentos del Grimorio",
-  "version": "1.7.1",
+  "version": "1.8.0",
   "dataDate": "2026-12-29",
   "creator": "Mars",
   "domain": "grimorix.org",
@@ -15,13 +15,13 @@
   "build": null
  },
  "notice": {
-  "enabled": true,
+  "enabled": false,
   "type": "info",
   "text": "Nos mudamos a grimorix.org"
  },
  "discord": {
-  "enabled": false,
-  "clientId": "",
+  "enabled": true,
+  "clientId": "1587568904220184630",
   "scopes": [
    "identify"
   ]

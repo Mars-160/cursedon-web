@@ -21,13 +21,16 @@
 | Farmeo y ruta | Ruta recomendada, ritmo por hora y la Procesión de las Tres Cenizas |
 | Calendario | Diarias, reinicios y eventos |
 
-Sin cuentas ni registro. Se puede instalar en el celular como app y sigue funcionando sin conexión.
+Cada objeto, jefe y bestia tiene su propia dirección para compartir, por ejemplo `grimorix.org/objetos/hacha-del-heraldo/` o `grimorix.org/jefes/nigromante/`, con índices en [/objetos/](https://grimorix.org/objetos/), [/jefes/](https://grimorix.org/jefes/) y [/bestiario/](https://grimorix.org/bestiario/).
+
+Sin cuentas obligatorias. Se puede instalar en el celular como app y sigue funcionando sin conexión.
 
 ## Cómo está hecha
 
 Una página estática: HTML, CSS, JavaScript sin librerías y los datos del juego en `data/*.json`. No hay servidor propio ni base de datos.
 
 - **Publicación:** Cloudflare Pages construye la página con `node tools/dist.mjs` en cada cambio de `main` y la sirve en grimorix.org. Si los datos tienen un error, no publica y queda la versión anterior.
+- **Direcciones propias:** al publicar, `tools/paginas.mjs` genera una página por objeto, jefe y bestia (título, descripción, vista previa y un resumen en HTML para buscadores) y el `sitemap.xml`. La app abre la ficha que corresponde.
 - **Datos:** se editan en el panel de admin (`/admin`, sin enlace en la página). Se abre solo con un token de GitHub de quien puede cambiar este repositorio, y publica todos los archivos cambiados en un solo commit.
 - **Cabeceras de seguridad** en `_headers` (política de contenido, sin marcos de otros sitios, sin indexar el panel).
 
@@ -52,7 +55,7 @@ css/  js/  data/                   estilos, código y datos del juego
 js/app/                            el código de cada sección; se une en js/app.js (node tools/build.mjs)
 assets/  img/  icons/              íconos, tipos (licencia OFL) e ilustraciones propias
 sw.js, manifest.webmanifest        app instalable y sin conexión
-tools/                             servidor local, revisión de datos, unión del código y armado de dist/
+tools/                             servidor local, revisión de datos, unión del código, páginas propias y armado de dist/
 docs/                              despliegue, datos, Discord y estructura del código
 ```
 

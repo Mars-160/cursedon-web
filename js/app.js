@@ -140,6 +140,18 @@ const pasTxt=r=>{const P=pasOf(r);return[P.name,P.fx,P.note,P.desc].join(' ')};
 const MISS=DATA.items.missions;
 const CATOPEN=DATA.forge.catalystUse;
 
+/* ---------- DIRECCIONES PROPIAS (1.8): /objetos/<slug>/, /jefes/<id>/ y /bestiario/<slug>/ ---------- */
+// tools/dist.mjs usa estas mismas cuentas al publicar (crea una página por cada una) y la página las usa en «Copiar enlace».
+const slugOf=s=>norm(String(s)).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const SITE_URL=String((DATA.meta.site&&DATA.meta.site.url)||'https://grimorix.org/').replace(/\/?$/,'/');
+// Bestias con página propia: las de la ruta y las de otras zonas, salvo las que ya tienen página de jefe.
+// Si dos se llaman igual, la dirección lleva también su zona (lobo-costa).
+const MOB_LIST=[...MOBS.map(m=>({k:m.k,n:m.n,zone:'Arboleda del Velo'})),...OTH.map(o=>({k:o.k,n:o.n,zone:o.zone||''}))].filter(x=>!MOBPAGE[x.k]);
+const MOB_SLUG=(()=>{const c={};MOB_LIST.forEach(x=>{const s=slugOf(x.n);c[s]=(c[s]||0)+1});const o={};MOB_LIST.forEach(x=>{const s=slugOf(x.n);o[x.k]=c[s]>1?slugOf(x.n+' '+(x.zone.split(':')[0]||x.k)):s});return o})();
+const urlItem=n=>SITE_URL+'objetos/'+slugOf(n)+'/';
+const urlBoss=id=>SITE_URL+'jefes/'+id+'/';
+const urlMob=k=>MOBPAGE[k]?urlBoss(MOBPAGE[k]):MOB_SLUG[k]?SITE_URL+'bestiario/'+MOB_SLUG[k]+'/':'';
+
 // ===== js/app/03-render.js =====
 // Cursedon · Ayudas de dibujo: íconos, fichas, barras y tablas.
 /* ---------- HELPERS DE RENDER ---------- */
@@ -682,14 +694,14 @@ $('#tools').innerHTML=TOOLS.map(([t,to,i,ac,ti,d])=>`<a class="tool" href="#${t}
 // ===== js/app/25-navegacion.js =====
 // Cursedon · Navegación por pestañas y capítulos del Grimorio.
 /* ---------- NAVEGACIÓN ---------- */
-let pend=null;const DOCT=document.title;
+let pend=null,DOCT=document.title;
 function go(tab,to){pend=to||null;if(location.hash==='#'+tab)show();else location.hash=tab}
 document.addEventListener('click',e=>{const t=e.target.closest('a[data-to]');if(!t)return;e.preventDefault();if($('#dlg').open)$('#dlg').close();go(t.getAttribute('href').slice(1),t.dataset.to)});
 const VIEWS=[...document.querySelectorAll('.view')].map(v=>v.id);
 const ALIAS={objetos:'objetos',mobs:'mobs',drops:'drops',pociones:'pociones',tier:'tier',mapa:'mapa',jefes:'mobs',rankings:'rankings',progresion:'rankings',mercado:'mercado'};let chapK=(()=>{const v=sget('chap');return['objetos','mobs','drops','pociones','tier','mapa','rankings','mercado'].includes(v)?v:'objetos'})();
 function setChap(c){chapK=c;sset('chap',c);document.querySelectorAll('#grimorio .chap').forEach(d=>d.hidden=d.dataset.chap!==c);document.querySelectorAll('.chapb').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.chap===c)))}
 document.querySelector('.chaps').addEventListener('click',e=>{const b=e.target.closest('[data-chap]');if(b)setChap(b.dataset.chap)});
-function show(){let h=location.hash.slice(1);if(h.includes('?')){const[hh,qs]=h.split('?'),c=new URLSearchParams(qs).get('b');h=hh;if(c&&typeof bLoad==='function')bLoad(c);history.replaceState(null,'','#'+hh)}if(ALIAS[h]){setChap(ALIAS[h]);history.replaceState(null,'','#grimorio');h='grimorio'}if(h.startsWith('jefe-')){h=typeof renderBoss==='function'&&renderBoss(h.slice(5))?'jefe':'grimorio'}else document.title=DOCT;const id=VIEWS.includes(h)?h:'resumen';const tabId={jefe:'grimorio',guia:'resumen'}[id]||id;document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==id);document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+tabId?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const cur=document.querySelector('.tabs a[aria-current]');cur?.scrollIntoView({block:'nearest',inline:'nearest'});let el=null;if(pend){el=document.getElementById(pend);pend=null;const ch=el?.closest('.chap');if(ch&&ch.hidden)setChap(ch.dataset.chap)}segs.forEach(fit);if(el)requestAnimationFrame(()=>el.scrollIntoView({block:'start'}));else if(h)scrollTo(0,0)}
+function show(force){let h=typeof force==='string'?force:location.hash.slice(1);if(h.includes('?')){const[hh,qs]=h.split('?'),c=new URLSearchParams(qs).get('b');h=hh;if(c&&typeof bLoad==='function')bLoad(c);history.replaceState(null,'','#'+hh)}if(ALIAS[h]){setChap(ALIAS[h]);history.replaceState(null,'','#grimorio');h='grimorio'}if(h.startsWith('jefe-')){h=typeof renderBoss==='function'&&renderBoss(h.slice(5))?'jefe':'grimorio'}else document.title=DOCT;const id=VIEWS.includes(h)?h:'resumen';const tabId={jefe:'grimorio',guia:'resumen'}[id]||id;document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==id);document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+tabId?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const cur=document.querySelector('.tabs a[aria-current]');cur?.scrollIntoView({block:'nearest',inline:'nearest'});let el=null;if(pend){el=document.getElementById(pend);pend=null;const ch=el?.closest('.chap');if(ch&&ch.hidden)setChap(ch.dataset.chap)}segs.forEach(fit);if(el)requestAnimationFrame(()=>el.scrollIntoView({block:'start'}));else if(h)scrollTo(0,0)}
 setChap(chapK);
 addEventListener('hashchange',show);
 
@@ -1237,10 +1249,48 @@ function renderFrag(){const a=$('#fragA'),b=$('#fragB');if(!a||!b)return;
  a.onclick=e=>{const x=e.target.closest('[data-fi],[data-fm]');if(!x)return;if(x.dataset.fi)openItem(x.dataset.fi);else openMob(x.dataset.fm)}}
 renderFrag();
 
+// ===== js/app/35-direcciones.js =====
+// Fragmentos del Grimorio · Direcciones propias (1.8): /objetos/<slug>/, /jefes/<id>/ y /bestiario/<slug>/.
+// tools/paginas.mjs genera esas páginas al publicar, cada una con <meta name="grimorio:abrir" content="tipo:clave">.
+// Aquí la app:
+//  - abre la ficha, el jefe o el índice de esa dirección al cargar (abrirPropia, la llama 99-arranque),
+//  - vuelve a la dirección de siempre (/#pestaña) en cuanto se navega a otra parte, sin recargar,
+//  - pone «Copiar enlace» en las fichas de objetos y bestias y en las páginas de jefes.
+/* ---------- DIRECCIONES PROPIAS ---------- */
+const ABRIR=(document.querySelector('meta[name="grimorio:abrir"]')||{}).content||'';
+const PROPIA=ABRIR?location.pathname:'';
+const SITE_T='Fragmentos del Grimorio, la guía no oficial de Cursedon';
+let propiaInicial=true;
+const enPropia=()=>!!PROPIA&&location.pathname===PROPIA;
+// Deja la dirección propia y pasa a la de siempre (/#grimorio, /#forja…) con el título general.
+function salirDePropia(hash){if(!enPropia())return;history.replaceState(null,'','/'+(hash||location.hash||'#grimorio'));DOCT=SITE_T;if(!/^#jefe-/.test(location.hash))document.title=SITE_T}
+function abrirPropia(){const pre=document.getElementById('prerender');if(pre)pre.remove();
+ if(!ABRIR){propiaInicial=false;return}
+ if(location.hash){propiaInicial=false;salirDePropia(location.hash);return}
+ const i=ABRIR.indexOf(':'),t=ABRIR.slice(0,i),v=ABRIR.slice(i+1);
+ if(t==='objeto'){setChap('objetos');show('grimorio');openItem(v)}
+ else if(t==='bestia'){setChap('mobs');show('grimorio');openMob(v)}
+ else if(t==='jefe')show('jefe-'+v);
+ else if(t==='indice'){setChap(v==='objetos'?'objetos':'mobs');if(v==='jefes')pend='gJefes';show('grimorio')}
+ propiaInicial=false}
+// Botón «Copiar enlace» (en la cabecera de la ficha o junto a «Volver al Bestiario»).
+const enlaceBtn=url=>`<button type="button" class="btn sm" data-copiar="${url}">Copiar enlace</button>`;
+function ponerEnlace(url){const h=$('#dlgHead');if(!url||!h||h.querySelector('[data-copiar]'))return;h.insertAdjacentHTML('beforeend',`<p class="share">${enlaceBtn(url)}</p>`)}
+{const o=openItem;openItem=function(key){if(!propiaInicial)salirDePropia();o(key);const it=ALL.find(x=>norm(x.n)===key);if(it)ponerEnlace(urlItem(it.n))}}
+{const o=openMob;openMob=function(k){if(!propiaInicial)salirDePropia();o(k);ponerEnlace(urlMob(k))}}
+{const o=renderBoss;renderBoss=function(id){const ok=o(id);if(ok){const p=$('#jefeBody .jback');if(p&&!p.querySelector('[data-copiar]'))p.insertAdjacentHTML('beforeend',' '+enlaceBtn(urlBoss(id)))}return ok}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copiar]');if(!b)return;const url=b.dataset.copiar,t=b.textContent;
+ const ok=()=>{b.textContent='Enlace copiado';setTimeout(()=>{b.textContent=t},1800)},manual=()=>window.prompt('Copia este enlace:',url);
+ try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(url).then(ok,manual);return}}catch(err){}manual()});
+// Desde una dirección propia, los enlaces «#pestaña» cambian de vista sin recargar (con <base href="/"> irían a /#pestaña recargando).
+document.addEventListener('click',e=>{if(!enPropia()||e.defaultPrevented)return;const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();salirDePropia(a.getAttribute('href'));show()});
+addEventListener('hashchange',()=>{if(enPropia()&&location.hash)salirDePropia(location.hash)});
+$('#dlg').addEventListener('close',()=>{if(enPropia()&&!location.hash)salirDePropia('#grimorio')});
+
 // ===== js/app/99-arranque.js =====
 // Cursedon · Arranque: dibuja todas las pestañas y abre la del enlace.
 $('#chN1').textContent=`${ALL.length-2} objetos: materiales, armas, armaduras, anillos y monturas`;$('#chN2').textContent=`${MOBS.length} mobs: vida a tu nivel, XP y reaparición`;$('#chN3').textContent='Qué suelta cada mob y cuántos kills hacen falta';$('#chN4').textContent='Las 8 recetas de Maika, quién las vende y cuánto curan';$('#chN5').textContent='Las armas que más pegan, las mejores armaduras y pasivas';$('#chN6').textContent='El mundo del juego con cofres, secretos, fogatas y jefes';$('#chN7').textContent='Cómo cuentan nivel, oro y kills, y cuánto te falta';$('#chN8').textContent='Cómo funciona el mercado y de dónde sale el oro';$('#chN2').textContent=`${MOBS.length} mobs y ${BOSSES.length} jefes con su página`;
-renderMobs();renderOthers();renderLuck();{const m=sget('min');if(paceK==='otro'&&m)$('#pMin').value=m}setPace(paceK);renderObj();setProfit();renderForge();renderBuild();renderClan();renderZonas();renderVal();renderXp();renderHoy();show();
+renderMobs();renderOthers();renderLuck();{const m=sget('min');if(paceK==='otro'&&m)$('#pMin').value=m}setPace(paceK);renderObj();setProfit();renderForge();renderBuild();renderClan();renderZonas();renderVal();renderXp();renderHoy();show();if(typeof abrirPropia==='function')abrirPropia();
 limit('pProd',8,'Ver todo lo que suelta');{const i=DAILY.findIndex(r=>r.d===gameDay());limit('cDaily',7,'Ver todos los días',Math.max(0,i))}
 setTable('torven',parseRec(REC[0][2]));goalSync(REC[0][0],REC[0][1]);
 setInterval(renderHoy,60000);

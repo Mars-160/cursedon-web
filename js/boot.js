@@ -32,6 +32,7 @@ const APP_SCRIPTS = [
   'js/app/32-forja-tengo.js',
   'js/app/33-mapa-cofres.js',
   'js/app/34-portada.js',
+  'js/app/35-direcciones.js',
   'js/app/99-arranque.js',
   'js/auth/discord.js'
 ];

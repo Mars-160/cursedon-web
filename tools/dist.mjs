@@ -2,6 +2,7 @@
 // 1. Revisa los datos (tools/validate-data.mjs): si hay un error, se detiene y Cloudflare deja la versión anterior.
 // 2. Une el código en js/app.js (tools/build.mjs).
 // 3. Copia a dist/ solo los archivos de la página. Quedan fuera docs/, tools/, README, CHANGELOG, .github/ y redirect/.
+// 4. Genera una página con dirección propia por objeto, jefe y bestia, sus índices y el sitemap.xml (tools/paginas.mjs).
 // En Cloudflare: comando de compilación «node tools/dist.mjs», carpeta de salida «dist».
 // --base /carpeta/ : si la página no vive en la raíz del dominio (la copia de GitHub Pages usa --base /cursedon-web/).
 import { execFileSync } from 'node:child_process';
@@ -9,6 +10,7 @@ import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promi
 import { existsSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { generarPaginas } from './paginas.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const OUT = join(ROOT, 'dist');
@@ -28,6 +30,10 @@ for (const d of DIRS) await cp(join(ROOT, d), join(OUT, d), { recursive: true, f
 // La página de error se sirve en cualquier dirección (por ejemplo /algo/que/no/existe): sus enlaces parten de la raíz.
 const nf = join(OUT, '404.html');
 await writeFile(nf, (await readFile(nf, 'utf8')).replaceAll('href="./"', `href="${BASE}"`).replaceAll('href="favicon.svg"', `href="${BASE}favicon.svg"`).replaceAll('url(assets/', `url(${BASE}assets/`));
+
+// Páginas propias (/objetos/…, /jefes/…, /bestiario/…): solo donde la página vive en la raíz del dominio.
+const pags = BASE === '/' ? await generarPaginas(ROOT, OUT) : null;
+if (pags) console.log(`✓ Páginas propias: ${pags.objetos} objetos, ${pags.jefes} jefes, ${pags.bestias} bestias y 3 índices (sitemap con ${pags.total} direcciones)`);
 
 let count = 0, bytes = 0;
 const walk = async dir => {

@@ -98,3 +98,15 @@ function pasOf(r){const t=ITXT[r.n]||{},p=r.p||'',hold=/^Mantener:\s*/.test(p),n
 const pasTxt=r=>{const P=pasOf(r);return[P.name,P.fx,P.note,P.desc].join(' ')};
 const MISS=DATA.items.missions;
 const CATOPEN=DATA.forge.catalystUse;
+
+/* ---------- DIRECCIONES PROPIAS (1.8): /objetos/<slug>/, /jefes/<id>/ y /bestiario/<slug>/ ---------- */
+// tools/dist.mjs usa estas mismas cuentas al publicar (crea una página por cada una) y la página las usa en «Copiar enlace».
+const slugOf=s=>norm(String(s)).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const SITE_URL=String((DATA.meta.site&&DATA.meta.site.url)||'https://grimorix.org/').replace(/\/?$/,'/');
+// Bestias con página propia: las de la ruta y las de otras zonas, salvo las que ya tienen página de jefe.
+// Si dos se llaman igual, la dirección lleva también su zona (lobo-costa).
+const MOB_LIST=[...MOBS.map(m=>({k:m.k,n:m.n,zone:'Arboleda del Velo'})),...OTH.map(o=>({k:o.k,n:o.n,zone:o.zone||''}))].filter(x=>!MOBPAGE[x.k]);
+const MOB_SLUG=(()=>{const c={};MOB_LIST.forEach(x=>{const s=slugOf(x.n);c[s]=(c[s]||0)+1});const o={};MOB_LIST.forEach(x=>{const s=slugOf(x.n);o[x.k]=c[s]>1?slugOf(x.n+' '+(x.zone.split(':')[0]||x.k)):s});return o})();
+const urlItem=n=>SITE_URL+'objetos/'+slugOf(n)+'/';
+const urlBoss=id=>SITE_URL+'jefes/'+id+'/';
+const urlMob=k=>MOBPAGE[k]?urlBoss(MOBPAGE[k]):MOB_SLUG[k]?SITE_URL+'bestiario/'+MOB_SLUG[k]+'/':'';
