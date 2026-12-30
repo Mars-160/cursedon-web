@@ -11,7 +11,9 @@ import { join } from 'node:path';
 import { corta } from './fichas.mjs';
 
 const ORO = 0xdcb35c;
-const color = h => { const n = parseInt(String(h || '').replace('#', ''), 16); return Number.isFinite(n) ? n : ORO; };
+// Color del borde: número entre 0 y 0xFFFFFF. Acepta '#d6a640' o un número ya hecho (antes un número se leía como
+// texto hexadecimal y salía fuera de rango: Discord rechazaba /grimorio, /parche y las tarjetas de portada e índices).
+const color = h => { const n = typeof h === 'number' ? h : parseInt(String(h || '').replace('#', ''), 16); return Number.isInteger(n) && n >= 0 && n <= 0xffffff ? n : ORO; };
 const md = s => String(s ?? '').replace(/([*_~`|\\])/g, '\\$1'); // texto tal cual dentro del markdown de Discord
 const texto = content => ({ type: 10, content });
 const sep = () => ({ type: 14, divider: true, spacing: 1 });
@@ -33,9 +35,16 @@ export const instalarUrl = META => { const id = META.discord && META.discord.cli
 
 // Cuenta componentes y caracteres de texto (para comprobar los límites de Discord).
 export function medir(c) {
-  let n = 0, txt = 0;
-  (function rec(x) { if (!x || typeof x !== 'object') return; if (Array.isArray(x)) return x.forEach(rec); if (typeof x.type === 'number') n++; if (x.type === 10) txt += x.content.length; rec(x.components); rec(x.accessory); })(c);
-  return { componentes: n, texto: txt };
+  let n = 0, txt = 0, malos = 0;
+  (function rec(x) {
+    if (!x || typeof x !== 'object') return; if (Array.isArray(x)) return x.forEach(rec);
+    if (typeof x.type === 'number') n++;
+    if (x.type === 10) txt += x.content.length;
+    if ('accent_color' in x && !(Number.isInteger(x.accent_color) && x.accent_color >= 0 && x.accent_color <= 0xffffff)) malos++;
+    if (x.type === 2 && (x.style !== 5 || !/^https:\/\//.test(x.url || '') || !x.label || x.label.length > 80)) malos++;
+    rec(x.components); rec(x.accessory);
+  })(c);
+  return { componentes: n, texto: txt, malos };
 }
 
 // ---------- Tarjeta al pegar un enlace (máx. 3.000 bytes) ----------
@@ -157,11 +166,14 @@ export async function escribirBot(out, F, ctx) {
   const problemas = [];
   for (const fi of todas) {
     const c = tarjetaBot(fi), med = medir(c);
-    if (med.componentes > 40 || med.texto > 4000) problemas.push(`${fi.tipo}/${fi.slug}: ${med.componentes} componentes, ${med.texto} caracteres`);
+    if (med.componentes > 40 || med.texto > 4000 || med.malos) problemas.push(`${fi.tipo}/${fi.slug}: ${med.componentes} componentes, ${med.texto} caracteres, ${med.malos} valores no válidos`);
     await writeFile(join(out, 'bot/f', fi.tipo, fi.slug + '.json'), JSON.stringify({ c }));
   }
-  await writeFile(join(out, 'bot/portada.json'), JSON.stringify({ c: tarjetaPortada(ctx) }));
-  await writeFile(join(out, 'bot/parche.json'), JSON.stringify({ c: tarjetaParche(F.PATCH, ctx) }));
+  for (const [nombre, c] of [['portada', tarjetaPortada(ctx)], ['parche', tarjetaParche(F.PATCH, ctx)]]) {
+    const med = medir(c);
+    if (med.componentes > 40 || med.texto > 4000 || med.malos) problemas.push(`${nombre}: ${med.componentes} componentes, ${med.texto} caracteres, ${med.malos} valores no válidos`);
+    await writeFile(join(out, `bot/${nombre}.json`), JSON.stringify({ c }));
+  }
   if (problemas.length) throw new Error('tools/discord-tarjetas.mjs: respuestas del bot fuera de los límites de Discord:\n' + problemas.join('\n'));
   return todas.length;
 }

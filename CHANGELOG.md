@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.9.1 · arreglo de las tarjetas de Discord (30-12-2026)
+
+`/grimorio` y `/parche` ya responden en Discord, y la portada y los índices de objetos, jefes y bestiario vuelven a mostrar su tarjeta al pegar el enlace.
+
+- **Color del borde:** esas tarjetas salían con un color fuera del rango que acepta Discord y la respuesta se rechazaba («no respondió a tiempo»). Las fichas de objetos, jefes y bestias no tenían el problema.
+- **Para mantenerla:** al publicar se revisan el color, los botones y los límites de todas las tarjetas (337); si alguna no vale, la publicación se detiene en vez de subir algo que Discord rechace.
+
 ## 1.9.0 · el Grimorio llega a Discord (30-12-2026)
 
 Ahora el Grimorio también vive en Discord. Al pegar un enlace de la guía sale una tarjeta con imagen propia, los números clave y botones. Con la app «Fragmentos del Grimorio» en tu cuenta puedes pedir `/objeto`, `/jefe` o `/bestia` en cualquier chat y elegir de una lista mientras escribes. Y la guía entera se puede abrir dentro de Discord para mirarla en grupo.

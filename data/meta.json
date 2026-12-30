@@ -2,7 +2,7 @@
  "_info": "Datos generales del aplicativo. site.url: dirección pública (grimorix.org, en Cloudflare Pages). site.repo: usuario/repositorio de GitHub que usa el panel. notice: aviso opcional arriba de Inicio. discord: app de Discord (clientId = ID de la aplicación, publicKey = clave pública para el bot, enabled = botón «Entrar con Discord», embeds = tarjetas al pegar enlaces); ver docs/DISCORD.md.",
  "site": {
   "name": "Fragmentos del Grimorio",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "dataDate": "2026-12-29",
   "creator": "Mars",
   "domain": "grimorix.org",

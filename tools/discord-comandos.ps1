@@ -6,7 +6,8 @@
 # Uso, en la carpeta del repositorio (GitHub Desktop -> Repository -> Show in Explorer):
 #   1. En la barra de direcciones del Explorador escribe  powershell  y pulsa Enter.
 #   2. Escribe:  powershell -ExecutionPolicy Bypass -File tools\discord-comandos.ps1
-#   3. Pega el token del bot cuando lo pida (no se ve al pegarlo) y pulsa Enter.
+#   3. Pega el token del bot cuando lo pida, con CLIC DERECHO (Ctrl + V no pega en esa ventana), y pulsa Enter.
+#      Nunca lo escribas o pegues como comando suelto: quedaría a la vista y en el historial de PowerShell.
 # El token solo queda en esta ventana mientras corre: no se guarda en ningún archivo ni se manda a otro sitio que Discord.
 
 $ErrorActionPreference = 'Stop'
@@ -25,9 +26,17 @@ $url = "$api/applications/$app/commands"
 
 Write-Host ''
 Write-Host "Fragmentos del Grimorio: registrar $($comandos.Count) comandos en la app $app" -ForegroundColor Yellow
-$seguro = Read-Host 'Pega el token del bot (no se ve al pegarlo) y pulsa Enter' -AsSecureString
-$token = ([System.Net.NetworkCredential]::new('', $seguro).Password).Trim()
-if (-not $token) { Write-Host 'No pegaste ningún token.' -ForegroundColor Red; exit 1 }
+Write-Host 'Pega el token con CLIC DERECHO (en esta ventana Ctrl + V no pega). No se ve al pegarlo: es normal.'
+$token = ''
+for ($intento = 1; $intento -le 3; $intento++) {
+  $seguro = Read-Host 'Token del bot, luego Enter' -AsSecureString
+  # Quitar espacios y caracteres invisibles (Ctrl + V mete uno en esta ventana).
+  $token = ([System.Net.NetworkCredential]::new('', $seguro).Password) -replace '[\x00-\x20\x7F]', ''
+  if ($token -match '^[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]{20,}$') { break }
+  Write-Host "Eso no parece un token del bot ($($token.Length) caracteres útiles). Cópialo otra vez en Developer Portal -> Bot y pégalo con clic derecho." -ForegroundColor Red
+  $token = ''
+}
+if (-not $token) { Write-Host 'No se registró nada. Vuelve a correr el script cuando tengas el token copiado.' -ForegroundColor Red; exit 1 }
 $cab = @{ Authorization = "Bot $token"; 'User-Agent' = 'FragmentosDelGrimorio (https://grimorix.org, 1.9)' }
 
 function Error-Discord($e, $que) {

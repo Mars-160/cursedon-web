@@ -12,7 +12,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { cargarFichas, corta } from './fichas.mjs';
-import { tarjetaEnlace, tarjetaPortada, tarjetaIndice, escribirBot, instalarUrl, bytes } from './discord-tarjetas.mjs';
+import { tarjetaEnlace, tarjetaPortada, tarjetaIndice, escribirBot, instalarUrl, bytes, medir } from './discord-tarjetas.mjs';
 
 const SUFIJO = ' | Fragmentos del Grimorio';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -63,6 +63,7 @@ export async function generarPaginas(root, out) {
     const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': nodos }).replace(/</g, '\\u003c');
     reps.push([/<script type="application\/ld\+json" id="ld">[\s\S]*?<\/script>/, `<script type="application/ld+json" id="ld">${ld}</script>`]);
     let cabeza = `<meta name="grimorio:abrir" content="${esc(abrir)}">`;
+    if (tarjeta && medir(tarjeta).malos) throw new Error(`tools/paginas.mjs: la tarjeta de Discord de ${url} tiene valores que Discord no acepta.`);
     if (embeds && tarjeta) { cabeza += `\n<script id="discord:component-embed" type="application/json">${jsonEnScript({ component: tarjeta })}</script>`; tarjetas++; }
     else if (embeds) sinTarjeta.push(url);
     reps.push(['</head>', `${cabeza}\n</head>`]);
@@ -139,7 +140,7 @@ export async function generarPaginas(root, out) {
   // ---------- Portada: su tarjeta de Discord (después de copiar index.html a las demás páginas) ----------
   if (embeds) {
     const t = tarjetaPortada(ctx);
-    if (bytes({ component: t }) > 2900) throw new Error('tools/paginas.mjs: la tarjeta de Discord de la portada pasa de 2.900 bytes.');
+    if (bytes({ component: t }) > 2900 || medir(t).malos) throw new Error('tools/paginas.mjs: la tarjeta de Discord de la portada pasa de 2.900 bytes o tiene valores que Discord no acepta.');
     const home = base.replace('</head>', () => `<script id="discord:component-embed" type="application/json">${jsonEnScript({ component: t })}</script>\n</head>`);
     await writeFile(join(out, 'index.html'), home);
     tarjetas++;

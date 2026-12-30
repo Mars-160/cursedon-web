@@ -9,3 +9,5 @@ desktop.ini
 .env.*
 .dev.vars
 .wrangler/
+# Los zips de actualización se abren y se copian, no se suben al repositorio.
+*.zip
