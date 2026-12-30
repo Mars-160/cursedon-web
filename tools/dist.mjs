@@ -14,7 +14,7 @@ import { generarPaginas } from './paginas.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const OUT = join(ROOT, 'dist');
-const FILES = ['index.html', '404.html', 'admin.html', 'favicon.svg', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'sw.js', '_headers', '_redirects'];
+const FILES = ['index.html', '404.html', 'admin.html', 'favicon.svg', 'favicon.ico', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'sw.js', '_headers', '_redirects'];
 const DIRS = ['assets', 'auth', 'css', 'data', 'icons', 'img', 'js'];
 const argBase = process.argv.indexOf('--base'), BASE = argBase > 0 ? ('/' + process.argv[argBase + 1] + '/').replace(/\/+/g, '/') : '/';
 const MAX_FILE = 25 * 1024 * 1024, MAX_COUNT = 20000; // límites del plan gratis de Cloudflare Pages
@@ -29,7 +29,7 @@ for (const d of DIRS) await cp(join(ROOT, d), join(OUT, d), { recursive: true, f
 
 // La página de error se sirve en cualquier dirección (por ejemplo /algo/que/no/existe): sus enlaces parten de la raíz.
 const nf = join(OUT, '404.html');
-await writeFile(nf, (await readFile(nf, 'utf8')).replaceAll('href="./"', `href="${BASE}"`).replaceAll('href="favicon.svg"', `href="${BASE}favicon.svg"`).replaceAll('url(assets/', `url(${BASE}assets/`));
+await writeFile(nf, (await readFile(nf, 'utf8')).replaceAll('href="./"', `href="${BASE}"`).replaceAll('href="favicon.svg"', `href="${BASE}favicon.svg"`).replaceAll('href="favicon.ico"', `href="${BASE}favicon.ico"`).replaceAll('url(assets/', `url(${BASE}assets/`));
 
 // Páginas propias (/objetos/…, /jefes/…, /bestiario/…): solo donde la página vive en la raíz del dominio.
 const pags = BASE === '/' ? await generarPaginas(ROOT, OUT) : null;

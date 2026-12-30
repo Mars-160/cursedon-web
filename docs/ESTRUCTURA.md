@@ -89,3 +89,8 @@ La página no usa `eval` ni scripts dentro del HTML: la política de contenido d
 | `img/og/jefes/*.jpg` | Imagen al compartir de cada jefe (1200 × 630) |
 
 Cada página propia es `index.html` con `<base href="/">`, su título, descripción, canónico, `og:*`, migas de pan en JSON-LD y un resumen en HTML (`#prerender`) que la app quita al arrancar. `show(vista)` en `25-navegacion.js` acepta una vista para dibujarla sin cambiar la dirección.
+
+## Datos estructurados (1.8.1)
+
+`index.html` lleva un `<script type="application/ld+json" id="ld">` con el sitio (`#sitio`), su autor (`#mars`), el videojuego Cursedon (`#cursedon`) y la portada. `tools/paginas.mjs` lo reemplaza en cada página propia por los mismos nodos más la página (`WebPage` o `CollectionPage` en los índices), su tema (`Thing`), las migas (`BreadcrumbList`) y, en los índices, la lista (`ItemList`). Es un bloque de datos, no un script: la política de contenido no lo bloquea. Para revisarlo: <https://search.google.com/test/rich-results> o <https://validator.schema.org/>.
+

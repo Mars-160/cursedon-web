@@ -1,5 +1,16 @@
 # Cambios
 
+## 1.8.2 · ícono para el buscador (29-12-2026)
+
+- **Ícono nuevo:** losa cuadrada morada con borde dorado, lomo de bronce y la luna del sello. Se lee en 16 px y sobre fondos claros u oscuros, como el círculo donde Google muestra el ícono junto al resultado.
+- **Archivos:** `favicon.svg` (misma dirección, dibujo nuevo), `favicon.ico` en la raíz (16, 32 y 48 px; lo piden Bing, DuckDuckGo y muchos navegadores sin mirar el HTML) e `icons/favicon-192.png` (múltiplo de 48, como recomienda Google). Enlazados en la portada, las páginas propias, el panel, la 404 y el retorno de Discord.
+- **Vista previa grande:** `<meta name="robots" content="max-image-preview:large">` deja que Google muestre la imagen de la página en grande cuando la use.
+
+## 1.8.1 · datos estructurados para Google (29-12-2026)
+
+- **Datos estructurados (JSON-LD, schema.org):** la portada le dice a Google que el sitio se llama «Fragmentos del Grimorio», que lo escribe Mars y que trata del videojuego **Cursedon** (RPG de acción y fantasía oscura, PC). Cada página propia repite esos datos y suma los suyos: la página, su tema (el objeto, el jefe o la bestia), la fecha de los datos y las migas de pan; los índices llevan la lista de sus enlaces. Ayuda a que Google entienda «Cursedon» como el juego y no como «cursed».
+- **Portada:** título «Cursedon: guía de objetos, jefes, forja y builds | Fragmentos del Grimorio» y descripción que empieza por el juego.
+
 ## 1.8.0 · una dirección propia para cada objeto, jefe y bestia (29-12-2026)
 
 - **Direcciones propias:** cada objeto tiene su página en `grimorix.org/objetos/<nombre>/` (126), cada jefe en `grimorix.org/jefes/<id>/` (13) y cada bestia en `grimorix.org/bestiario/<nombre>/` (26), más los índices `/objetos/`, `/jefes/` y `/bestiario/`. Al abrir una, la guía carga con esa ficha o ese jefe ya abierto.

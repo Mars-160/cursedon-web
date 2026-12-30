@@ -4,7 +4,8 @@
 //   - <base href="/"> para que la app cargue igual desde /objetos/<slug>/,
 //   - <meta name="grimorio:abrir"> para que la app abra la ficha al cargar (js/app/35-direcciones.js),
 //   - un resumen en HTML (#prerender) que leen los buscadores; la app lo quita al arrancar,
-//   - migas de pan en JSON-LD (no es un script que se ejecute: la política de contenido no lo bloquea).
+//   - datos estructurados en JSON-LD (no es un script que se ejecute: la política de contenido no lo bloquea):
+//     el sitio, Mars y el videojuego Cursedon (los mismos nodos de la portada), la página, su tema y las migas de pan.
 // También escribe /objetos/, /jefes/ y /bestiario/ (índices con todos los enlaces) y el sitemap.xml completo.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -23,6 +24,11 @@ export async function generarPaginas(root, out) {
   const META = JSON.parse(await readFile(join(root, 'data/meta.json'), 'utf8'));
   const fecha = (META.site && META.site.dataDate) || META.dataDate || new Date().toISOString().slice(0, 10);
   const base = await readFile(join(out, 'index.html'), 'utf8');
+  // Nodos comunes de los datos estructurados de la portada (sitio, autor, videojuego): las páginas los repiten con el mismo @id.
+  const ldMatch = base.match(/<script type="application\/ld\+json" id="ld">([\s\S]*?)<\/script>/);
+  if (!ldMatch) throw new Error('tools/paginas.mjs: index.html no tiene <script type="application/ld+json" id="ld">.');
+  const LD_COMUN = JSON.parse(ldMatch[1].replace(/<\\\//g, '</'))['@graph'].filter(n => n['@type'] !== 'WebPage');
+  const ID = k => SITE_URL + '#' + k;
   const rel = url => '/' + url.slice(SITE_URL.length); // https://grimorix.org/objetos/x/ → /objetos/x/
   const num = v => typeof v === 'number' ? f(v) : Array.isArray(v) ? `${f(v[0])}–${f(v[1])}` : String(v);
   const BOSS_BY_ID = Object.fromEntries(BOSSES.map(b => [b.id, b]));
@@ -40,7 +46,7 @@ export async function generarPaginas(root, out) {
   const itemLink = n => { const it = m.findItem(n); return it ? `<a href="${rel(urlItem(it.n))}">${esc(n)}</a>` : esc(n); };
 
   // Reemplaza en el HTML base; si un trozo no está, el armado falla (mejor que publicar páginas rotas).
-  function pagina({ url, titulo, desc, abrir, migas, cuerpo, imagen, imagenAlt }) {
+  function pagina({ url, titulo, desc, abrir, migas, cuerpo, imagen, imagenAlt, tema, lista }) {
     const reps = [
       ['<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">'],
       [/<title>[^<]*<\/title>/, `<title>${esc(titulo + SUFIJO)}</title>`],
@@ -53,8 +59,18 @@ export async function generarPaginas(root, out) {
     ];
     if (imagen) reps.push([/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${imagen}">`],
       [/<meta property="og:image:alt" content="[^"]*">/, `<meta property="og:image:alt" content="${esc(imagenAlt || titulo)}">`]);
-    const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: migas.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: u })) };
-    reps.push(['</head>', `<meta name="grimorio:abrir" content="${esc(abrir)}">\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n</head>`]);
+    const img = imagen || SITE_URL + 'img/og.jpg';
+    const nodos = [...LD_COMUN,
+      { '@type': lista ? 'CollectionPage' : 'WebPage', '@id': url + '#pagina', url, name: titulo + SUFIJO, description: desc, inLanguage: 'es',
+        isPartOf: { '@id': ID('sitio') }, about: tema ? [{ '@id': url + '#tema' }, { '@id': ID('cursedon') }] : { '@id': ID('cursedon') },
+        author: { '@id': ID('mars') }, dateModified: fecha, breadcrumb: { '@id': url + '#migas' },
+        primaryImageOfPage: { '@type': 'ImageObject', url: img }, ...(lista ? { mainEntity: { '@id': url + '#lista' } } : {}) },
+      { '@type': 'BreadcrumbList', '@id': url + '#migas', itemListElement: migas.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: u })) }];
+    if (tema) nodos.push({ '@type': 'Thing', '@id': url + '#tema', name: tema.name, description: tema.description, url, ...(imagen ? { image: imagen } : {}) });
+    if (lista) nodos.push({ '@type': 'ItemList', '@id': url + '#lista', numberOfItems: lista.length, itemListElement: lista.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, url: u })) });
+    const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': nodos }).replace(/</g, '\\u003c');
+    reps.push([/<script type="application\/ld\+json" id="ld">[\s\S]*?<\/script>/, `<script type="application/ld+json" id="ld">${ld}</script>`]);
+    reps.push(['</head>', `<meta name="grimorio:abrir" content="${esc(abrir)}">\n</head>`]);
     const crumbs = migas.map(([n, u], i) => i === migas.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="${rel(u)}">${esc(n)}</a>`).join(' <span aria-hidden="true">›</span> ');
     reps.push(['<main class="wrap">', `<main class="wrap">\n<section class="prerender card" id="prerender">\n<nav class="crumbs" aria-label="Estás en">${crumbs}</nav>\n${cuerpo}\n</section>`]);
     let html = base;
@@ -108,7 +124,7 @@ export async function generarPaginas(root, out) {
     if (sueltan.length) filas.push(['Lo sueltan', sueltan.map(([u, n]) => `<a href="${rel(u)}">${esc(n)}</a>`).join(', ')]);
     if (usa.length) filas.push(['Se usa en', esc(usa.join(' '))]);
     const cuerpo = `<h1>${esc(it.n)}</h1>\n<p class="lead">${esc(lead)}</p>\n${dl(filas)}${P.note ? `\n<p>${esc(P.note)}</p>` : ''}${P.desc ? `\n<blockquote class="lore">${esc(P.desc)}<cite>Texto del juego</cite></blockquote>` : ''}`;
-    await escribir(url, pagina({ url, titulo: `${it.n}: ${tipo} de Cursedon`, desc: corta(lead), abrir: 'objeto:' + k, migas: [INICIO, IDX.objetos, [it.n, url]], cuerpo }), '0.6');
+    await escribir(url, pagina({ url, titulo: `${it.n}: ${tipo} de Cursedon`, desc: corta(lead), abrir: 'objeto:' + k, migas: [INICIO, IDX.objetos, [it.n, url]], cuerpo, tema: { name: it.n, description: lead } }), '0.6');
   }
 
   // ---------- Jefes ----------
@@ -120,7 +136,7 @@ export async function generarPaginas(root, out) {
       ['Botín', (b.loot || []).map(([n, w]) => `${itemLink(n)} <span class="note">${esc(w)}</span>`).join('; ')]];
     const li = (t, a) => a && a.length ? `\n<h2>${t}</h2>\n<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
     const cuerpo = `<h1>${esc(b.n)}</h1>\n<p class="lead">${esc(b.lead)}</p>\n${dl(filas)}${li('Dónde y cuándo', b.how)}${li('Cómo pelea', b.mech)}${li('Consejos para vencerlo', b.tips)}`;
-    await escribir(url, pagina({ url, titulo: `${b.n}: jefe de Cursedon`, desc: corta(b.lead), abrir: 'jefe:' + b.id, migas: [INICIO, IDX.jefes, [b.n, url]], cuerpo, imagen: og, imagenAlt: `Ilustración de la guía: ${b.n}` }), '0.7');
+    await escribir(url, pagina({ url, titulo: `${b.n}: jefe de Cursedon`, desc: corta(b.lead), abrir: 'jefe:' + b.id, migas: [INICIO, IDX.jefes, [b.n, url]], cuerpo, imagen: og, imagenAlt: `Ilustración de la guía: ${b.n}`, tema: { name: b.n, description: b.lead } }), '0.7');
   }
 
   // ---------- Bestias ----------
@@ -138,7 +154,7 @@ export async function generarPaginas(root, out) {
     const filas = [['Zona', esc(x.zone)], ['Nivel', mob.m ? String(mob.m) : ''], ['Vida', mob.b ? f(mob.b) + (mob.m ? ' (base, sube con tu nivel)' : '') : ''],
       ['XP', mob.xp != null ? f(mob.xp) : ''], ['Oro', mob.o ? esc(num(mob.o)) : ''], ['Reaparece', mob.r ? esc(mob.r) : ''], ['Suelta', drops.join(', ')]];
     const cuerpo = `<h1>${esc(x.n)}</h1>\n<p class="lead">${esc(lead)}</p>\n${dl(filas)}${mob.note ? `\n<p>${esc(mob.note)}</p>` : ''}`;
-    await escribir(url, pagina({ url, titulo: `${x.n}: bestia de Cursedon`, desc: corta(lead), abrir: 'bestia:' + x.k, migas: [INICIO, IDX.bestiario, [x.n, url]], cuerpo }), '0.5');
+    await escribir(url, pagina({ url, titulo: `${x.n}: bestia de Cursedon`, desc: corta(lead), abrir: 'bestia:' + x.k, migas: [INICIO, IDX.bestiario, [x.n, url]], cuerpo, tema: { name: x.n, description: lead } }), '0.5');
   }
 
   // ---------- Índices ----------
@@ -146,13 +162,13 @@ export async function generarPaginas(root, out) {
   const PLURAL = { Material: 'Materiales', Arma: 'Armas', Armadura: 'Armaduras', Anillo: 'Anillos', Montura: 'Monturas', 'Poción': 'Pociones' };
   const idxObj = `<h1>Objetos de Cursedon</h1>\n<p class="lead">Las ${ALL.length} fichas del Grimorio: materiales, armas, armaduras, anillos, monturas y pociones, con sus números, de dónde salen y quién los suelta.</p>\n` +
     grupos.map(([t, a]) => `<h2>${PLURAL[t]}</h2>\n<ul class="pre-list">${a.map(it => `<li><a href="${rel(urlItem(it.n))}">${esc(it.n)}</a></li>`).join('')}</ul>`).join('\n');
-  await escribir(IDX.objetos[1], pagina({ url: IDX.objetos[1], titulo: 'Objetos de Cursedon', desc: corta(`Las ${ALL.length} fichas de objetos de Cursedon: armas, armaduras, anillos, materiales, monturas y pociones, con sus números, de dónde salen y quién los suelta.`), abrir: 'indice:objetos', migas: [INICIO, IDX.objetos], cuerpo: idxObj }), '0.8');
+  await escribir(IDX.objetos[1], pagina({ url: IDX.objetos[1], titulo: 'Objetos de Cursedon', desc: corta(`Las ${ALL.length} fichas de objetos de Cursedon: armas, armaduras, anillos, materiales, monturas y pociones, con sus números, de dónde salen y quién los suelta.`), abrir: 'indice:objetos', migas: [INICIO, IDX.objetos], cuerpo: idxObj, lista: ALL.map(it => [it.n, urlItem(it.n)]) }), '0.8');
   const idxJef = `<h1>Jefes de Cursedon</h1>\n<p class="lead">Los ${BOSSES.length} jefes del Grimorio: dónde salen, cómo pelean y qué sueltan.</p>\n<ul class="pre-list wide">${BOSSES.map(b => `<li><a href="${rel(urlBoss(b.id))}">${esc(b.n)}</a> <span class="note">${esc(b.lead)}</span></li>`).join('')}</ul>`;
-  await escribir(IDX.jefes[1], pagina({ url: IDX.jefes[1], titulo: 'Jefes de Cursedon', desc: corta(`Los ${BOSSES.length} jefes de Cursedon: dónde salen, cómo pelean, qué sueltan y consejos para vencerlos.`), abrir: 'indice:jefes', migas: [INICIO, IDX.jefes], cuerpo: idxJef }), '0.8');
+  await escribir(IDX.jefes[1], pagina({ url: IDX.jefes[1], titulo: 'Jefes de Cursedon', desc: corta(`Los ${BOSSES.length} jefes de Cursedon: dónde salen, cómo pelean, qué sueltan y consejos para vencerlos.`), abrir: 'indice:jefes', migas: [INICIO, IDX.jefes], cuerpo: idxJef, lista: BOSSES.map(b => [b.n, urlBoss(b.id)]) }), '0.8');
   const zonas = [...new Set(MOB_LIST.map(x => x.zone.replace(/:.*/, '')))];
   const idxBes = `<h1>Bestiario de Cursedon</h1>\n<p class="lead">Las ${MOB_LIST.length} bestias del Grimorio con su vida, XP, oro y botín. Los jefes tienen su propia página en <a href="/jefes/">Jefes</a>.</p>\n` +
     zonas.map(z => `<h2>${esc(z)}</h2>\n<ul class="pre-list">${MOB_LIST.filter(x => x.zone.replace(/:.*/, '') === z).map(x => `<li><a href="${rel(urlMob(x.k))}">${esc(x.n)}</a></li>`).join('')}</ul>`).join('\n');
-  await escribir(IDX.bestiario[1], pagina({ url: IDX.bestiario[1], titulo: 'Bestiario de Cursedon', desc: corta(`Las ${MOB_LIST.length} bestias de Cursedon con su vida, XP, oro, reaparición y botín, por zona.`), abrir: 'indice:bestiario', migas: [INICIO, IDX.bestiario], cuerpo: idxBes }), '0.8');
+  await escribir(IDX.bestiario[1], pagina({ url: IDX.bestiario[1], titulo: 'Bestiario de Cursedon', desc: corta(`Las ${MOB_LIST.length} bestias de Cursedon con su vida, XP, oro, reaparición y botín, por zona.`), abrir: 'indice:bestiario', migas: [INICIO, IDX.bestiario], cuerpo: idxBes, lista: MOB_LIST.map(x => [x.n, urlMob(x.k)]) }), '0.8');
 
   // ---------- sitemap.xml ----------
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u.loc}</loc><lastmod>${fecha}</lastmod><priority>${u.prio}</priority></url>`).join('\n')}\n</urlset>\n`;

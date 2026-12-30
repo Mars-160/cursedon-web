@@ -7,7 +7,7 @@
 /* ---------- DIRECCIONES PROPIAS ---------- */
 const ABRIR=(document.querySelector('meta[name="grimorio:abrir"]')||{}).content||'';
 const PROPIA=ABRIR?location.pathname:'';
-const SITE_T='Fragmentos del Grimorio, la guía no oficial de Cursedon';
+const SITE_T='Cursedon: guía de objetos, jefes, forja y builds | Fragmentos del Grimorio';
 let propiaInicial=true;
 const enPropia=()=>!!PROPIA&&location.pathname===PROPIA;
 // Deja la dirección propia y pasa a la de siempre (/#grimorio, /#forja…) con el título general.
