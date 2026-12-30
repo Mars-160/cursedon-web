@@ -11,8 +11,8 @@ Datos revisados el 29-12-2026 en la documentación de Cloudflare y GitHub (enlac
    - revisa los datos (`tools/validate-data.mjs`); si hay un error, se detiene y la página sigue con la versión anterior;
    - une el código en `js/app.js` (`tools/build.mjs`);
    - copia a `dist/` solo los archivos de la página (fuera quedan `docs/`, `tools/`, `README.md`, `CHANGELOG.md`, `.github/` y `redirect/`);
-   - genera una página por objeto, jefe y bestia, los índices `/objetos/`, `/jefes/` y `/bestiario/` y el `sitemap.xml` (`tools/paginas.mjs`). Como se generan en cada publicación, siempre coinciden con los datos.
-3. Cloudflare publica `dist/` en su red. Tarda uno o dos minutos.
+   - genera una página por objeto, jefe y bestia, los índices `/objetos/`, `/jefes/` y `/bestiario/` y el `sitemap.xml` (`tools/paginas.mjs`), con la tarjeta de Discord de cada página y las fichas del bot (`dist/bot/`). Como se generan en cada publicación, siempre coinciden con los datos.
+3. Cloudflare publica `dist/` en su red y, aparte, la carpeta `functions/` de la raíz del repositorio (el bot de Discord en `/api/discord`, con Pages Functions). Tarda uno o dos minutos.
 
 ## Configuración del proyecto en Cloudflare
 
@@ -30,14 +30,18 @@ Datos revisados el 29-12-2026 en la documentación de Cloudflare y GitHub (enlac
 | Dominios | `grimorix.org` en el proyecto; `www.grimorix.org` redirige con un Bulk Redirect |
 | Dominio registrado en | Spaceship (servidores de nombres cambiados a los dos de Cloudflare, DNSSEC apagado en Spaceship) |
 
-Plan gratis: 500 publicaciones al mes, una a la vez, hasta 20.000 archivos y 25 MiB por archivo. Con las páginas propias, `dist/` tiene unos 280 archivos y 20 MB (cada página propia es una copia de `index.html` con su resumen). El panel publica todo en un solo commit, así que cada publicación del panel gasta una sola publicación de Cloudflare.
+Plan gratis: 500 publicaciones al mes, una a la vez, hasta 20.000 archivos y 25 MiB por archivo. Desde la 1.9, `dist/` tiene unos 760 archivos y 32 MB (cada página propia es una copia de `index.html` con su resumen, más las imágenes de las tarjetas de Discord). Pages Functions (el bot) entra en el plan gratis de Workers: 100.000 peticiones al día. El panel publica todo en un solo commit, así que cada publicación del panel gasta una sola publicación de Cloudflare.
 
 ## Cabeceras (`_headers`)
 
 Cloudflare lee `_headers` de `dist/` y no lo sirve. Pone:
 
-- seguridad en todas las páginas: `Content-Security-Policy` (solo archivos propios, más `api.github.com` para el panel, Discord para el inicio de sesión y Web Analytics de Cloudflare), `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` y `Strict-Transport-Security`;
-- `X-Robots-Tag: noindex` en el panel, en `auth/` y en la dirección `*.pages.dev`.
+- seguridad en todas las páginas: `Content-Security-Policy` (solo archivos propios, más `api.github.com` para el panel, Discord para el inicio de sesión y Web Analytics de Cloudflare; `frame-ancestors` deja mostrarla en un marco solo a la propia página y a Discord, para la Actividad), `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` y `Strict-Transport-Security`;
+- el panel nunca dentro de un marco (`frame-ancestors 'none'`);
+- `X-Robots-Tag: noindex` en el panel, en `auth/`, en `bot/` y en la dirección `*.pages.dev`.
+- Las respuestas del bot (`/api/discord`) no pasan por `_headers`: las arma la función.
+
+Si Discord no puede guardar la «Interactions Endpoint URL», revisa que **Bot Fight Mode** (Cloudflare → Security → Bots) esté apagado: bloquea los mensajes de Discord.
 
 Si un día agregas algo que se carga de otro sitio (una imagen, un script), agrégalo a la política o el navegador lo bloquea. Pruébalo antes con `node tools/dist.mjs` y `node tools/serve.mjs --dist`, que aplica las mismas cabeceras.
 

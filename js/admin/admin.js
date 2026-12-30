@@ -73,7 +73,7 @@ function render() {
 // ---------- vistas ----------
 function vGeneral() {
   const F = 'meta';
-  return `<h2>General</h2><p class="lead">Versión de la página, cliente del juego, aviso de Inicio e inicio de sesión con Discord.</p>
+  return `<h2>General</h2><p class="lead">Versión de la página, cliente del juego, aviso de Inicio y la app de Discord.</p>
   <div class="card"><h3>La página</h3><div class="fgrid2">
     ${fld(F, 'site.version', 'Versión de la página', { ph: '1.0' })}${fld(F, 'site.dataDate', 'Datos al día', { t: 'date' })}${fld(F, 'site.creator', 'Creador')}</div></div>
   <div class="card"><h3>Cliente del juego</h3><div class="fgrid2">
@@ -83,9 +83,12 @@ function vGeneral() {
     ${fld(F, 'notice.enabled', 'Mostrar el aviso', { t: 'bool', wide: true })}
     ${fld(F, 'notice.type', 'Color', { opts: [['info', 'Azul (información)'], ['warn', 'Amarillo (atención)'], ['good', 'Verde (buena noticia)']] })}
     ${fld(F, 'notice.text', 'Texto', { t: 'area', wide: true, ph: 'Ej.: Salió un parche: estamos revisando los números.', help: 'Admite <b>negrita</b>. Cada jugador puede cerrarlo; vuelve a salir si cambias el texto.' })}</div></div>
-  <div class="card"><h3>Inicio de sesión con Discord <span class="pill dim">Preparado</span></h3><div class="fgrid2">
-    ${fld(F, 'discord.enabled', 'Mostrar «Entrar con Discord» en la cabecera', { t: 'bool', wide: true })}
-    ${fld(F, 'discord.clientId', 'Client ID de tu aplicación de Discord', { wide: true, help: 'Pasos en docs/DISCORD.md. Nadie necesita entrar para usar la página: por ahora solo muestra el nombre y el avatar.' })}</div></div>`;
+  <div class="card"><h3>Discord</h3><div class="fgrid2">
+    ${fld(F, 'discord.clientId', 'ID de la aplicación (Client ID)', { wide: true, help: 'Developer Portal → Información general → ID de la aplicación. Lo usan el inicio de sesión, el enlace «Añadir la app» y la Actividad.' })}
+    ${fld(F, 'discord.publicKey', 'Clave pública (Public Key)', { wide: true, help: 'Developer Portal → Información general → Clave pública. Con ella el bot comprueba que los mensajes vienen de Discord. Es pública: no es el token del bot.' })}
+    ${fld(F, 'discord.embeds', 'Tarjetas especiales al pegar enlaces de la página en Discord', { t: 'bool', wide: true, help: 'Si alguna vez un enlace sale sin vista previa en Discord, apágalo y vuelve la vista previa normal.' })}
+    ${fld(F, 'discord.enabled', 'Mostrar «Entrar con Discord» en la cabecera', { t: 'bool', wide: true, help: 'Nadie necesita entrar para usar la página: por ahora solo muestra el nombre y el avatar.' })}</div>
+    <p class="note">Pasos completos (bot, avisos y Actividad) en docs/DISCORD.md. El token del bot y la dirección del webhook nunca van aquí: van en los secretos de GitHub.</p></div>`;
 }
 
 function vParche() {

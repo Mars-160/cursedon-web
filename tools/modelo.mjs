@@ -26,6 +26,6 @@ export async function cargarModelo(root) {
   };
   vm.createContext(sandbox);
   const salida = `;({ ALL, M, MOBS, OTH, MDROP, MOBPAGE, MOB_LIST, MOB_SLUG, BOSSES, SITE_URL, slugOf, urlItem, urlBoss, urlMob,
-    pasOf, atxt, findItem, f, norm, RN, AF })`;
+    pasOf, atxt, findItem, f, norm, RN, AF, itemIcon, MOBI, MOBX, MAT })`;
   return vm.runInContext(`${util}\n${datos}\n${bosses}\n${salida}`, sandbox, { filename: 'modelo.js' });
 }

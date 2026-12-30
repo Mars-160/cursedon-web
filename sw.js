@@ -3,7 +3,7 @@
 // El código va en js/app.js (node tools/build.mjs); los archivos sueltos de js/app/ se piden solo con ?dev=1.
 // Los datos (data/*.json) siempre se piden primero a la red: los cambios del panel de admin se ven al volver a abrir.
 // En Cloudflare Pages /index.html redirige a / y /admin.html a /admin: por eso la portada se guarda como «./».
-const VERSION = 'grimorio-1.8.2';
+const VERSION = 'grimorio-1.9.0';
 const SHELL = [
  "./",
  "css/app.css",

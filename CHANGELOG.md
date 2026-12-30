@@ -1,5 +1,16 @@
 # Cambios
 
+## 1.9.0 · el Grimorio llega a Discord (30-12-2026)
+
+Ahora el Grimorio también vive en Discord. Al pegar un enlace de la guía sale una tarjeta con imagen propia, los números clave y botones. Con la app «Fragmentos del Grimorio» en tu cuenta puedes pedir `/objeto`, `/jefe` o `/bestia` en cualquier chat y elegir de una lista mientras escribes. Y la guía entera se puede abrir dentro de Discord para mirarla en grupo.
+
+- **Tarjetas al pegar enlaces:** cada página (portada, 126 objetos, 13 jefes, 26 bestias e índices) lleva su tarjeta de Discord con componentes, y cada objeto, bestia e índice su imagen de 1200 × 630 con su ícono, nombre y números. Interruptor en el panel por si algún día Discord no la muestra.
+- **Bot con comandos:** `/objeto`, `/jefe`, `/bestia` y `/buscar` con autocompletado sin tildes, más `/grimorio` y `/parche`; opción `privado` para que solo lo vea quien pregunta. Funciona en la cuenta de cada jugador y en los servidores que añadan la app. Corre gratis en el mismo proyecto de Cloudflare (Pages Functions, `/api/discord`) y responde con las mismas fichas que la página.
+- **Avisos automáticos:** cada versión nueva se publica sola en el canal de anuncios que elijas (webhook), cuando Cloudflare ya la sirve.
+- **El Grimorio como Actividad:** se abre dentro de Discord (canal de voz o chat). Los enlaces de la guía se abren sin recargar y los de otros sitios con el aviso de Discord.
+- **Página:** enlace «Añadir la app a tu cuenta o servidor» en el pie; el panel tiene la sección Discord con la clave pública y el interruptor de las tarjetas; `_headers` deja mostrar la página en un marco solo a Discord (el panel nunca).
+- **Para mantenerla:** `tools/fichas.mjs` es la fuente única de las páginas propias, las tarjetas y el bot (las 168 páginas quedan idénticas); las imágenes se dibujan con `tools/arte/`. Referencia en `docs/DISCORD.md`.
+
 ## 1.8.2 · ícono para el buscador (29-12-2026)
 
 - **Ícono nuevo:** losa cuadrada morada con borde dorado, lomo de bronce y la luna del sello. Se lee en 16 px y sobre fondos claros u oscuros, como el círculo donde Google muestra el ícono junto al resultado.

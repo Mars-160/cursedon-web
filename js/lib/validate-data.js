@@ -26,6 +26,8 @@
         if (meta.notice.enabled && !(meta.notice.text || '').trim()) warn('meta', 'El aviso está encendido pero no tiene texto: no se va a mostrar.');
       }
       if (isObj(meta.discord) && meta.discord.enabled && !(meta.discord.clientId || '').trim()) warn('meta', 'Discord está encendido sin clientId: el botón no se va a mostrar.');
+      if (isObj(meta.discord) && meta.discord.clientId && !/^\d{17,20}$/.test(String(meta.discord.clientId).trim())) need('meta', false, 'discord.clientId debe ser el ID de la aplicación: solo números (17 a 20).');
+      if (isObj(meta.discord) && meta.discord.publicKey && !/^[0-9a-f]{64}$/i.test(String(meta.discord.publicKey).trim())) need('meta', false, 'discord.publicKey debe ser la clave pública de Discord: 64 letras y números (0-9, a-f).');
     }
 
     const p = all.patch;

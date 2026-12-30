@@ -512,3 +512,6 @@ main{padding-block:22px 56px}
 .fidx{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
 .fidx a{color:var(--link)}
 @media (max-width:560px){.pre-dl div{grid-template-columns:1fr;gap:2px}}
+/* 1.9 · Discord: pie y Actividad (la página abierta dentro de Discord) */
+.fidx .note{color:var(--dim)}
+.en-discord .solo-web,.en-discord #hdAuth{display:none!important}

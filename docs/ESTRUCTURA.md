@@ -94,3 +94,17 @@ Cada página propia es `index.html` con `<base href="/">`, su título, descripci
 
 `index.html` lleva un `<script type="application/ld+json" id="ld">` con el sitio (`#sitio`), su autor (`#mars`), el videojuego Cursedon (`#cursedon`) y la portada. `tools/paginas.mjs` lo reemplaza en cada página propia por los mismos nodos más la página (`WebPage` o `CollectionPage` en los índices), su tema (`Thing`), las migas (`BreadcrumbList`) y, en los índices, la lista (`ItemList`). Es un bloque de datos, no un script: la política de contenido no lo bloquea. Para revisarlo: <https://search.google.com/test/rich-results> o <https://validator.schema.org/>.
 
+## Discord (1.9)
+
+| Archivo | Para qué |
+|---|---|
+| `tools/fichas.mjs` | Fichas de objetos, jefes y bestias en texto simple: una sola fuente para las páginas propias, las tarjetas de Discord, el bot y las imágenes |
+| `tools/discord-tarjetas.mjs` | Tarjetas con componentes de Discord: la del enlace (`<script id="discord:component-embed">`, ≤ 3.000 bytes) y las respuestas del bot (`dist/bot/`) |
+| `functions/api/discord.js` | El bot: Cloudflare Pages Functions en `/api/discord`, firma Ed25519, comandos y autocompletado |
+| `tools/discord-comandos.mjs` + `.github/workflows/discord-comandos.yml` | Registra los comandos con el token guardado en los secretos de GitHub |
+| `tools/discord-aviso.mjs` + `.github/workflows/discord-avisos.yml` | Publica cada versión nueva en el webhook del canal de anuncios |
+| `js/discord-actividad.js`, `js/lib/discord-sdk.js` | La página como Actividad de Discord (solo se cargan en `*.discordsays.com`) |
+| `tools/arte/lista.mjs`, `tools/arte/tarjetas.py` | Dibujan `img/og/objetos`, `img/og/bestiario`, `img/og/indices` (1200 × 630) e `img/ic/` (160 × 160). Se corren a mano |
+
+`irA(ruta)` en `35-direcciones.js` abre `/`, los índices y cada ficha sin recargar (la usa la Actividad). Referencia completa en `docs/DISCORD.md`.
+

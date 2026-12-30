@@ -1,24 +1,48 @@
-# Inicio de sesión con Discord (preparado, apagado)
+# Fragmentos del Grimorio en Discord (1.9)
 
-La página funciona sin cuentas. El inicio de sesión con Discord ya está programado para activarlo cuando haga falta. Hoy, al entrar, el jugador solo ve su nombre y su avatar en la cabecera; más adelante servirá para guardar builds en la nube, aportar precios del mercado o dar permisos de admin por cuenta de Discord.
+La app de Discord «Fragmentos del Grimorio» (ID `1587568904220184630`) hace cuatro cosas, todas desde el mismo proyecto de Cloudflare Pages que sirve grimorix.org y sin servidor encendido. La guía paso a paso para configurarla está en el doc «Guía: Fragmentos del Grimorio en Discord»; aquí va la referencia técnica.
 
-## Cómo funciona
+| Pieza | Archivos | Qué necesita |
+| --- | --- | --- |
+| Tarjetas al pegar enlaces | `tools/discord-tarjetas.mjs`, `tools/paginas.mjs`, `img/og/`, `img/ic/` | Nada: salen al publicar. Interruptor `discord.embeds` en `data/meta.json` |
+| Bot con comandos | `functions/api/discord.js`, `dist/bot/`, `tools/discord-comandos.mjs`, `.github/workflows/discord-comandos.yml` | Clave pública en `meta.json`, «Interactions Endpoint URL» en el portal, token del bot en el secreto `DISCORD_BOT_TOKEN` de GitHub |
+| Avisos automáticos | `tools/discord-aviso.mjs`, `.github/workflows/discord-avisos.yml` | Webhook del canal en el secreto `DISCORD_WEBHOOK_URL` de GitHub |
+| El Grimorio como Actividad | `js/discord-actividad.js`, `js/lib/discord-sdk.js`, `_headers` (frame-ancestors) | Actividades encendidas y URL Mapping `/` → `grimorix.org` en el portal |
 
-- Usa el flujo OAuth2 de Discord con `response_type=token` y el permiso `identify` (solo nombre, id y avatar; nada de correo ni servidores).
-- Discord vuelve a `auth/discord.html` con el token. Esa página comprueba el `state` (para evitar inicios de sesión falsos), pide `https://discord.com/api/users/@me` y guarda el nombre y el avatar en el navegador.
-- El token queda en `sessionStorage` (se borra al cerrar la pestaña) y no se envía a ningún servidor propio, porque no hay.
-- Código: `js/auth/discord.js` (botón y estado) y `auth/discord.html` (retorno).
+**Lo que nunca va en un archivo ni en un chat:** el token del bot, el Client Secret (no se usa) y la dirección del webhook. El ID de la aplicación y la clave pública son públicos.
 
-## Activarlo
+## Tarjetas al pegar enlaces
 
-1. Entra a <https://discord.com/developers/applications> → **New Application** (por ejemplo «Cursedon Datos»).
-2. En **OAuth2 → Redirects**, añade la dirección exacta de retorno de tu página publicada:
-   - La página: `https://grimorix.org/auth/discord.html` (Cloudflare la abre como `/auth/discord`; el inicio de sesión funciona igual)
-   - En local, para probar: `http://localhost:5173/auth/discord.html`
-3. Copia el **Client ID** (OAuth2 → Client information). El *Client Secret* **no** se usa ni se pone en ningún archivo.
-4. En el panel de admin → General → «Inicio de sesión con Discord»: pega el Client ID y marca «Mostrar Entrar con Discord». Publica `meta.json`.
+- Cada página (portada, 168 páginas propias) lleva `<script id="discord:component-embed" type="application/json">` con un contenedor de componentes (texto, imagen, botones de enlace). Discord la lee sin ejecutar nada; el navegador tampoco la ejecuta (es un bloque de datos, la CSP no la bloquea). Límite de Discord: 3.000 bytes; las nuestras pesan de 0,4 a 1 KB.
+- Si una tarjeta no valida, Discord vuelve a la vista previa normal (`og:title`, `og:description`, `og:image`, `twitter:card summary_large_image`). Para apagarlas todas: panel → General → Discord → «Tarjetas especiales al pegar enlaces» (`discord.embeds: false`) y publicar.
+- Imágenes 1200 × 630 propias por objeto, bestia e índice en `img/og/` y miniaturas 160 × 160 en `img/ic/`. No se generan al publicar: se dibujan con `node tools/arte/lista.mjs > /tmp/tarjetas.json` y `python3 tools/arte/tarjetas.py /tmp/tarjetas.json` (Pillow, fontTools y rsvg-convert) y se suben. Un objeto nuevo o renombrado sin imagen usa `img/og.jpg`.
+- Discord guarda la vista previa unos 30 minutos; para ver un cambio al momento, añade `?v=2` al enlace. Revisar: <https://discord.com/developers/embeds>.
 
-## Por probar al activarlo
+## Bot (interacciones por HTTP)
 
-- Que la consulta a `users/@me` funcione desde el navegador con tu dominio (Discord la permite desde páginas web en la mayoría de los casos; si no, hará falta un pequeño servidor, por ejemplo un Cloudflare Worker gratis).
-- Para guardar datos de cada jugador (builds en la nube, aportes) sí hará falta un backend: Cloudflare Workers + D1, o Supabase, ambos con plan gratis.
+- Cloudflare Pages ejecuta `functions/api/discord.js` en `https://grimorix.org/api/discord` (Pages Functions; la carpeta `functions/` va en la raíz del repositorio, no en `dist/`).
+- Comprueba la firma Ed25519 de cada mensaje con la **clave pública** (`meta.json` → `discord.publicKey`, o la variable `DISCORD_PUBLIC_KEY` de Cloudflare si se define). Sin firma válida responde 401; al PING de Discord responde PONG.
+- Comandos: `/objeto`, `/jefe`, `/bestia` y `/buscar` (con autocompletado), `/grimorio` y `/parche`; todos con la opción `privado`. Funcionan en la cuenta del jugador (`integration_types` 1) y en servidores que añadan la app (0), en canales, el mensaje directo con la app y otros mensajes directos (`contexts` 0, 1, 2).
+- Las respuestas son mensajes con componentes (`IS_COMPONENTS_V2`) que se generan al publicar en `dist/bot/` (`indice.json`, `f/<tipo>/<slug>.json`, `portada.json`, `parche.json`): el bot dice lo mismo que la página.
+- Registrar o cambiar los comandos: GitHub → Actions → «Registrar los comandos del bot de Discord» → Run workflow (también corre solo si cambia `tools/discord-comandos.mjs`). Conserva el comando de entrada de la Actividad si existe.
+- En servidores que apagan «Usar aplicaciones externas», las respuestas de quien tiene la app en su cuenta solo las ve esa persona.
+
+## Avisos automáticos
+
+- Al subir `data/meta.json` con una `site.version` nueva, el flujo «Avisar en Discord de cada versión nueva» espera a que grimorix.org sirva esa versión y publica una tarjeta con la entrada de `CHANGELOG.md`: el primer párrafo (para jugadores) y los puntos en negrita.
+- Escribe ese primer párrafo de cada versión pensando en los jugadores: es lo que se lee en Discord.
+- «Run workflow» vuelve a avisar la versión actual. Sin el secreto `DISCORD_WEBHOOK_URL` no hace nada.
+- El secreto puede tener varias direcciones, una por línea (por ejemplo el servidor de Fragmentos y el del clan): avisa en todas y nunca imprime las direcciones.
+
+## Actividad
+
+- Discord abre la Actividad en `https://1587568904220184630.discordsays.com`, que sirve grimorix.org por su proxy (URL Mapping `/` → `grimorix.org`).
+- `js/boot.js` carga `js/discord-actividad.js` solo en `*.discordsays.com`. El módulo saluda a Discord con el SDK (`js/lib/discord-sdk.js`, Embedded App SDK 2.5.0, MIT), guarda los datos de la sesión para las páginas siguientes, abre los enlaces de la guía dentro de la app (`irA` en `35-direcciones.js`) y los de otros sitios con el aviso de Discord. Dentro de la Actividad se ocultan «Entrar con Discord» y el enlace para añadir la app.
+- `_headers` deja mostrar la página en un marco solo a la propia página y a Discord (`frame-ancestors`); el panel nunca.
+- Mientras la app no esté verificada, la Actividad solo la ven el dueño, su equipo y los «testers» invitados, y en servidores de menos de 25 miembros. Verificar la app exige verificar la identidad del dueño (Stripe) y es obligatorio al pasar de 100 servidores.
+
+## Inicio de sesión con Discord
+
+- Flujo OAuth2 con `response_type=token` y el permiso `identify` (nombre, id y avatar). Vuelve a `auth/discord.html`, que comprueba el `state`, pide `users/@me` y guarda nombre y avatar en el navegador. El token queda en `sessionStorage`.
+- En el portal, **OAuth2 → Redirects** debe tener `https://grimorix.org/auth/discord.html` (y `http://localhost:5173/auth/discord.html` para probar en local).
+- Se enciende en el panel → General → Discord → «Mostrar Entrar con Discord».

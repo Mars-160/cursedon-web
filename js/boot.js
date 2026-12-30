@@ -41,6 +41,10 @@ const preview = params.has('preview');
 // js/app.js es la unión de APP_SCRIPTS (node tools/build.mjs); con ?dev=1 se cargan los archivos sueltos.
 const BUNDLE = params.has('dev') ? null : 'js/app.js';
 const boot = document.getElementById('boot');
+// Dentro de Discord (Actividad, en <id>.discordsays.com): saludo con Discord y enlaces externos (js/discord-actividad.js).
+if (/\.discordsays\.com$/.test(location.hostname)) {
+  const m = document.createElement('script'); m.type = 'module'; m.src = 'js/discord-actividad.js'; document.head.appendChild(m);
+}
 
 function fail(err) {
   console.error(err);

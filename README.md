@@ -25,6 +25,8 @@ Cada objeto, jefe y bestia tiene su propia dirección para compartir, por ejempl
 
 Sin cuentas obligatorias. Se puede instalar en el celular como app y sigue funcionando sin conexión.
 
+**En Discord:** al pegar un enlace de la guía sale una tarjeta con imagen y botones; la app «Fragmentos del Grimorio» responde `/objeto`, `/jefe`, `/bestia`, `/buscar`, `/grimorio` y `/parche` en cualquier chat si la añades a tu cuenta, y la guía entera se abre como Actividad. [Añadir la app](https://discord.com/oauth2/authorize?client_id=1587568904220184630).
+
 ## Cómo está hecha
 
 Una página estática: HTML, CSS, JavaScript sin librerías y los datos del juego en `data/*.json`. No hay servidor propio ni base de datos.
@@ -32,7 +34,8 @@ Una página estática: HTML, CSS, JavaScript sin librerías y los datos del jueg
 - **Publicación:** Cloudflare Pages construye la página con `node tools/dist.mjs` en cada cambio de `main` y la sirve en grimorix.org. Si los datos tienen un error, no publica y queda la versión anterior.
 - **Direcciones propias:** al publicar, `tools/paginas.mjs` genera una página por objeto, jefe y bestia (título, descripción, vista previa y un resumen en HTML para buscadores) y el `sitemap.xml`. La app abre la ficha que corresponde.
 - **Datos:** se editan en el panel de admin (`/admin`, sin enlace en la página). Se abre solo con un token de GitHub de quien puede cambiar este repositorio, y publica todos los archivos cambiados en un solo commit.
-- **Cabeceras de seguridad** en `_headers` (política de contenido, sin marcos de otros sitios, sin indexar el panel).
+- **Discord:** el bot corre en el mismo proyecto de Cloudflare (`functions/api/discord.js`, Pages Functions) y responde con fichas generadas al publicar; los avisos de versión nueva y el registro de comandos los hacen flujos de GitHub Actions con secretos del repositorio. Detalle en `docs/DISCORD.md`.
+- **Cabeceras de seguridad** en `_headers` (política de contenido, marcos solo de la propia página y de Discord, sin indexar el panel).
 
 ## Probarla en tu computador
 

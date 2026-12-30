@@ -5,7 +5,8 @@
 const CurDiscord = (() => {
   const cfg = (window.DATA && DATA.meta && DATA.meta.discord) || {};
   const KEY_USER = 'cur:discord:user', KEY_TOKEN = 'cur:discord:token', KEY_STATE = 'cur:discord:state';
-  const enabled = () => !!(cfg.enabled && cfg.clientId);
+  const enActividad = /\.discordsays\.com$/.test(location.hostname); // dentro de Discord ya se sabe quién es
+  const enabled = () => !!(cfg.enabled && cfg.clientId) && !enActividad;
   const base = () => location.href.split('#')[0].split('?')[0].replace(/[^/]*$/, '');
   const redirectUri = () => base() + 'auth/discord.html';
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -39,5 +40,8 @@ const CurDiscord = (() => {
     if (bout) bout.addEventListener('click', logout);
   }
   render();
+  // Enlace del pie «Añadir la app a Discord» (cuenta o servidor), con el Client ID de data/meta.json.
+  const add = document.getElementById('dcApp');
+  if (add && cfg.clientId) add.href = 'https://discord.com/oauth2/authorize?client_id=' + encodeURIComponent(cfg.clientId);
   return { enabled, login, logout, user, redirectUri };
 })();

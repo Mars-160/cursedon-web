@@ -1,28 +1,32 @@
 // Fragmentos del Grimorio · Una página con dirección propia por objeto, jefe y bestia (desde la 1.8).
 // La llama tools/dist.mjs al publicar. Cada página es la misma app (index.html) con:
-//   - su título, descripción, enlace canónico y vista previa para Discord (og:*),
+//   - su título, descripción, enlace canónico y vista previa (og:*), con imagen propia si existe en img/og/,
 //   - <base href="/"> para que la app cargue igual desde /objetos/<slug>/,
 //   - <meta name="grimorio:abrir"> para que la app abra la ficha al cargar (js/app/35-direcciones.js),
 //   - un resumen en HTML (#prerender) que leen los buscadores; la app lo quita al arrancar,
-//   - datos estructurados en JSON-LD (no es un script que se ejecute: la política de contenido no lo bloquea):
-//     el sitio, Mars y el videojuego Cursedon (los mismos nodos de la portada), la página, su tema y las migas de pan.
-// También escribe /objetos/, /jefes/ y /bestiario/ (índices con todos los enlaces) y el sitemap.xml completo.
+//   - datos estructurados en JSON-LD (no es un script que se ejecute: la política de contenido no lo bloquea),
+//   - desde la 1.9, la tarjeta de Discord al pegar el enlace (<script id="discord:component-embed">, también datos).
+// También escribe /objetos/, /jefes/ y /bestiario/ (índices), el sitemap.xml y los archivos del bot (bot/).
+// Los textos salen de tools/fichas.mjs; las tarjetas de Discord, de tools/discord-tarjetas.mjs.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { cargarModelo } from './modelo.mjs';
+import { cargarFichas, corta } from './fichas.mjs';
+import { tarjetaEnlace, tarjetaPortada, tarjetaIndice, escribirBot, instalarUrl, bytes } from './discord-tarjetas.mjs';
 
 const SUFIJO = ' | Fragmentos del Grimorio';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const corta = (s, n = 158) => { s = String(s).replace(/\s+/g, ' ').trim(); if (s.length <= n) return s; const c = s.slice(0, n - 1); return c.slice(0, c.lastIndexOf(' ')).replace(/[,;:.]$/, '') + '…'; };
-const punto = s => { s = String(s || '').trim(); return !s ? '' : /[.!?…»]$/.test(s) ? s : s + '.'; };
+// JSON dentro de <script>: nada de «</» que cierre la etiqueta antes de tiempo.
+const jsonEnScript = o => JSON.stringify(o).replace(/<\//g, '<\\/');
 
 export async function generarPaginas(root, out) {
-  const m = await cargarModelo(root);
-  const { ALL, M, OTH, MDROP, MOBPAGE, MOB_LIST, BOSSES, SITE_URL, urlItem, urlBoss, urlMob, pasOf, atxt, f, norm, RN, AF } = m;
-  const DATA_ITEMS = JSON.parse(await readFile(join(root, 'data/items.json'), 'utf8'));
-  const META = JSON.parse(await readFile(join(root, 'data/meta.json'), 'utf8'));
-  const fecha = (META.site && META.site.dataDate) || META.dataDate || new Date().toISOString().slice(0, 10);
+  const F = await cargarFichas(root);
+  const { META, SITE_URL, fecha, m } = F;
+  const embeds = !(META.discord && META.discord.embeds === false); // interruptor en el panel: Discord → Tarjetas al pegar enlaces
+  const instalar = instalarUrl(META);
+  const cuentas = { objetos: F.objetos.length, jefes: F.jefes.length, bestias: F.bestias.length };
+  const imgIdx = n => existsSync(join(root, `img/og/indices/${n}.jpg`)) ? `${SITE_URL}img/og/indices/${n}.jpg` : '';
+  const ctx = { SITE_URL, META, cuentas, instalar };
   const base = await readFile(join(out, 'index.html'), 'utf8');
   // Nodos comunes de los datos estructurados de la portada (sitio, autor, videojuego): las páginas los repiten con el mismo @id.
   const ldMatch = base.match(/<script type="application\/ld\+json" id="ld">([\s\S]*?)<\/script>/);
@@ -30,23 +34,11 @@ export async function generarPaginas(root, out) {
   const LD_COMUN = JSON.parse(ldMatch[1].replace(/<\\\//g, '</'))['@graph'].filter(n => n['@type'] !== 'WebPage');
   const ID = k => SITE_URL + '#' + k;
   const rel = url => '/' + url.slice(SITE_URL.length); // https://grimorix.org/objetos/x/ → /objetos/x/
-  const num = v => typeof v === 'number' ? f(v) : Array.isArray(v) ? `${f(v[0])}–${f(v[1])}` : String(v);
-  const BOSS_BY_ID = Object.fromEntries(BOSSES.map(b => [b.id, b]));
   const urls = [{ loc: SITE_URL, prio: '1.0' }];
-
-  // Quién suelta cada objeto (bestias y jefes), para enlazar las páginas entre sí.
-  const SUELTAN = {};
-  for (const [k, rows] of Object.entries(MDROP)) for (const [item] of rows) {
-    const key = norm(item.replace(/\s*\(.*\)$/, ''));
-    const url = urlMob(k);
-    if (!url) continue;
-    const nombre = MOBPAGE[k] ? (BOSS_BY_ID[MOBPAGE[k]] || {}).n || k : (MOB_LIST.find(x => x.k === k) || {}).n || k;
-    (SUELTAN[key] = SUELTAN[key] || new Map()).set(url, nombre);
-  }
-  const itemLink = n => { const it = m.findItem(n); return it ? `<a href="${rel(urlItem(it.n))}">${esc(n)}</a>` : esc(n); };
+  let tarjetas = 0, sinTarjeta = [];
 
   // Reemplaza en el HTML base; si un trozo no está, el armado falla (mejor que publicar páginas rotas).
-  function pagina({ url, titulo, desc, abrir, migas, cuerpo, imagen, imagenAlt, tema, lista }) {
+  function pagina({ url, titulo, desc, abrir, migas, cuerpo, imagen, imagenAlt, tema, lista, tarjeta }) {
     const reps = [
       ['<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">'],
       [/<title>[^<]*<\/title>/, `<title>${esc(titulo + SUFIJO)}</title>`],
@@ -70,7 +62,10 @@ export async function generarPaginas(root, out) {
     if (lista) nodos.push({ '@type': 'ItemList', '@id': url + '#lista', numberOfItems: lista.length, itemListElement: lista.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, url: u })) });
     const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': nodos }).replace(/</g, '\\u003c');
     reps.push([/<script type="application\/ld\+json" id="ld">[\s\S]*?<\/script>/, `<script type="application/ld+json" id="ld">${ld}</script>`]);
-    reps.push(['</head>', `<meta name="grimorio:abrir" content="${esc(abrir)}">\n</head>`]);
+    let cabeza = `<meta name="grimorio:abrir" content="${esc(abrir)}">`;
+    if (embeds && tarjeta) { cabeza += `\n<script id="discord:component-embed" type="application/json">${jsonEnScript({ component: tarjeta })}</script>`; tarjetas++; }
+    else if (embeds) sinTarjeta.push(url);
+    reps.push(['</head>', `${cabeza}\n</head>`]);
     const crumbs = migas.map(([n, u], i) => i === migas.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="${rel(u)}">${esc(n)}</a>`).join(' <span aria-hidden="true">›</span> ');
     reps.push(['<main class="wrap">', `<main class="wrap">\n<section class="prerender card" id="prerender">\n<nav class="crumbs" aria-label="Estás en">${crumbs}</nav>\n${cuerpo}\n</section>`]);
     let html = base;
@@ -87,7 +82,13 @@ export async function generarPaginas(root, out) {
     await writeFile(join(dir, 'index.html'), html);
     urls.push({ loc: url, prio });
   }
-  const dl = filas => `<dl class="pre-dl">${filas.filter(([, v]) => v !== '' && v != null).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+  // Filas de la ficha (tools/fichas.mjs) como HTML.
+  const enlace = ([n, u]) => u ? `<a href="${rel(u)}">${esc(n)}</a>` : esc(n);
+  const valor = x => x.pasiva ? `${x.pasiva.name ? `<b>${esc(x.pasiva.name)}</b>` : ''}${x.pasiva.name && x.pasiva.fx ? '. ' : ''}${esc(x.pasiva.fx)}`
+    : x.enlaces ? x.enlaces.map(enlace).join(', ')
+    : x.botin ? x.botin.map(([n, u, w]) => `${enlace([n, u])} <span class="note">${esc(w)}</span>`).join('; ')
+    : esc(x.v);
+  const dl = filas => `<dl class="pre-dl">${filas.map(x => [x.k, valor(x)]).filter(([, v]) => v !== '' && v != null).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   const INICIO = ['Inicio', SITE_URL];
   const IDX = {
     objetos: ['Objetos', SITE_URL + 'objetos/'],
@@ -96,82 +97,59 @@ export async function generarPaginas(root, out) {
   };
 
   // ---------- Objetos ----------
-  const TIPO = { Material: 'material', Arma: 'arma', Armadura: 'armadura', Anillo: 'anillo', Montura: 'montura', 'Poción': 'poción' };
-  for (const it of ALL) {
-    const r = it.r, url = urlItem(it.n), k = norm(it.n), P = pasOf(r);
-    const tipo = TIPO[it.t] || it.t.toLowerCase();
-    const sueltan = [...(SUELTAN[k] || new Map()).entries()];
-    const usa = [DATA_ITEMS.upgradeUse && DATA_ITEMS.upgradeUse[k], DATA_ITEMS.missions && DATA_ITEMS.missions[k]].filter(Boolean);
-    const rango = DATA_ITEMS.range && DATA_ITEMS.range[it.n];
-    const filas = [['Tipo', esc(it.t + (it.t === 'Material' && r.r ? ' ' + RN[r.r].toLowerCase() : ''))]];
-    let lead = `${it.n}: ${tipo}${it.t === 'Material' && r.r ? ' ' + RN[r.r].toLowerCase() : ''} de Cursedon.`;
-    if (it.t === 'Arma') {
-      lead += ` ${f(r.d)} de daño, un golpe cada ${f(r.cd, 1)} s${rango ? `, alcance ${f(rango, 1)} m` : ''}.`;
-      filas.push(['Daño', f(r.d)], ['Un golpe cada', f(r.cd, 1) + ' s'], ['Alcance', rango ? f(rango, 1) + ' m' : '']);
-      if (r.a && Object.keys(r.a).length) filas.push(['Atributos', esc(atxt(r.a))]);
-    } else if (it.t === 'Armadura' || it.t === 'Anillo') {
-      if (r.a && Object.keys(r.a).length) { lead += ` ${atxt(r.a)}.`; filas.push(['Atributos', esc(atxt(r.a))]); }
-    } else if (it.t === 'Material' && r.a && Object.keys(r.a).length) {
-      const af = Object.entries(r.a).map(([a, v]) => `${AF[a] || a} ${v}`).join(', ');
-      lead += ` Afinidades de forja: ${af}.`;
-      filas.push(['Afinidades de forja', esc(af)]);
-    }
-    if (P.name || P.fx) {
-      lead += ` ${P.lab || 'Pasiva'}${P.name ? ` «${P.name}»` : ''}${P.fx ? `: ${punto(P.fx)}` : '.'}`;
-      filas.push([P.lab || 'Pasiva', `${P.name ? `<b>${esc(P.name)}</b>` : ''}${P.name && P.fx ? '. ' : ''}${esc(P.fx)}`]);
-    }
-    if (r.src) { lead += ` Se consigue: ${punto(r.src)}`; filas.push(['Se consigue', esc(r.src)]); }
-    if (sueltan.length) filas.push(['Lo sueltan', sueltan.map(([u, n]) => `<a href="${rel(u)}">${esc(n)}</a>`).join(', ')]);
-    if (usa.length) filas.push(['Se usa en', esc(usa.join(' '))]);
-    const cuerpo = `<h1>${esc(it.n)}</h1>\n<p class="lead">${esc(lead)}</p>\n${dl(filas)}${P.note ? `\n<p>${esc(P.note)}</p>` : ''}${P.desc ? `\n<blockquote class="lore">${esc(P.desc)}<cite>Texto del juego</cite></blockquote>` : ''}`;
-    await escribir(url, pagina({ url, titulo: `${it.n}: ${tipo} de Cursedon`, desc: corta(lead), abrir: 'objeto:' + k, migas: [INICIO, IDX.objetos, [it.n, url]], cuerpo, tema: { name: it.n, description: lead } }), '0.6');
+  for (const fi of F.objetos) {
+    const cuerpo = `<h1>${esc(fi.n)}</h1>\n<p class="lead">${esc(fi.lead)}</p>\n${dl(fi.filas)}${fi.nota ? `\n<p>${esc(fi.nota)}</p>` : ''}${fi.lore ? `\n<blockquote class="lore">${esc(fi.lore)}<cite>Texto del juego</cite></blockquote>` : ''}`;
+    const tipo = fi.etiqueta.replace(/ de Cursedon$/, '').toLowerCase();
+    await escribir(fi.url, pagina({ url: fi.url, titulo: `${fi.n}: ${tipo.replace(/^(material) .*/, '$1')} de Cursedon`, desc: corta(fi.lead), abrir: 'objeto:' + fi.clave,
+      migas: [INICIO, IDX.objetos, [fi.n, fi.url]], cuerpo, imagen: fi.og, imagenAlt: `${fi.n}, ${tipo} de Cursedon`, tema: { name: fi.n, description: fi.lead }, tarjeta: tarjetaEnlace(fi) }), '0.6');
   }
 
   // ---------- Jefes ----------
-  for (const b of BOSSES) {
-    const url = urlBoss(b.id), s = b.st || {};
-    const og = existsSync(join(root, 'img/og/jefes', b.id + '.jpg')) ? `${SITE_URL}img/og/jefes/${b.id}.jpg` : '';
-    const filas = [['Zona', esc(b.zone)], ['Nivel', s.lvl != null ? esc(num(s.lvl)) : ''], ['Vida', s.hp != null ? esc(num(s.hp)) : ''],
-      ['XP', s.xp != null ? esc(num(s.xp)) : ''], ['Oro', s.o != null ? esc(num(s.o) + (s.ou ? ' ' + s.ou : '')) : ''], ['Reaparece', s.r ? esc(s.r) : ''],
-      ['Botín', (b.loot || []).map(([n, w]) => `${itemLink(n)} <span class="note">${esc(w)}</span>`).join('; ')]];
+  for (const fi of F.jefes) {
     const li = (t, a) => a && a.length ? `\n<h2>${t}</h2>\n<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
-    const cuerpo = `<h1>${esc(b.n)}</h1>\n<p class="lead">${esc(b.lead)}</p>\n${dl(filas)}${li('Dónde y cuándo', b.how)}${li('Cómo pelea', b.mech)}${li('Consejos para vencerlo', b.tips)}`;
-    await escribir(url, pagina({ url, titulo: `${b.n}: jefe de Cursedon`, desc: corta(b.lead), abrir: 'jefe:' + b.id, migas: [INICIO, IDX.jefes, [b.n, url]], cuerpo, imagen: og, imagenAlt: `Ilustración de la guía: ${b.n}`, tema: { name: b.n, description: b.lead } }), '0.7');
+    const cuerpo = `<h1>${esc(fi.n)}</h1>\n<p class="lead">${esc(fi.lead)}</p>\n${dl(fi.filas)}${li('Dónde y cuándo', fi.how)}${li('Cómo pelea', fi.mech)}${li('Consejos para vencerlo', fi.tips)}`;
+    await escribir(fi.url, pagina({ url: fi.url, titulo: `${fi.n}: jefe de Cursedon`, desc: corta(fi.lead), abrir: 'jefe:' + fi.slug, migas: [INICIO, IDX.jefes, [fi.n, fi.url]], cuerpo,
+      imagen: fi.og, imagenAlt: `Ilustración de la guía: ${fi.n}`, tema: { name: fi.n, description: fi.lead }, tarjeta: tarjetaEnlace(fi) }), '0.7');
   }
 
   // ---------- Bestias ----------
-  for (const x of MOB_LIST) {
-    const url = urlMob(x.k), mob = M[x.k] || OTH.find(o => o.k === x.k);
-    const zona = x.zone;
-    const drops = (MDROP[x.k] || []).map(([n]) => itemLink(n.replace(/\s*\(.*\)$/, '')));
-    let lead = `${x.n}: bestia de Cursedon (${zona}).`;
-    if (mob.m) lead += ` Nivel ${mob.m}, ${f(mob.b)} de vida base`; else if (mob.b) lead += ` ${f(mob.b)} de vida`;
-    if (mob.xp != null) lead += `, ${f(mob.xp)} XP`;
-    if (mob.o) lead += ` y ${num(mob.o)} de oro por kill`;
-    lead += '.';
-    if (mob.r) lead += ` Reaparece: ${punto(mob.r)}`;
-    if ((MDROP[x.k] || []).length) lead += ` Suelta ${(MDROP[x.k] || []).map(([n]) => n.replace(/\s*\(.*\)$/, '')).slice(0, 4).join(', ')}${MDROP[x.k].length > 4 ? ' y más' : ''}.`;
-    const filas = [['Zona', esc(x.zone)], ['Nivel', mob.m ? String(mob.m) : ''], ['Vida', mob.b ? f(mob.b) + (mob.m ? ' (base, sube con tu nivel)' : '') : ''],
-      ['XP', mob.xp != null ? f(mob.xp) : ''], ['Oro', mob.o ? esc(num(mob.o)) : ''], ['Reaparece', mob.r ? esc(mob.r) : ''], ['Suelta', drops.join(', ')]];
-    const cuerpo = `<h1>${esc(x.n)}</h1>\n<p class="lead">${esc(lead)}</p>\n${dl(filas)}${mob.note ? `\n<p>${esc(mob.note)}</p>` : ''}`;
-    await escribir(url, pagina({ url, titulo: `${x.n}: bestia de Cursedon`, desc: corta(lead), abrir: 'bestia:' + x.k, migas: [INICIO, IDX.bestiario, [x.n, url]], cuerpo, tema: { name: x.n, description: lead } }), '0.5');
+  for (const fi of F.bestias) {
+    const cuerpo = `<h1>${esc(fi.n)}</h1>\n<p class="lead">${esc(fi.lead)}</p>\n${dl(fi.filas)}${fi.nota ? `\n<p>${esc(fi.nota)}</p>` : ''}`;
+    await escribir(fi.url, pagina({ url: fi.url, titulo: `${fi.n}: bestia de Cursedon`, desc: corta(fi.lead), abrir: 'bestia:' + fi.clave, migas: [INICIO, IDX.bestiario, [fi.n, fi.url]], cuerpo,
+      imagen: fi.og, imagenAlt: `${fi.n}, bestia de Cursedon`, tema: { name: fi.n, description: fi.lead }, tarjeta: tarjetaEnlace(fi) }), '0.5');
   }
 
   // ---------- Índices ----------
-  const grupos = Object.keys(TIPO).map(t => [t, ALL.filter(it => it.t === t)]).filter(([, a]) => a.length);
+  const TIPOS = ['Material', 'Arma', 'Armadura', 'Anillo', 'Montura', 'Poción'];
   const PLURAL = { Material: 'Materiales', Arma: 'Armas', Armadura: 'Armaduras', Anillo: 'Anillos', Montura: 'Monturas', 'Poción': 'Pociones' };
-  const idxObj = `<h1>Objetos de Cursedon</h1>\n<p class="lead">Las ${ALL.length} fichas del Grimorio: materiales, armas, armaduras, anillos, monturas y pociones, con sus números, de dónde salen y quién los suelta.</p>\n` +
-    grupos.map(([t, a]) => `<h2>${PLURAL[t]}</h2>\n<ul class="pre-list">${a.map(it => `<li><a href="${rel(urlItem(it.n))}">${esc(it.n)}</a></li>`).join('')}</ul>`).join('\n');
-  await escribir(IDX.objetos[1], pagina({ url: IDX.objetos[1], titulo: 'Objetos de Cursedon', desc: corta(`Las ${ALL.length} fichas de objetos de Cursedon: armas, armaduras, anillos, materiales, monturas y pociones, con sus números, de dónde salen y quién los suelta.`), abrir: 'indice:objetos', migas: [INICIO, IDX.objetos], cuerpo: idxObj, lista: ALL.map(it => [it.n, urlItem(it.n)]) }), '0.8');
-  const idxJef = `<h1>Jefes de Cursedon</h1>\n<p class="lead">Los ${BOSSES.length} jefes del Grimorio: dónde salen, cómo pelean y qué sueltan.</p>\n<ul class="pre-list wide">${BOSSES.map(b => `<li><a href="${rel(urlBoss(b.id))}">${esc(b.n)}</a> <span class="note">${esc(b.lead)}</span></li>`).join('')}</ul>`;
-  await escribir(IDX.jefes[1], pagina({ url: IDX.jefes[1], titulo: 'Jefes de Cursedon', desc: corta(`Los ${BOSSES.length} jefes de Cursedon: dónde salen, cómo pelean, qué sueltan y consejos para vencerlos.`), abrir: 'indice:jefes', migas: [INICIO, IDX.jefes], cuerpo: idxJef, lista: BOSSES.map(b => [b.n, urlBoss(b.id)]) }), '0.8');
-  const zonas = [...new Set(MOB_LIST.map(x => x.zone.replace(/:.*/, '')))];
-  const idxBes = `<h1>Bestiario de Cursedon</h1>\n<p class="lead">Las ${MOB_LIST.length} bestias del Grimorio con su vida, XP, oro y botín. Los jefes tienen su propia página en <a href="/jefes/">Jefes</a>.</p>\n` +
-    zonas.map(z => `<h2>${esc(z)}</h2>\n<ul class="pre-list">${MOB_LIST.filter(x => x.zone.replace(/:.*/, '') === z).map(x => `<li><a href="${rel(urlMob(x.k))}">${esc(x.n)}</a></li>`).join('')}</ul>`).join('\n');
-  await escribir(IDX.bestiario[1], pagina({ url: IDX.bestiario[1], titulo: 'Bestiario de Cursedon', desc: corta(`Las ${MOB_LIST.length} bestias de Cursedon con su vida, XP, oro, reaparición y botín, por zona.`), abrir: 'indice:bestiario', migas: [INICIO, IDX.bestiario], cuerpo: idxBes, lista: MOB_LIST.map(x => [x.n, urlMob(x.k)]) }), '0.8');
+  const grupos = TIPOS.map(t => [t, F.objetos.filter(fi => fi.t === t)]).filter(([, a]) => a.length);
+  const idxObj = `<h1>Objetos de Cursedon</h1>\n<p class="lead">Las ${cuentas.objetos} fichas del Grimorio: materiales, armas, armaduras, anillos, monturas y pociones, con sus números, de dónde salen y quién los suelta.</p>\n` +
+    grupos.map(([t, a]) => `<h2>${PLURAL[t]}</h2>\n<ul class="pre-list">${a.map(fi => `<li><a href="${rel(fi.url)}">${esc(fi.n)}</a></li>`).join('')}</ul>`).join('\n');
+  await escribir(IDX.objetos[1], pagina({ url: IDX.objetos[1], titulo: 'Objetos de Cursedon', desc: corta(`Las ${cuentas.objetos} fichas de objetos de Cursedon: armas, armaduras, anillos, materiales, monturas y pociones, con sus números, de dónde salen y quién los suelta.`),
+    abrir: 'indice:objetos', migas: [INICIO, IDX.objetos], cuerpo: idxObj, lista: F.objetos.map(fi => [fi.n, fi.url]), imagen: imgIdx('objetos'), imagenAlt: 'Objetos de Cursedon', tarjeta: tarjetaIndice('objeto', { ...ctx, og: imgIdx('objetos') }) }), '0.8');
+  const idxJef = `<h1>Jefes de Cursedon</h1>\n<p class="lead">Los ${cuentas.jefes} jefes del Grimorio: dónde salen, cómo pelean y qué sueltan.</p>\n<ul class="pre-list wide">${F.jefes.map(fi => `<li><a href="${rel(fi.url)}">${esc(fi.n)}</a> <span class="note">${esc(fi.lead)}</span></li>`).join('')}</ul>`;
+  await escribir(IDX.jefes[1], pagina({ url: IDX.jefes[1], titulo: 'Jefes de Cursedon', desc: corta(`Los ${cuentas.jefes} jefes de Cursedon: dónde salen, cómo pelean, qué sueltan y consejos para vencerlos.`),
+    abrir: 'indice:jefes', migas: [INICIO, IDX.jefes], cuerpo: idxJef, lista: F.jefes.map(fi => [fi.n, fi.url]), imagen: imgIdx('jefes'), imagenAlt: 'Jefes de Cursedon', tarjeta: tarjetaIndice('jefe', { ...ctx, og: imgIdx('jefes') }) }), '0.8');
+  const zonas = [...new Set(F.bestias.map(fi => fi.zona.replace(/:.*/, '')))];
+  const idxBes = `<h1>Bestiario de Cursedon</h1>\n<p class="lead">Las ${cuentas.bestias} bestias del Grimorio con su vida, XP, oro y botín. Los jefes tienen su propia página en <a href="/jefes/">Jefes</a>.</p>\n` +
+    zonas.map(z => `<h2>${esc(z)}</h2>\n<ul class="pre-list">${F.bestias.filter(fi => fi.zona.replace(/:.*/, '') === z).map(fi => `<li><a href="${rel(fi.url)}">${esc(fi.n)}</a></li>`).join('')}</ul>`).join('\n');
+  await escribir(IDX.bestiario[1], pagina({ url: IDX.bestiario[1], titulo: 'Bestiario de Cursedon', desc: corta(`Las ${cuentas.bestias} bestias de Cursedon con su vida, XP, oro, reaparición y botín, por zona.`),
+    abrir: 'indice:bestiario', migas: [INICIO, IDX.bestiario], cuerpo: idxBes, lista: F.bestias.map(fi => [fi.n, fi.url]), imagen: imgIdx('bestiario'), imagenAlt: 'Bestiario de Cursedon', tarjeta: tarjetaIndice('bestia', { ...ctx, og: imgIdx('bestiario') }) }), '0.8');
+
+  // ---------- Portada: su tarjeta de Discord (después de copiar index.html a las demás páginas) ----------
+  if (embeds) {
+    const t = tarjetaPortada(ctx);
+    if (bytes({ component: t }) > 2900) throw new Error('tools/paginas.mjs: la tarjeta de Discord de la portada pasa de 2.900 bytes.');
+    const home = base.replace('</head>', () => `<script id="discord:component-embed" type="application/json">${jsonEnScript({ component: t })}</script>\n</head>`);
+    await writeFile(join(out, 'index.html'), home);
+    tarjetas++;
+  }
+
+  // ---------- Archivos del bot (functions/api/discord.js los lee) ----------
+  const fichasBot = await escribirBot(out, F, ctx);
 
   // ---------- sitemap.xml ----------
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u.loc}</loc><lastmod>${fecha}</lastmod><priority>${u.prio}</priority></url>`).join('\n')}\n</urlset>\n`;
   await writeFile(join(out, 'sitemap.xml'), xml);
-  return { objetos: ALL.length, jefes: BOSSES.length, bestias: MOB_LIST.length, total: urls.length };
+  return { objetos: cuentas.objetos, jefes: cuentas.jefes, bestias: cuentas.bestias, total: urls.length, tarjetas, sinTarjeta, fichasBot, embeds };
 }

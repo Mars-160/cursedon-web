@@ -1273,6 +1273,17 @@ function abrirPropia(){const pre=document.getElementById('prerender');if(pre)pre
  else if(t==='jefe')show('jefe-'+v);
  else if(t==='indice'){setChap(v==='objetos'?'objetos':'mobs');if(v==='jefes')pend='gJefes';show('grimorio')}
  propiaInicial=false}
+// Abre una dirección propia dentro de la app, sin recargar la página (lo usa la Actividad de Discord, 1.9).
+// Devuelve true si la reconoce: /, /objetos/, /jefes/, /bestiario/ y cada ficha.
+function irA(ruta){const p=String(ruta||'/').replace(/\/?$/,'/');let m;
+ if(p==='/'){show('resumen');return true}
+ if(p==='/objetos/'){setChap('objetos');show('grimorio');return true}
+ if(p==='/jefes/'){setChap('mobs');pend='gJefes';show('grimorio');return true}
+ if(p==='/bestiario/'){setChap('mobs');show('grimorio');return true}
+ if((m=p.match(/^\/objetos\/([^/]+)\/$/))){const it=ALL.find(x=>slugOf(x.n)===m[1]);if(it){setChap('objetos');show('grimorio');openItem(norm(it.n));return true}}
+ if((m=p.match(/^\/jefes\/([^/]+)\/$/))&&BOSSES.some(b=>b.id===m[1])){show('jefe-'+m[1]);return true}
+ if((m=p.match(/^\/bestiario\/([^/]+)\/$/))){const k=Object.keys(MOB_SLUG).find(x=>MOB_SLUG[x]===m[1]);if(k){setChap('mobs');show('grimorio');openMob(k);return true}}
+ return false}
 // Botón «Copiar enlace» (en la cabecera de la ficha o junto a «Volver al Bestiario»).
 const enlaceBtn=url=>`<button type="button" class="btn sm" data-copiar="${url}">Copiar enlace</button>`;
 function ponerEnlace(url){const h=$('#dlgHead');if(!url||!h||h.querySelector('[data-copiar]'))return;h.insertAdjacentHTML('beforeend',`<p class="share">${enlaceBtn(url)}</p>`)}
@@ -1304,7 +1315,8 @@ const topB=$('#toTop');addEventListener('scroll',()=>{topB.hidden=scrollY<900},{
 const CurDiscord = (() => {
   const cfg = (window.DATA && DATA.meta && DATA.meta.discord) || {};
   const KEY_USER = 'cur:discord:user', KEY_TOKEN = 'cur:discord:token', KEY_STATE = 'cur:discord:state';
-  const enabled = () => !!(cfg.enabled && cfg.clientId);
+  const enActividad = /\.discordsays\.com$/.test(location.hostname); // dentro de Discord ya se sabe quién es
+  const enabled = () => !!(cfg.enabled && cfg.clientId) && !enActividad;
   const base = () => location.href.split('#')[0].split('?')[0].replace(/[^/]*$/, '');
   const redirectUri = () => base() + 'auth/discord.html';
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1338,5 +1350,8 @@ const CurDiscord = (() => {
     if (bout) bout.addEventListener('click', logout);
   }
   render();
+  // Enlace del pie «Añadir la app a Discord» (cuenta o servidor), con el Client ID de data/meta.json.
+  const add = document.getElementById('dcApp');
+  if (add && cfg.clientId) add.href = 'https://discord.com/oauth2/authorize?client_id=' + encodeURIComponent(cfg.clientId);
   return { enabled, login, logout, user, redirectUri };
 })();

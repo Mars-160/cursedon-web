@@ -33,7 +33,11 @@ await writeFile(nf, (await readFile(nf, 'utf8')).replaceAll('href="./"', `href="
 
 // Páginas propias (/objetos/…, /jefes/…, /bestiario/…): solo donde la página vive en la raíz del dominio.
 const pags = BASE === '/' ? await generarPaginas(ROOT, OUT) : null;
-if (pags) console.log(`✓ Páginas propias: ${pags.objetos} objetos, ${pags.jefes} jefes, ${pags.bestias} bestias y 3 índices (sitemap con ${pags.total} direcciones)`);
+if (pags) {
+  console.log(`✓ Páginas propias: ${pags.objetos} objetos, ${pags.jefes} jefes, ${pags.bestias} bestias y 3 índices (sitemap con ${pags.total} direcciones)`);
+  console.log(pags.embeds ? `✓ Tarjetas de Discord al pegar enlaces: ${pags.tarjetas}${pags.sinTarjeta.length ? ` (sin tarjeta por tamaño: ${pags.sinTarjeta.length})` : ''}` : '· Tarjetas de Discord apagadas en data/meta.json (discord.embeds: false)');
+  console.log(`✓ Bot de Discord: ${pags.fichasBot} fichas en dist/bot/`);
+}
 
 let count = 0, bytes = 0;
 const walk = async dir => {

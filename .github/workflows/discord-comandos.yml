@@ -1,0 +1,27 @@
+# Fragmentos del Grimorio · Registra los comandos del bot de Discord (desde la 1.9).
+# Se corre a mano (Actions → este flujo → Run workflow) o solo cuando cambia tools/discord-comandos.mjs.
+# Usa el token del bot guardado en Settings → Secrets and variables → Actions → DISCORD_BOT_TOKEN.
+name: Registrar los comandos del bot de Discord
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/discord-comandos.mjs']
+
+permissions:
+  contents: read
+
+jobs:
+  comandos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Registrar los comandos
+        run: node tools/discord-comandos.mjs
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
