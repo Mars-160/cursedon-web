@@ -1,7 +1,8 @@
 # Fragmentos del Grimorio · Avisa en Discord cada versión nueva de la página (desde la 1.9).
 # Corre cuando sube data/meta.json a main (con GitHub Desktop o desde el panel) y solo avisa si cambió site.version.
 # Espera a que Cloudflare publique y manda la tarjeta al webhook guardado en Settings → Secrets and variables →
-# Actions → DISCORD_WEBHOOK_URL. Sin ese secreto no hace nada. «Run workflow» vuelve a avisar la versión actual.
+# Actions → DISCORD_WEBHOOK_URL. Sin ese secreto no hace nada. «Run workflow» avisa la versión actual, o la que
+# escribas en «Versión a anunciar» (por ejemplo 1.9.0, la del estreno en Discord).
 name: Avisar en Discord de cada versión nueva
 
 on:
@@ -9,6 +10,11 @@ on:
     branches: [main]
     paths: ['data/meta.json']
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versión a anunciar, por ejemplo 1.9.0 (vacío = la actual de data/meta.json)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -32,3 +38,4 @@ jobs:
         run: node tools/discord-aviso.mjs --evento ${{ github.event_name == 'push' && 'push' || 'manual' }}
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          VERSION_AVISO: ${{ github.event_name == 'workflow_dispatch' && inputs.version || '' }}

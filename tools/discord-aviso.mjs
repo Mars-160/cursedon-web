@@ -7,7 +7,8 @@
 // La URL del webhook NUNCA va en un archivo ni en el chat: con ella cualquiera puede escribir en ese canal.
 //
 //   node tools/discord-aviso.mjs --evento push      (lo que hace el flujo al subir cambios)
-//   node tools/discord-aviso.mjs --evento manual    (botón «Run workflow»: vuelve a avisar la versión actual)
+//   node tools/discord-aviso.mjs --evento manual    (botón «Run workflow»: avisa la versión actual)
+//   node tools/discord-aviso.mjs --evento manual --version 1.9.0   (o VERSION_AVISO=1.9.0: avisa esa versión)
 //   node tools/discord-aviso.mjs --mostrar          (solo imprime el mensaje, sin enviar)
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
@@ -17,7 +18,10 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 const EVENTO = arg('--evento', 'manual'), MOSTRAR = process.argv.includes('--mostrar');
 const META = JSON.parse(await readFile(new URL('../data/meta.json', import.meta.url), 'utf8'));
 const SITE = String(META.site.url || 'https://grimorix.org/').replace(/\/?$/, '/');
-const VERSION = String(META.site.version || '').trim();
+// Versión a anunciar: la de data/meta.json, o la que se elija al lanzar el flujo a mano (VERSION_AVISO, ej. 1.9.0).
+const ELEGIDA = EVENTO === 'push' ? '' : String(process.env.VERSION_AVISO || arg('--version', '') || '').trim();
+if (ELEGIDA && !/^\d+\.\d+\.\d+$/.test(ELEGIDA)) { console.error(`✗ «${ELEGIDA.slice(0, 20)}» no es una versión (ejemplo: 1.9.0).`); process.exit(1); }
+const VERSION = ELEGIDA || String(META.site.version || '').trim();
 const md = s => String(s ?? '').replace(/([*_~`|\\])/g, '\\$1');
 const corta = (s, n) => { s = String(s).replace(/\s+/g, ' ').trim(); return s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…'; };
 
@@ -33,7 +37,8 @@ export function novedades(changelog, version) {
   if (ini < 0) return null;
   let fin = lineas.findIndex((l, i) => i > ini && l.startsWith('## '));
   if (fin < 0) fin = lineas.length;
-  const titulo = lineas[ini].slice(3).replace(version, '').replace(/^\s*·\s*/, '').replace(/\s*\([^)]*\)\s*$/, '').trim();
+  let titulo = lineas[ini].slice(3).replace(version, '').replace(/^\s*·\s*/, '').replace(/\s*\([^)]*\)\s*$/, '').trim();
+  titulo = titulo.charAt(0).toUpperCase() + titulo.slice(1);
   const cuerpo = lineas.slice(ini + 1, fin);
   const parrafo = [], puntos = [];
   for (const l of cuerpo) {
@@ -90,8 +95,11 @@ async function main() {
     if (antes === VERSION) { console.log(`· La versión sigue en ${VERSION}: no hay nada que avisar.`); return; }
     console.log(`Versión nueva: ${antes || '¿?'} → ${VERSION}`);
   }
-  const n = novedades(await readFile(new URL('../CHANGELOG.md', import.meta.url), 'utf8'), VERSION) || { titulo: '', resumen: '', puntos: [] };
-  const mensaje = { username: 'Fragmentos del Grimorio', avatar_url: `${SITE}icons/icon-512.png`, flags: 1 << 15, components: [tarjeta(n)], allowed_mentions: { parse: [] } };
+  const n = novedades(await readFile(new URL('../CHANGELOG.md', import.meta.url), 'utf8'), VERSION);
+  if (!n && ELEGIDA) { console.error(`✗ CHANGELOG.md no tiene la versión ${VERSION}.`); process.exit(1); }
+  if (!n) console.log(`· CHANGELOG.md no tiene la ${VERSION}: aviso sin novedades.`);
+  const nov = n || { titulo: '', resumen: '', puntos: [] };
+  const mensaje = { username: 'Fragmentos del Grimorio', avatar_url: `${SITE}icons/icon-512.png`, flags: 1 << 15, components: [tarjeta(nov)], allowed_mentions: { parse: [] } };
   if (MOSTRAR) { console.log(JSON.stringify(mensaje, null, 2)); return; }
   const urls = String(process.env.DISCORD_WEBHOOK_URL || '').split(/[\s,]+/).filter(Boolean);
   if (!urls.length) { console.log('· No hay DISCORD_WEBHOOK_URL en los secretos del repositorio: no aviso. Pasos en docs/DISCORD.md.'); return; }
@@ -104,7 +112,7 @@ async function main() {
     let r = await fetch(url + '?wait=true&with_components=true', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(mensaje) });
     if (r.status === 400) {
       console.log(`· Discord no aceptó la tarjeta con componentes${canal} (${await r.text()}); mando el formato clásico.`);
-      r = await fetch(url + '?wait=true', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: mensaje.username, avatar_url: mensaje.avatar_url, embeds: [embedClasico(n)], allowed_mentions: { parse: [] } }) });
+      r = await fetch(url + '?wait=true', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: mensaje.username, avatar_url: mensaje.avatar_url, embeds: [embedClasico(nov)], allowed_mentions: { parse: [] } }) });
     }
     if (r.ok) console.log(`✓ Aviso de la ${VERSION} publicado${canal}.`);
     else { fallos++; console.error(`✗ Discord respondió ${r.status}${canal}: ${await r.text()}`); }
