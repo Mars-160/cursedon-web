@@ -1,0 +1,160 @@
+[
+  {
+    "type": 1,
+    "name": "objeto",
+    "description": "Ficha de un objeto de Cursedon: arma, armadura, anillo, material, montura o poción",
+    "integration_types": [
+      0,
+      1
+    ],
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "options": [
+      {
+        "type": 3,
+        "name": "nombre",
+        "description": "Empieza a escribir y elige de la lista",
+        "required": true,
+        "autocomplete": true,
+        "max_length": 100
+      },
+      {
+        "type": 5,
+        "name": "privado",
+        "description": "Solo tú ves la respuesta"
+      }
+    ]
+  },
+  {
+    "type": 1,
+    "name": "jefe",
+    "description": "Ficha de un jefe de Cursedon: dónde sale, vida, XP, botín y consejos",
+    "integration_types": [
+      0,
+      1
+    ],
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "options": [
+      {
+        "type": 3,
+        "name": "nombre",
+        "description": "Empieza a escribir y elige de la lista",
+        "required": true,
+        "autocomplete": true,
+        "max_length": 100
+      },
+      {
+        "type": 5,
+        "name": "privado",
+        "description": "Solo tú ves la respuesta"
+      }
+    ]
+  },
+  {
+    "type": 1,
+    "name": "bestia",
+    "description": "Ficha de una bestia de Cursedon: zona, vida, XP, oro y botín",
+    "integration_types": [
+      0,
+      1
+    ],
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "options": [
+      {
+        "type": 3,
+        "name": "nombre",
+        "description": "Empieza a escribir y elige de la lista",
+        "required": true,
+        "autocomplete": true,
+        "max_length": 100
+      },
+      {
+        "type": 5,
+        "name": "privado",
+        "description": "Solo tú ves la respuesta"
+      }
+    ]
+  },
+  {
+    "type": 1,
+    "name": "buscar",
+    "description": "Busca en todo el Grimorio: objetos, jefes y bestias",
+    "integration_types": [
+      0,
+      1
+    ],
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "options": [
+      {
+        "type": 3,
+        "name": "texto",
+        "description": "Lo que buscas (nombre, tipo o pasiva)",
+        "required": true,
+        "autocomplete": true,
+        "max_length": 100
+      },
+      {
+        "type": 5,
+        "name": "privado",
+        "description": "Solo tú ves la respuesta"
+      }
+    ]
+  },
+  {
+    "type": 1,
+    "name": "grimorio",
+    "description": "Fragmentos del Grimorio, la guía no oficial de Cursedon, con sus secciones",
+    "integration_types": [
+      0,
+      1
+    ],
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "options": [
+      {
+        "type": 5,
+        "name": "privado",
+        "description": "Solo tú ves la respuesta"
+      }
+    ]
+  },
+  {
+    "type": 1,
+    "name": "parche",
+    "description": "Resumen del último parche de Cursedon según el Grimorio",
+    "integration_types": [
+      0,
+      1
+    ],
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "options": [
+      {
+        "type": 5,
+        "name": "privado",
+        "description": "Solo tú ves la respuesta"
+      }
+    ]
+  }
+]

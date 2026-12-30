@@ -9,7 +9,7 @@ Ahora el Grimorio también vive en Discord. Al pegar un enlace de la guía sale 
 - **Avisos automáticos:** cada versión nueva se publica sola en el canal de anuncios que elijas (webhook), cuando Cloudflare ya la sirve.
 - **El Grimorio como Actividad:** se abre dentro de Discord (canal de voz o chat). Los enlaces de la guía se abren sin recargar y los de otros sitios con el aviso de Discord.
 - **Página:** enlace «Añadir la app a tu cuenta o servidor» en el pie; el panel tiene la sección Discord con la clave pública y el interruptor de las tarjetas; `_headers` deja mostrar la página en un marco solo a Discord (el panel nunca).
-- **Para mantenerla:** `tools/fichas.mjs` es la fuente única de las páginas propias, las tarjetas y el bot (las 168 páginas quedan idénticas); las imágenes se dibujan con `tools/arte/`. Referencia en `docs/DISCORD.md`.
+- **Para mantenerla:** `tools/fichas.mjs` es la fuente única de las páginas propias, las tarjetas y el bot (las 168 páginas quedan idénticas); las imágenes se dibujan con `tools/arte/`. Referencia en `docs/DISCORD.md`. La lista de comandos vive en `tools/discord-comandos.json`; si GitHub Actions no corre, `tools/discord-comandos.ps1` los registra desde Windows.
 
 ## 1.8.2 · ícono para el buscador (29-12-2026)
 

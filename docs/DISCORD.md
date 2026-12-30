@@ -24,7 +24,8 @@ La app de Discord «Fragmentos del Grimorio» (ID `1587568904220184630`) hace cu
 - Comprueba la firma Ed25519 de cada mensaje con la **clave pública** (`meta.json` → `discord.publicKey`, o la variable `DISCORD_PUBLIC_KEY` de Cloudflare si se define). Sin firma válida responde 401; al PING de Discord responde PONG.
 - Comandos: `/objeto`, `/jefe`, `/bestia` y `/buscar` (con autocompletado), `/grimorio` y `/parche`; todos con la opción `privado`. Funcionan en la cuenta del jugador (`integration_types` 1) y en servidores que añadan la app (0), en canales, el mensaje directo con la app y otros mensajes directos (`contexts` 0, 1, 2).
 - Las respuestas son mensajes con componentes (`IS_COMPONENTS_V2`) que se generan al publicar en `dist/bot/` (`indice.json`, `f/<tipo>/<slug>.json`, `portada.json`, `parche.json`): el bot dice lo mismo que la página.
-- Registrar o cambiar los comandos: GitHub → Actions → «Registrar los comandos del bot de Discord» → Run workflow (también corre solo si cambia `tools/discord-comandos.mjs`). Conserva el comando de entrada de la Actividad si existe.
+- Registrar o cambiar los comandos: GitHub → Actions → «Registrar los comandos del bot de Discord» → Run workflow (también corre solo si cambia `tools/discord-comandos.json` o `.mjs`). Conserva el comando de entrada de la Actividad si existe.
+- La lista de comandos está en `tools/discord-comandos.json`. **Plan B** si GitHub Actions no corre: `tools/discord-comandos.ps1` desde Windows (PowerShell, sin Node): en la carpeta del repositorio, `powershell -ExecutionPolicy Bypass -File tools\discord-comandos.ps1` y pegar el token cuando lo pida (no se ve ni se guarda). Hace lo mismo que el flujo.
 - En servidores que apagan «Usar aplicaciones externas», las respuestas de quien tiene la app en su cuenta solo las ve esa persona.
 
 ## Avisos automáticos

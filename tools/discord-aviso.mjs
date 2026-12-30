@@ -10,6 +10,7 @@
 //   node tools/discord-aviso.mjs --evento manual    (botón «Run workflow»: vuelve a avisar la versión actual)
 //   node tools/discord-aviso.mjs --mostrar          (solo imprime el mensaje, sin enviar)
 import { readFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -111,4 +112,4 @@ async function main() {
   if (fallos) throw new Error(`${fallos} de ${urls.length} avisos no se publicaron (¿borraron ese webhook?).`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main().catch(e => { console.error('✗ ' + e.message); process.exit(1); });
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main().catch(e => { console.error('✗ ' + e.message); process.exit(1); });

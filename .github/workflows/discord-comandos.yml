@@ -1,5 +1,5 @@
 # Fragmentos del Grimorio · Registra los comandos del bot de Discord (desde la 1.9).
-# Se corre a mano (Actions → este flujo → Run workflow) o solo cuando cambia tools/discord-comandos.mjs.
+# Se corre a mano (Actions → este flujo → Run workflow) o solo cuando cambia la lista de comandos.
 # Usa el token del bot guardado en Settings → Secrets and variables → Actions → DISCORD_BOT_TOKEN.
 name: Registrar los comandos del bot de Discord
 
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/discord-comandos.mjs']
+    paths: ['tools/discord-comandos.mjs', 'tools/discord-comandos.json']
 
 permissions:
   contents: read

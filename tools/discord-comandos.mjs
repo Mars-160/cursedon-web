@@ -3,31 +3,19 @@
 // los secretos del repositorio (DISCORD_BOT_TOKEN). El token NUNCA va en un archivo ni en el chat.
 // También se puede correr a mano:  DISCORD_BOT_TOKEN=… node tools/discord-comandos.mjs
 // Sin token, o con --mostrar, solo imprime los comandos (sirve para revisarlos).
+// Plan B sin GitHub Actions ni Node, desde Windows: tools/discord-comandos.ps1 (mismos comandos, mismo resultado).
 // Si la app tiene la Actividad encendida, Discord creó un comando de entrada («Launch»): se conserva tal cual.
 import { readFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
 
 const META = JSON.parse(await readFile(new URL('../data/meta.json', import.meta.url), 'utf8'));
 const APP = META.discord && META.discord.clientId;
 const API = 'https://discord.com/api/v10';
 
-// integration_types: 0 = en servidores que añadan la app, 1 = en la cuenta de cada jugador.
-// contexts: 0 = canales de servidor, 1 = mensaje directo con la app, 2 = otros mensajes directos y grupos.
-const DONDE = { integration_types: [0, 1], contexts: [0, 1, 2] };
-const PRIVADO = { type: 5, name: 'privado', description: 'Solo tú ves la respuesta' };
-const nombre = (desc) => ({ type: 3, name: 'nombre', description: desc, required: true, autocomplete: true, max_length: 100 });
-
-export const COMANDOS = [
-  { name: 'objeto', description: 'Ficha de un objeto de Cursedon: arma, armadura, anillo, material, montura o poción', ...DONDE,
-    options: [nombre('Empieza a escribir y elige de la lista'), PRIVADO] },
-  { name: 'jefe', description: 'Ficha de un jefe de Cursedon: dónde sale, vida, XP, botín y consejos', ...DONDE,
-    options: [nombre('Empieza a escribir y elige de la lista'), PRIVADO] },
-  { name: 'bestia', description: 'Ficha de una bestia de Cursedon: zona, vida, XP, oro y botín', ...DONDE,
-    options: [nombre('Empieza a escribir y elige de la lista'), PRIVADO] },
-  { name: 'buscar', description: 'Busca en todo el Grimorio: objetos, jefes y bestias', ...DONDE,
-    options: [{ type: 3, name: 'texto', description: 'Lo que buscas (nombre, tipo o pasiva)', required: true, autocomplete: true, max_length: 100 }, PRIVADO] },
-  { name: 'grimorio', description: 'Fragmentos del Grimorio, la guía no oficial de Cursedon, con sus secciones', ...DONDE, options: [PRIVADO] },
-  { name: 'parche', description: 'Resumen del último parche de Cursedon según el Grimorio', ...DONDE, options: [PRIVADO] },
-].map(c => ({ type: 1, ...c }));
+// La lista de comandos vive en tools/discord-comandos.json (la usan también tools/discord-comandos.ps1, el plan B
+// desde Windows sin GitHub Actions). integration_types: 0 = en servidores que añadan la app, 1 = en la cuenta de cada
+// jugador. contexts: 0 = canales de servidor, 1 = mensaje directo con la app, 2 = otros mensajes directos y grupos.
+export const COMANDOS = JSON.parse(await readFile(new URL('./discord-comandos.json', import.meta.url), 'utf8'));
 
 async function main() {
   const token = process.env.DISCORD_BOT_TOKEN;
@@ -52,4 +40,4 @@ async function main() {
   console.log('  Pueden tardar unos minutos en salir en todos los servidores. En tu cuenta: escribe / en cualquier chat.');
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main().catch(e => { console.error('✗ ' + e.message); process.exit(1); });
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main().catch(e => { console.error('✗ ' + e.message); process.exit(1); });
