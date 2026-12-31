@@ -15,9 +15,9 @@
   "build": null
  },
  "notice": {
-  "enabled": false,
-  "type": "info",
-  "text": "Nos mudamos a grimorix.org"
+  "enabled": true,
+  "type": "warn",
+  "text": "Felices Fiestas! y que tengan un buen comienzo de año, el dia de hoy estare descansando, la actualizacion con todo lo nuevo acerca sobra \nla 0.6.1 llegara el dia de mañana."
  },
  "discord": {
   "enabled": true,
